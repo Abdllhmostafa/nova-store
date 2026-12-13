@@ -14,6 +14,7 @@ import 'package:dio/dio.dart' as _i361;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:nova_store/core/di/register_module.dart' as _i413;
+import 'package:nova_store/core/network/auth_queued_interceptor.dart' as _i62;
 import 'package:nova_store/core/network/dio_client.dart' as _i669;
 import 'package:nova_store/core/services/app_service.dart' as _i593;
 import 'package:nova_store/features/auth/data/data_source/auth_local_data_source.dart'
@@ -102,18 +103,24 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i689.SearchProductsUseCase>(
       () => _i689.SearchProductsUseCase(),
     );
-    gh.lazySingleton<_i669.DioClient>(() => _i669.DioClient());
-    gh.lazySingleton<_i361.Dio>(
-      () => registerModule.dio(gh<_i669.DioClient>()),
-    );
-    gh.lazySingleton<_i593.AppService>(
-      () => registerModule.authApiService(gh<_i361.Dio>()),
-    );
+    gh.lazySingleton<_i62.TokenReader>(() => _i62.SecureStorageTokenReader());
     gh.factory<_i882.SearchCubit>(
       () => _i882.SearchCubit(gh<_i689.SearchProductsUseCase>()),
     );
     gh.lazySingleton<_i1056.AuthLocalDataSource>(
       () => _i1056.AuthLocalDataSourceImpl(),
+    );
+    gh.lazySingleton<_i62.AuthQueuedInterceptor>(
+      () => _i62.AuthQueuedInterceptor(gh<_i62.TokenReader>()),
+    );
+    gh.lazySingleton<_i669.DioClient>(
+      () => _i669.DioClient(gh<_i62.AuthQueuedInterceptor>()),
+    );
+    gh.lazySingleton<_i361.Dio>(
+      () => registerModule.dio(gh<_i669.DioClient>()),
+    );
+    gh.lazySingleton<_i593.AppService>(
+      () => registerModule.authApiService(gh<_i361.Dio>()),
     );
     gh.lazySingleton<_i516.ProfileRemoteDataSource>(
       () => _i909.ProfileRemoteDataSourceImpl(gh<_i593.AppService>()),

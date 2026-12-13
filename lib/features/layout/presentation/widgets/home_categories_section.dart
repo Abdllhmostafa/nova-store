@@ -127,12 +127,12 @@ class HomeCategoriesSection extends StatelessWidget {
   Widget _buildCategoryGrid(List<CategoryEntity> categories) {
     return GridView.builder(
       scrollDirection: Axis.horizontal,
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: EdgeInsets.symmetric(horizontal: 12.w),
       itemCount: categories.length,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisSpacing: 14.h,
-        crossAxisSpacing: 12.w,
+        crossAxisSpacing: 40.w,
         childAspectRatio: 0.82,
       ),
       itemBuilder: (context, index) {
@@ -141,7 +141,6 @@ class HomeCategoriesSection extends StatelessWidget {
           onTap: () {
             if (onCategoryTap != null) {
               onCategoryTap!(category);
-              print('no answer');
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
@@ -183,10 +182,10 @@ class HomeCategoriesSection extends StatelessWidget {
                     },
                     errorBuilder: (context, error, stackTrace) => Container(
                       color: Colors.grey.shade200,
-                      child: const Icon(
+                      child: Icon(
                         Icons.category,
                         color: Colors.black,
-                        size: 32,
+                        size: 32.sp,
                       ),
                     ),
                   ),

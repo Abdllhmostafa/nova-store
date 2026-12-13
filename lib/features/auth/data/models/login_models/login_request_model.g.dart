@@ -6,7 +6,6 @@ part of 'login_request_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-// ignore: unused_element
 LoginRequestModel _$LoginRequestModelFromJson(Map<String, dynamic> json) =>
     LoginRequestModel(
       email: json['email'] as String?,
