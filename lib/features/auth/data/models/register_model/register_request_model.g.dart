@@ -6,7 +6,6 @@ part of 'register_request_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-// ignore: unused_element
 RegisterRequestModel _$RegisterRequestModelFromJson(
   Map<String, dynamic> json,
 ) => RegisterRequestModel(

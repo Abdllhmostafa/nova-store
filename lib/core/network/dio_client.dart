@@ -1,14 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
-import 'package:nova_store/core/helper/secure_storage_helper.dart';
-import 'package:nova_store/features/auth/data/data_source/auth_local_data_source.dart';
+import 'package:nova_store/core/network/auth_queued_interceptor.dart';
 
 @lazySingleton
 class DioClient {
   late final Dio dio;
 
-  DioClient() {
+  DioClient(AuthQueuedInterceptor authInterceptor) {
     dio = Dio(
       BaseOptions(
         baseUrl: "https://ecommerce.routemisr.com/api/v1/",
@@ -22,19 +21,7 @@ class DioClient {
     );
 
     // لازم قبل الـ LogInterceptor عشان الـ header يظهر في الـ log
-    dio.interceptors.add(
-      InterceptorsWrapper(
-        onRequest: (options, handler) async {
-          final token = await SecureStorageHelper.getData(
-            key: StorageKeys.token,
-          );
-          if (token != null && token.isNotEmpty) {
-            options.headers['token'] = token;
-          }
-          handler.next(options);
-        },
-      ),
-    );
+    dio.interceptors.add(authInterceptor);
 
     // بيطبع الباسورد والـ token، فمنه في الـ debug بس
     if (kDebugMode) {

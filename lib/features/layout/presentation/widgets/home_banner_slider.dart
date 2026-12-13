@@ -15,7 +15,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
   int _currentIndex = 0;
   Timer? _timer;
 
-  final List<Map<String, dynamic>> _banners = [
+  final List _banners = [
     {
       'title': 'UP TO\n25% OFF',
       'subtitle': 'For all Headphones\n& AirPods',
@@ -124,59 +124,67 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
                         Padding(
                           padding: EdgeInsets.only(
                             left: 18.0.w,
-                            top: 16.0.h,
-                            bottom: 16.0.h,
+                            right: 12.0.w,
+                            top: 12.0.h,
+                            bottom: 12.0.h,
                           ),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                banner['title'] as String,
-                                style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 22.sp,
-                                  fontWeight: FontWeight.w900,
-                                  height: 1.1,
-                                ),
-                              ),
-                              SizedBox(height: 6.h),
-                              Text(
-                                banner['subtitle'] as String,
-                                style: TextStyle(
-                                  color: Colors.black87,
-                                  fontSize: 12.5.sp,
-                                  fontWeight: FontWeight.w500,
-                                  height: 1.2,
-                                ),
-                              ),
-                              SizedBox(height: 10.h),
-                              ElevatedButton(
-                                onPressed: () {},
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: Colors.black,
-                                  foregroundColor: Colors.white,
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 20.w,
-                                    vertical: 8.h,
+                          child: Center(
+                            child: SingleChildScrollView(
+                              physics: const NeverScrollableScrollPhysics(),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    banner['title'] as String,
+                                    style: TextStyle(
+                                      color: Colors.black,
+                                      fontSize: 20.sp,
+                                      fontWeight: FontWeight.w900,
+                                      height: 1.05,
+                                    ),
                                   ),
-                                  minimumSize: Size.zero,
-                                  tapTargetSize:
-                                      MaterialTapTargetSize.shrinkWrap,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(10.r),
+                                  SizedBox(height: 4.h),
+                                  Text(
+                                    banner['subtitle'] as String,
+                                    style: TextStyle(
+                                      color: Colors.black87,
+                                      fontSize: 12.sp,
+                                      fontWeight: FontWeight.w500,
+                                      height: 1.15,
+                                    ),
                                   ),
-                                  elevation: 0,
-                                ),
-                                child: Text(
-                                  banner['buttonText'] as String,
-                                  style: TextStyle(
-                                    fontSize: 12.sp,
-                                    fontWeight: FontWeight.bold,
+                                  SizedBox(height: 8.h),
+                                  ElevatedButton(
+                                    onPressed: () {},
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: Colors.black,
+                                      foregroundColor: Colors.white,
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 18.w,
+                                        vertical: 6.h,
+                                      ),
+                                      minimumSize: Size.zero,
+                                      tapTargetSize:
+                                          MaterialTapTargetSize.shrinkWrap,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(
+                                          10.r,
+                                        ),
+                                      ),
+                                      elevation: 0,
+                                    ),
+                                    child: Text(
+                                      banner['buttonText'] as String,
+                                      style: TextStyle(
+                                        fontSize: 11.5.sp,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
                                   ),
-                                ),
+                                ],
                               ),
-                            ],
+                            ),
                           ),
                         ),
                       ],
