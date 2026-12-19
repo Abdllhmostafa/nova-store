@@ -7,6 +7,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/di/injection.dart';
 import 'package:nova_store/core/routes/app_routers.dart';
 import 'package:nova_store/core/routes/route_name.dart';
+import 'package:nova_store/core/theme/theme.dart';
 import 'package:nova_store/features/auth/domain/repos/auth_repo.dart';
 import 'package:nova_store/features/auth/presentation/manager/auth_cubit.dart';
 import 'package:nova_store/features/cart/presentation/manager/cart_cubit.dart';
@@ -81,22 +82,11 @@ class _MyAppState extends State<MyApp> {
         builder: (context, child) {
           return MaterialApp(
             navigatorKey: AppRouters.navigatorKey,
-            theme: ThemeData(
-              scaffoldBackgroundColor: const Color(0xffc6c7c7),
-              appBarTheme: AppBarTheme(
-                backgroundColor: Colors.black,
-                foregroundColor: Colors.white,
-                elevation: 0,
-                centerTitle: true,
-                titleTextStyle: TextStyle(
-                  color: Colors.white,
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
+            theme: AppTheme.light,
+            darkTheme: AppTheme.dark,
+            themeMode: ThemeMode.system,
             debugShowCheckedModeBanner: false,
-            initialRoute: RouteName.layout,
+            initialRoute: RouteName.splash,
             onGenerateRoute: _appRouters.generateRoute,
           );
         },

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:nova_store/core/routes/route_name.dart';
+import 'package:nova_store/core/theme/theme.dart';
 
 class HomeSearchBar extends StatelessWidget {
   final VoidCallback? onTap;
@@ -9,50 +8,37 @@ class HomeSearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
-      child: Row(
-        children: [
-          Expanded(
-            child: Container(
-              height: 50.h,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(25.r),
-                border: Border.all(color: Colors.black, width: 1.2),
-              ),
-              child: TextField(
-                readOnly: true,
-                onTap: onTap,
-                style: TextStyle(color: Colors.black, fontSize: 15.sp),
-                decoration: InputDecoration(
-                  prefixIcon: Icon(
-                    Icons.search,
-                    color: Colors.black,
-                    size: 26.r,
+      padding: AppSpacing.page,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: AppRadius.control,
+        child: Container(
+          height: 48,
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+          decoration: BoxDecoration(
+            color: theme.inputDecorationTheme.fillColor ??
+                scheme.surfaceContainerLow,
+            borderRadius: AppRadius.control,
+          ),
+          child: Row(
+            children: [
+              Icon(Icons.search, color: scheme.onSurfaceVariant, size: 20),
+              const SizedBox(width: AppSpacing.md),
+              Expanded(
+                child: Text(
+                  'Search shirts, trousers, jackets...',
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
                   ),
-                  hintText: 'What are you looking for?',
-                  hintStyle: TextStyle(
-                    color: Colors.black54,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w400,
-                  ),
-                  border: InputBorder.none,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 13),
                 ),
               ),
-            ),
+            ],
           ),
-          SizedBox(width: 12.w),
-          IconButton(
-            onPressed: () => Navigator.pushNamed(context, RouteName.cart),
-            icon: Icon(
-              Icons.shopping_cart_outlined,
-              color: Colors.black,
-              size: 28.r,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }

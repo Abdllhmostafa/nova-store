@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:nova_store/core/theme/theme.dart';
 import 'package:nova_store/features/auth/presentation/widgets/auth_button_widget.dart';
 import 'package:nova_store/features/auth/presentation/widgets/custom_text_field.dart';
 import 'package:nova_store/features/profile/presentation/manager/profile_cubit.dart';
@@ -29,6 +29,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = NovaColors.of(context);
+
     return Scaffold(
       appBar: AppBar(title: const Text('Change password'), centerTitle: true),
       body: BlocConsumer<ProfileCubit, ProfileState>(
@@ -39,7 +42,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             messenger.showSnackBar(
               SnackBar(
                 content: Text(state.message),
-                backgroundColor: Colors.green,
+                backgroundColor: colors.inStock,
               ),
             );
             Navigator.pop(context);
@@ -47,17 +50,18 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
             messenger.showSnackBar(
               SnackBar(
                 content: Text(state.message),
-                backgroundColor: Colors.red,
+                backgroundColor: theme.colorScheme.error,
               ),
             );
           }
         },
         builder: (context, state) {
           return SingleChildScrollView(
-            padding: EdgeInsets.all(16.r),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Form(
               key: _formKey,
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   CustomTextField(
                     isPassword: true,
@@ -68,7 +72,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                         ? 'Please enter your current password'
                         : null,
                   ),
-                  SizedBox(height: 12.h),
+                  const SizedBox(height: AppSpacing.md),
                   CustomTextField(
                     isPassword: true,
                     label: 'New password',
@@ -78,7 +82,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                         ? 'Password must be at least 6 characters'
                         : null,
                   ),
-                  SizedBox(height: 12.h),
+                  const SizedBox(height: AppSpacing.md),
                   CustomTextField(
                     isPassword: true,
                     label: 'Confirm new password',
@@ -87,19 +91,18 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     validator: (v) =>
                         v != _new.text ? 'Passwords do not match' : null,
                   ),
-                  SizedBox(height: 20.h),
-                  state is ProfileSavingState
-                      ? const CircularProgressIndicator(color: Colors.black)
-                      : AuthButtonWidget(
-                          text: 'Update password',
-                          onPressed: () {
-                            if (!_formKey.currentState!.validate()) return;
-                            context.read<ProfileCubit>().changePassword(
-                              currentPassword: _current.text,
-                              newPassword: _new.text,
-                            );
-                          },
-                        ),
+                  const SizedBox(height: AppSpacing.xxl),
+                  AuthButtonWidget(
+                    text: 'Update password',
+                    isLoading: state is ProfileSavingState,
+                    onPressed: () {
+                      if (!_formKey.currentState!.validate()) return;
+                      context.read<ProfileCubit>().changePassword(
+                        currentPassword: _current.text,
+                        newPassword: _new.text,
+                      );
+                    },
+                  ),
                 ],
               ),
             ),

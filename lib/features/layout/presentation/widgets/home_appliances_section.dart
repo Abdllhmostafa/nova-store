@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/routes/route_name.dart';
+import 'package:nova_store/core/theme/theme.dart';
 import 'package:nova_store/core/utils/price_formatter.dart';
 import 'package:nova_store/features/layout/domain/entity/products_entity.dart';
 import 'package:nova_store/features/layout/presentation/manager/home_cubit.dart';
@@ -12,8 +12,16 @@ import 'package:nova_store/features/wish_list/presentation/widgets/wish_list_but
 class HomeAppliancesSection extends StatelessWidget {
   const HomeAppliancesSection({super.key});
 
+  String? _discountLabel(ProductEntity p) {
+    if (!p.hasDiscount) return null;
+    final pct = (((p.oldPrice! - p.price) / p.oldPrice!) * 100).round();
+    return pct > 0 ? '-$pct%' : null;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
         final isLoading = state is HomeLoadingState;
@@ -25,27 +33,25 @@ class HomeAppliancesSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: 16.w),
-              child: Text(
-                'Featured Styles',
-                style: TextStyle(
-                  color: Colors.black,
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+              padding: AppSpacing.page,
+              child: Text('FEATURED STYLES', style: theme.textTheme.headlineSmall),
             ),
-            SizedBox(height: 14.h),
+            const SizedBox(height: AppSpacing.md),
             SizedBox(
-              height: 185.h,
+              height: 278,
               child: isLoading
-                  ? _buildLoadingList()
+                  ? _buildLoadingList(context)
                   : products.isNotEmpty
                   ? _buildProductsList(context, products)
                   : state is HomeErrorState
                   ? _buildErrorState(context, state.message)
-                  : const Center(
-                      child: Text('No products available right now'),
+                  : Center(
+                      child: Text(
+                        'No products available right now',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
                     ),
             ),
           ],
@@ -57,7 +63,7 @@ class HomeAppliancesSection extends StatelessWidget {
   Widget _buildErrorState(BuildContext context, String message) {
     return Center(
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 24.w),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -67,14 +73,13 @@ class HomeAppliancesSection extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: 8.h),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.black,
-                foregroundColor: Colors.white,
+            const SizedBox(height: AppSpacing.sm),
+            SizedBox(
+              width: 140,
+              child: ElevatedButton(
+                onPressed: () => context.read<HomeCubit>().getProducts(),
+                child: const Text('Retry'),
               ),
-              onPressed: () => context.read<HomeCubit>().getProducts(),
-              child: const Text('Retry'),
             ),
           ],
         ),
@@ -86,13 +91,17 @@ class HomeAppliancesSection extends StatelessWidget {
     BuildContext context,
     List<ProductEntity> products,
   ) {
+    final theme = Theme.of(context);
+    final colors = NovaColors.of(context);
+
     return ListView.separated(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: AppSpacing.page,
       scrollDirection: Axis.horizontal,
       itemCount: products.length,
-      separatorBuilder: (context, index) => SizedBox(width: 14.w),
+      separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.gridGap),
       itemBuilder: (context, index) {
         final product = products[index];
+        final discount = _discountLabel(product);
 
         return InkWell(
           onTap: () => Navigator.pushNamed(
@@ -100,125 +109,96 @@ class HomeAppliancesSection extends StatelessWidget {
             RouteName.productDetails,
             arguments: product,
           ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(16.r),
-            child: Container(
-              width: 155.w,
-              decoration: BoxDecoration(
-                color: Colors.grey.shade100,
-                borderRadius: BorderRadius.circular(16.r),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.04),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-              ),
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: Image.network(
-                      product.imageCover,
-                      fit: BoxFit.cover,
-                      loadingBuilder: (context, child, loadingProgress) {
-                        if (loadingProgress == null) return child;
-                        return const Center(
-                          child: NovaLoadingWidget(height: 16, useBadge: true),
-                        );
-                      },
-                      errorBuilder: (context, error, stackTrace) => Container(
-                        color: Colors.grey.shade200,
-                        child: const Icon(
-                          Icons.image_not_supported_outlined,
-                          color: Colors.black38,
-                          size: 40,
-                        ),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    left: 0,
-                    right: 0,
-                    bottom: 0,
-                    child: Container(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 8.w,
-                        vertical: 6.h,
-                      ),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.bottomCenter,
-                          end: Alignment.topCenter,
-                          colors: [
-                            Colors.black.withValues(alpha: 0.8),
-                            Colors.transparent,
-                          ],
-                        ),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            product.title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 12.sp,
-                              fontWeight: FontWeight.bold,
+          borderRadius: AppRadius.card,
+          child: SizedBox(
+            width: 168,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: AppRadius.card,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Container(
+                          color: colors.imagePlaceholder,
+                          child: Image.network(
+                            product.imageCover,
+                            fit: BoxFit.cover,
+                            loadingBuilder: (context, child, loadingProgress) {
+                              if (loadingProgress == null) return child;
+                              return const Center(
+                                child: NovaLoadingWidget(
+                                  height: 16,
+                                  useBadge: true,
+                                ),
+                              );
+                            },
+                            errorBuilder: (_, _, _) => Icon(
+                              Icons.image_not_supported_outlined,
+                              color: theme.colorScheme.onSurfaceVariant,
+                              size: 32,
                             ),
                           ),
-                          SizedBox(height: 2.h),
-                          Row(
-                            children: [
-                              Text(
-                                PriceFormatter.egp(product.price),
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 11.sp,
-                                  fontWeight: FontWeight.w600,
+                        ),
+                        if (discount != null)
+                          Positioned(
+                            top: AppSpacing.sm,
+                            left: AppSpacing.sm,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colors.discountBackground,
+                                borderRadius: AppRadius.xsAll,
+                              ),
+                              child: Text(
+                                discount,
+                                style: AppPriceStyles.discount(
+                                  colors.discountForeground,
                                 ),
                               ),
-                              if (product.hasDiscount) ...[
-                                SizedBox(width: 4.w),
-                                Text(
-                                  PriceFormatter.egpValue(product.oldPrice!),
-                                  style: TextStyle(
-                                    color: Colors.white70,
-                                    fontSize: 10.sp,
-                                    decoration: TextDecoration.lineThrough,
-                                  ),
-                                ),
-                              ],
-                            ],
+                            ),
                           ),
-                        ],
-                      ),
+                        Positioned(
+                          top: AppSpacing.sm,
+                          right: AppSpacing.sm,
+                          child: Container(
+                            padding: const EdgeInsets.all(6),
+                            decoration: BoxDecoration(
+                              color: theme.colorScheme.surface.withValues(
+                                alpha: 0.9,
+                              ),
+                              shape: BoxShape.circle,
+                            ),
+                            child: WishlistButton(
+                              productId: product.id,
+                              size: 18,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                  Positioned(
-                    top: 8,
-                    right: 8,
-                    child: Container(
-                      padding: const EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.9),
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.12),
-                            blurRadius: 4,
-                            offset: const Offset(0, 1),
-                          ),
-                        ],
-                      ),
-                      child: WishlistButton(productId: product.id, size: 18),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  product.title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall,
+                ),
+                const SizedBox(height: AppSpacing.xxs),
+                NovaPrice(
+                  price: PriceFormatter.egp(product.price),
+                  oldPrice: product.hasDiscount
+                      ? PriceFormatter.egp(product.oldPrice!)
+                      : null,
+                ),
+              ],
             ),
           ),
         );
@@ -226,21 +206,50 @@ class HomeAppliancesSection extends StatelessWidget {
     );
   }
 
-  Widget _buildLoadingList() {
+  Widget _buildLoadingList(BuildContext context) {
+    final colors = NovaColors.of(context);
+
     return ListView.separated(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: AppSpacing.page,
       scrollDirection: Axis.horizontal,
       itemCount: 4,
-      separatorBuilder: (context, index) => SizedBox(width: 14.w),
+      separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.gridGap),
       itemBuilder: (context, index) {
-        return ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: Container(
-            width: 155.w,
-            color: Colors.grey.shade200,
-            child: const Center(
-              child: NovaLoadingWidget(height: 18, useBadge: true),
-            ),
+        return SizedBox(
+          width: 168,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: colors.imagePlaceholder,
+                    borderRadius: AppRadius.card,
+                  ),
+                  child: const Center(
+                    child: NovaLoadingWidget(height: 18, useBadge: true),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Container(
+                width: 120,
+                height: 12,
+                decoration: BoxDecoration(
+                  color: colors.imagePlaceholder,
+                  borderRadius: AppRadius.xsAll,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Container(
+                width: 72,
+                height: 12,
+                decoration: BoxDecoration(
+                  color: colors.imagePlaceholder,
+                  borderRadius: AppRadius.xsAll,
+                ),
+              ),
+            ],
           ),
         );
       },

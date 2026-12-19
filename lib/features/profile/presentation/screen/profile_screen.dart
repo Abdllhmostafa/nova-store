@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/routes/route_name.dart';
+import 'package:nova_store/core/theme/theme.dart';
 import 'package:nova_store/features/auth/domain/entity/user_entity.dart';
 import 'package:nova_store/features/auth/presentation/manager/auth_cubit.dart';
 import 'package:nova_store/features/cart/presentation/manager/cart_cubit.dart';
@@ -16,13 +16,12 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final colors = NovaColors.of(context);
+
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-        title: const Text('My Profile'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('My Profile'), centerTitle: true),
       body: BlocConsumer<ProfileCubit, ProfileState>(
         listener: (context, state) {
           if (ModalRoute.of(context)?.isCurrent != true) return;
@@ -31,14 +30,14 @@ class ProfileScreen extends StatelessWidget {
             messenger.showSnackBar(
               SnackBar(
                 content: Text(state.message),
-                backgroundColor: Colors.green,
+                backgroundColor: colors.inStock,
               ),
             );
           } else if (state is ProfileErrorState) {
             messenger.showSnackBar(
               SnackBar(
                 content: Text(state.message),
-                backgroundColor: Colors.red,
+                backgroundColor: scheme.error,
               ),
             );
           }
@@ -46,49 +45,42 @@ class ProfileScreen extends StatelessWidget {
         builder: (context, state) {
           if (state is ProfileUnauthorizedState) {
             return Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.person_off_outlined,
-                    size: 64.r,
-                    color: Colors.grey,
-                  ),
-                  SizedBox(height: 12.h),
-                  Text(
-                    'Please login to view your profile',
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w500,
+              child: Padding(
+                padding: AppSpacing.page,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.person_off_outlined,
+                      size: 56,
+                      color: scheme.onSurfaceVariant,
                     ),
-                  ),
-                  SizedBox(height: 16.h),
-                  ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.black,
-                      foregroundColor: Colors.white,
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 32.w,
-                        vertical: 12.h,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8.r),
+                    const SizedBox(height: AppSpacing.md),
+                    Text(
+                      'Please sign in to view your profile',
+                      style: theme.textTheme.titleMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: AppSpacing.lg),
+                    SizedBox(
+                      width: 180,
+                      child: ElevatedButton(
+                        onPressed: () async {
+                          await Navigator.pushNamed(context, RouteName.login);
+                          if (context.mounted) {
+                            context.read<ProfileCubit>().load();
+                          }
+                        },
+                        child: const Text('Sign In'),
                       ),
                     ),
-                    onPressed: () async {
-                      await Navigator.pushNamed(context, RouteName.login);
-                      if (context.mounted) context.read<ProfileCubit>().load();
-                    },
-                    child: Text('Sign In', style: TextStyle(fontSize: 15.sp)),
-                  ),
-                ],
+                  ],
+                ),
               ),
             );
           }
           if (state is ProfileInitialState) {
-            return const Center(
-              child: CircularProgressIndicator(color: Colors.black),
-            );
+            return const Center(child: CircularProgressIndicator());
           }
           final user = context.read<ProfileCubit>().user;
           return _ProfileViewBody(user: user);
@@ -115,6 +107,9 @@ class _ProfileViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
     final name = (user.name != null && user.name!.trim().isNotEmpty)
         ? user.name!.trim()
         : 'User';
@@ -128,228 +123,103 @@ class _ProfileViewBody extends StatelessWidget {
         : (email.isNotEmpty ? email[0].toUpperCase() : '?');
 
     return SingleChildScrollView(
-      padding: EdgeInsets.all(16.r),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // 1. Header Profile Card
           Container(
-            width: double.infinity,
-            padding: EdgeInsets.all(20.r),
+            padding: const EdgeInsets.all(AppSpacing.xl),
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16.r),
-              boxShadow: const [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 8,
-                  offset: Offset(0, 2),
-                ),
-              ],
+              color: scheme.surfaceContainerLow,
+              borderRadius: AppRadius.card,
+              border: Border.all(color: scheme.outlineVariant),
             ),
             child: Column(
               children: [
                 CircleAvatar(
-                  radius: 42.r,
-                  backgroundColor: Colors.black,
+                  radius: 36,
+                  backgroundColor: scheme.primary,
+                  foregroundColor: scheme.onPrimary,
                   child: Text(
                     initial,
-                    style: TextStyle(
-                      fontSize: 34.sp,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                    style: theme.textTheme.headlineLarge?.copyWith(
+                      color: scheme.onPrimary,
                     ),
                   ),
                 ),
-                SizedBox(height: 12.h),
-                // Display Name prominently
+                const SizedBox(height: AppSpacing.md),
                 Text(
                   name,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 22.sp,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: theme.textTheme.headlineMedium,
                 ),
-                SizedBox(height: 6.h),
-                // Display Phone prominently
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.phone_android, size: 16.r, color: Colors.grey),
-                    SizedBox(width: 6.w),
-                    Text(
-                      phone,
-                      style: TextStyle(
-                        fontSize: 15.sp,
-                        color: Colors.black87,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  phone,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                  ),
                 ),
                 if (email.isNotEmpty) ...[
-                  SizedBox(height: 4.h),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.email_outlined,
-                        size: 15.r,
-                        color: Colors.grey,
-                      ),
-                      SizedBox(width: 6.w),
-                      Text(
-                        email,
-                        style: TextStyle(fontSize: 14.sp, color: Colors.grey),
-                      ),
-                    ],
-                  ),
+                  const SizedBox(height: AppSpacing.xxs),
+                  Text(email, style: theme.textTheme.bodySmall),
                 ],
               ],
             ),
           ),
-
-          SizedBox(height: 20.h),
-
-          // 2. Personal Information Display Card
+          const SizedBox(height: AppSpacing.xxl),
+          Text('PERSONAL INFORMATION', style: theme.textTheme.labelSmall),
+          const SizedBox(height: AppSpacing.sm),
           Container(
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16.r),
-              boxShadow: const [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 8,
-                  offset: Offset(0, 2),
-                ),
-              ],
+              color: scheme.surfaceContainerLow,
+              borderRadius: AppRadius.card,
+              border: Border.all(color: scheme.outlineVariant),
             ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 8.h),
-                  child: Text(
-                    'Personal Information',
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.grey,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                ),
                 ListTile(
-                  leading: const CircleAvatar(
-                    backgroundColor: Color(0xFFF0F0F0),
-                    child: Icon(Icons.person_outline, color: Colors.black),
-                  ),
-                  title: Text(
-                    'Name',
-                    style: TextStyle(fontSize: 13.sp, color: Colors.grey),
-                  ),
-                  subtitle: Text(
-                    name,
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black,
-                    ),
-                  ),
+                  leading: const Icon(Icons.person_outline),
+                  title: Text('Name', style: theme.textTheme.bodySmall),
+                  subtitle: Text(name, style: theme.textTheme.titleMedium),
                 ),
-                Divider(height: 1.h, indent: 16.w, endIndent: 16.w),
+                const Divider(),
                 ListTile(
-                  leading: const CircleAvatar(
-                    backgroundColor: Color(0xFFF0F0F0),
-                    child: Icon(Icons.phone_outlined, color: Colors.black),
-                  ),
-                  title: Text(
-                    'Phone Number',
-                    style: TextStyle(fontSize: 13.sp, color: Colors.grey),
-                  ),
-                  subtitle: Text(
-                    phone,
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black,
-                    ),
-                  ),
+                  leading: const Icon(Icons.phone_outlined),
+                  title: Text('Phone Number', style: theme.textTheme.bodySmall),
+                  subtitle: Text(phone, style: theme.textTheme.titleMedium),
                 ),
-                Divider(height: 1.h, indent: 16.w, endIndent: 16.w),
+                const Divider(),
                 ListTile(
-                  leading: const CircleAvatar(
-                    backgroundColor: Color(0xFFF0F0F0),
-                    child: Icon(Icons.email_outlined, color: Colors.black),
-                  ),
-                  title: Text(
-                    'Email Address',
-                    style: TextStyle(fontSize: 13.sp, color: Colors.grey),
-                  ),
+                  leading: const Icon(Icons.email_outlined),
+                  title: Text('Email Address', style: theme.textTheme.bodySmall),
                   subtitle: Text(
                     email.isNotEmpty ? email : 'Not set',
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black,
-                    ),
+                    style: theme.textTheme.titleMedium,
                   ),
                 ),
               ],
             ),
           ),
-
-          SizedBox(height: 20.h),
-
-          // 3. Optional Settings & Actions (Change Data & Change Password)
+          const SizedBox(height: AppSpacing.xxl),
+          Text('ACCOUNT SETTINGS', style: theme.textTheme.labelSmall),
+          const SizedBox(height: AppSpacing.sm),
           Container(
             decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16.r),
-              boxShadow: const [
-                BoxShadow(
-                  color: Colors.black12,
-                  blurRadius: 8,
-                  offset: Offset(0, 2),
-                ),
-              ],
+              color: scheme.surfaceContainerLow,
+              borderRadius: AppRadius.card,
+              border: Border.all(color: scheme.outlineVariant),
             ),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 8.h),
-                  child: Text(
-                    'Optional Actions',
-                    style: TextStyle(
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.grey,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                ),
-                // Optional action 1: Change profile data
                 ListTile(
-                  leading: const CircleAvatar(
-                    backgroundColor: Color(0xFFE8F0FE),
-                    child: Icon(Icons.edit_outlined, color: Colors.black),
-                  ),
-                  title: Text(
-                    'Change Profile Data',
-                    style: TextStyle(
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  subtitle: Text(
-                    'Update name, phone, or email (optional)',
-                    style: TextStyle(fontSize: 13.sp),
-                  ),
+                  leading: const Icon(Icons.edit_outlined),
+                  title: const Text('Change Profile Data'),
+                  subtitle: const Text('Update name, phone, or email'),
                   trailing: Icon(
                     Icons.arrow_forward_ios,
-                    size: 16.r,
-                    color: Colors.grey,
+                    size: 14,
+                    color: scheme.onSurfaceVariant,
                   ),
                   onTap: () => Navigator.push(
                     context,
@@ -361,28 +231,15 @@ class _ProfileViewBody extends StatelessWidget {
                     ),
                   ),
                 ),
-                Divider(height: 1.h, indent: 16.w, endIndent: 16.w),
-                // Optional action 2: Change password
+                const Divider(),
                 ListTile(
-                  leading: const CircleAvatar(
-                    backgroundColor: Color(0xFFFFF3E0),
-                    child: Icon(Icons.lock_outline, color: Colors.black),
-                  ),
-                  title: Text(
-                    'Change Password',
-                    style: TextStyle(
-                      fontSize: 15.sp,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  subtitle: Text(
-                    'Update your security password (optional)',
-                    style: TextStyle(fontSize: 13.sp),
-                  ),
+                  leading: const Icon(Icons.lock_outline),
+                  title: const Text('Change Password'),
+                  subtitle: const Text('Update your security password'),
                   trailing: Icon(
                     Icons.arrow_forward_ios,
-                    size: 16.r,
-                    color: Colors.grey,
+                    size: 14,
+                    color: scheme.onSurfaceVariant,
                   ),
                   onTap: () => Navigator.push(
                     context,
@@ -397,28 +254,17 @@ class _ProfileViewBody extends StatelessWidget {
               ],
             ),
           ),
-
-          SizedBox(height: 24.h),
-
-          // 4. Sign Out Button
+          const SizedBox(height: AppSpacing.xxl),
           OutlinedButton.icon(
             style: OutlinedButton.styleFrom(
-              foregroundColor: Colors.red,
-              side: const BorderSide(color: Colors.red),
-              minimumSize: Size.fromHeight(48.h),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10.r),
-              ),
+              foregroundColor: scheme.error,
+              side: BorderSide(color: scheme.error, width: 1.2),
             ),
-            icon: Icon(Icons.logout_rounded, size: 20.r),
-            label: Text(
-              'Sign Out',
-              style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold),
-            ),
+            icon: const Icon(Icons.logout_rounded, size: 20),
+            label: const Text('Sign Out'),
             onPressed: () => _logout(context),
           ),
-
-          SizedBox(height: 20.h),
+          const SizedBox(height: AppSpacing.xxl),
         ],
       ),
     );
