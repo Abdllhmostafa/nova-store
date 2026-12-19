@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nova_store/core/di/injection.dart';
 import 'package:nova_store/core/routes/route_name.dart';
-import 'package:nova_store/features/auth/presentation/manager/Auth_cubit.dart';
+import 'package:nova_store/features/auth/presentation/manager/auth_cubit.dart';
 import 'package:nova_store/features/auth/presentation/screens/login_screen.dart';
 import 'package:nova_store/features/cart/presentation/screens/cart_screen.dart';
 import 'package:nova_store/features/layout/domain/entity/products_entity.dart';
@@ -20,6 +21,8 @@ import 'package:nova_store/features/splash/presentation/screens/splash_screen.da
 import 'package:nova_store/features/wish_list/presentation/screens/wish_list_screen.dart';
 
 class AppRouters {
+  static final GlobalKey<NavigatorState> navigatorKey =
+      GlobalKey<NavigatorState>();
   Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case RouteName.splash:
