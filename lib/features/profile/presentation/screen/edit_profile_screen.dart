@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:nova_store/core/theme/theme.dart';
 import 'package:nova_store/features/auth/presentation/widgets/auth_button_widget.dart';
 import 'package:nova_store/features/auth/presentation/widgets/custom_text_field.dart';
 import 'package:nova_store/features/profile/presentation/manager/profile_cubit.dart';
@@ -45,7 +45,6 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
     final newEmail = _email.text.trim();
     final newPhone = _phone.text.trim();
 
-    // Fields are optional: if unchanged, don't re-send or send null
     final resolvedName = newName.isNotEmpty
         ? newName
         : (currentUser.name ?? '');
@@ -63,6 +62,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = NovaColors.of(context);
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Change Profile Data'),
@@ -76,7 +78,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             messenger.showSnackBar(
               SnackBar(
                 content: Text(state.message),
-                backgroundColor: Colors.green,
+                backgroundColor: colors.inStock,
               ),
             );
             Navigator.pop(context);
@@ -84,7 +86,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             messenger.showSnackBar(
               SnackBar(
                 content: Text(state.message),
-                backgroundColor: Colors.red,
+                backgroundColor: theme.colorScheme.error,
               ),
             );
           }
@@ -93,7 +95,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
           final isSaving = state is ProfileSavingState;
 
           return SingleChildScrollView(
-            padding: EdgeInsets.all(16.r),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Form(
               key: _formKey,
               child: Column(
@@ -101,9 +103,11 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 children: [
                   Text(
                     'Update your personal information (optional)',
-                    style: TextStyle(color: Colors.grey, fontSize: 14.sp),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                   ),
-                  SizedBox(height: 16.h),
+                  const SizedBox(height: AppSpacing.lg),
                   CustomTextField(
                     label: 'Name (Optional)',
                     hint: 'Enter your name',
@@ -115,7 +119,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           : null;
                     },
                   ),
-                  SizedBox(height: 12.h),
+                  const SizedBox(height: AppSpacing.md),
                   CustomTextField(
                     label: 'Email (Optional)',
                     hint: 'Enter your email',
@@ -128,7 +132,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                       return ok ? null : 'Please enter a valid email address';
                     },
                   ),
-                  SizedBox(height: 12.h),
+                  const SizedBox(height: AppSpacing.md),
                   CustomTextField(
                     label: 'Phone (Optional)',
                     hint: '01012345678',
@@ -140,15 +144,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           : 'Please enter a valid Egyptian phone number';
                     },
                   ),
-                  SizedBox(height: 24.h),
-                  isSaving
-                      ? const Center(
-                          child: CircularProgressIndicator(color: Colors.black),
-                        )
-                      : AuthButtonWidget(
-                          text: 'Save changes',
-                          onPressed: _save,
-                        ),
+                  const SizedBox(height: AppSpacing.xxl),
+                  AuthButtonWidget(
+                    text: 'Save changes',
+                    isLoading: isSaving,
+                    onPressed: _save,
+                  ),
                 ],
               ),
             ),

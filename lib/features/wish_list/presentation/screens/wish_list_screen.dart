@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/routes/route_name.dart';
+import 'package:nova_store/core/theme/theme.dart';
 import 'package:nova_store/core/utils/price_formatter.dart';
 import 'package:nova_store/features/layout/domain/entity/products_entity.dart';
 import 'package:nova_store/features/wish_list/presentation/manager/wish_list_cubit.dart';
@@ -24,13 +24,10 @@ class _WishlistScreenState extends State<WishlistScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
-        title: const Text('My Wishlist'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('My Wishlist'), centerTitle: true),
       body: BlocBuilder<WishlistCubit, WishlistState>(
         builder: (context, state) {
           if (state is WishlistUnauthorizedState) {
@@ -57,23 +54,23 @@ class _WishlistScreenState extends State<WishlistScreen> {
               return Center(
                 child: Text(
                   'Your wishlist is empty',
-                  style: TextStyle(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.bold,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
               );
             }
             return ListView.separated(
-              padding: EdgeInsets.all(16.r),
+              padding: const EdgeInsets.all(AppSpacing.lg),
               itemCount: state.products.length,
-              separatorBuilder: (_, __) => SizedBox(height: 12.h),
+              separatorBuilder: (_, _) => const Padding(
+                padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                child: Divider(),
+              ),
               itemBuilder: (_, i) => _WishlistTile(product: state.products[i]),
             );
           }
-          return const Center(
-            child: CircularProgressIndicator(color: Colors.black),
-          );
+          return const Center(child: CircularProgressIndicator());
         },
       ),
     );
@@ -86,79 +83,76 @@ class _WishlistTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = NovaColors.of(context);
+
     return InkWell(
-      borderRadius: BorderRadius.circular(12.r),
+      borderRadius: AppRadius.card,
       onTap: () => Navigator.pushNamed(
         context,
         RouteName.productDetails,
         arguments: product,
       ),
-      child: Container(
-        padding: EdgeInsets.all(8.r),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: Colors.grey.shade200),
-          borderRadius: BorderRadius.circular(12.r),
-        ),
-        child: Row(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8.r),
-              child: Container(
-                width: 90.r,
-                height: 90.r,
-                color: Colors.grey.shade100,
-                child: Image.network(
-                  product.imageCover,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) =>
-                      const Icon(Icons.image_not_supported_outlined),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: AppRadius.card,
+            child: Container(
+              width: 88,
+              height: 104,
+              color: colors.imagePlaceholder,
+              child: Image.network(
+                product.imageCover,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => Icon(
+                  Icons.image_not_supported_outlined,
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
             ),
-            SizedBox(width: 12.w),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    product.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 14.sp,
-                    ),
+          ),
+          const SizedBox(width: AppSpacing.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  product.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall,
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                NovaPrice(
+                  price: PriceFormatter.egp(product.price),
+                  oldPrice: product.hasDiscount
+                      ? PriceFormatter.egp(product.oldPrice!)
+                      : null,
+                ),
+                TextButton.icon(
+                  style: TextButton.styleFrom(
+                    foregroundColor: theme.colorScheme.secondary,
+                    padding: EdgeInsets.zero,
+                    visualDensity: VisualDensity.compact,
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    PriceFormatter.egp(product.price),
-                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  icon: const Icon(Icons.straighten, size: 16),
+                  label: Text(
+                    product.inStock ? 'Choose Size & Color' : 'Out of stock',
                   ),
-                  TextButton.icon(
-                    style: TextButton.styleFrom(
-                      foregroundColor: Colors.black,
-                      padding: EdgeInsets.zero,
-                      visualDensity: VisualDensity.compact,
-                    ),
-                    icon: const Icon(Icons.straighten, size: 18),
-                    label: Text(
-                      product.inStock ? 'Choose Size & Color' : 'Out of stock',
-                    ),
-                    onPressed: product.inStock
-                        ? () => Navigator.pushNamed(
-                            context,
-                            RouteName.productDetails,
-                            arguments: product,
-                          )
-                        : null,
-                  ),
-                ],
-              ),
+                  onPressed: product.inStock
+                      ? () => Navigator.pushNamed(
+                          context,
+                          RouteName.productDetails,
+                          arguments: product,
+                        )
+                      : null,
+                ),
+              ],
             ),
-            WishlistButton(productId: product.id),
-          ],
-        ),
+          ),
+          WishlistButton(productId: product.id),
+        ],
       ),
     );
   }
@@ -177,21 +171,26 @@ class _Message extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(text, textAlign: TextAlign.center),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.black,
-              foregroundColor: Colors.white,
+      child: Padding(
+        padding: AppSpacing.page,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              text,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyLarge,
             ),
-            onPressed: onPressed,
-            child: Text(label),
-          ),
-        ],
+            const SizedBox(height: AppSpacing.lg),
+            SizedBox(
+              width: 180,
+              child: ElevatedButton(onPressed: onPressed, child: Text(label)),
+            ),
+          ],
+        ),
       ),
     );
   }
