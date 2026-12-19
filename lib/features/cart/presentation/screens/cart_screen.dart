@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/routes/route_name.dart';
+import 'package:nova_store/core/theme/theme.dart';
 import 'package:nova_store/core/utils/price_formatter.dart';
 import 'package:nova_store/features/cart/domain/entity/cart_item_entity.dart';
 import 'package:nova_store/features/cart/presentation/manager/cart_cubit.dart';
@@ -23,16 +23,18 @@ class _CartScreenState extends State<CartScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
       appBar: AppBar(
-        title: const Text('My Cart'),
+        title: const Text('My Bag'),
         centerTitle: true,
         actions: [
           BlocBuilder<CartCubit, CartState>(
             builder: (context, state) {
               if (state is CartSuccessState && !state.cart.isEmpty) {
                 return IconButton(
-                  tooltip: 'Clear cart',
+                  tooltip: 'Clear bag',
                   icon: const Icon(Icons.delete_sweep_outlined),
                   onPressed: () => context.read<CartCubit>().clear(),
                 );
@@ -66,10 +68,9 @@ class _CartScreenState extends State<CartScreen> {
             if (cart.isEmpty) {
               return Center(
                 child: Text(
-                  'Your cart is empty',
-                  style: TextStyle(
-                    fontSize: 16.sp,
-                    fontWeight: FontWeight.bold,
+                  'Your bag is empty',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
               );
@@ -78,9 +79,12 @@ class _CartScreenState extends State<CartScreen> {
               children: [
                 Expanded(
                   child: ListView.separated(
-                    padding: EdgeInsets.all(16.r),
+                    padding: const EdgeInsets.all(AppSpacing.lg),
                     itemCount: cart.items.length,
-                    separatorBuilder: (_, __) => SizedBox(height: 12.h),
+                    separatorBuilder: (_, _) => const Padding(
+                      padding: EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                      child: Divider(),
+                    ),
                     itemBuilder: (_, i) => _CartItemTile(item: cart.items[i]),
                   ),
                 ),
@@ -88,9 +92,7 @@ class _CartScreenState extends State<CartScreen> {
               ],
             );
           }
-          return const Center(
-            child: CircularProgressIndicator(color: Colors.black),
-          );
+          return const Center(child: CircularProgressIndicator());
         },
       ),
     );
@@ -103,90 +105,96 @@ class _CartItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final colors = NovaColors.of(context);
     final cubit = context.read<CartCubit>();
     final variantLabel = [
       if (item.size.isNotEmpty) 'Size: ${item.size}',
       if (item.color.isNotEmpty) 'Color: ${item.color}',
     ].join('  •  ');
 
-    return Container(
-      padding: EdgeInsets.all(8.r),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: Colors.grey.shade200),
-        borderRadius: BorderRadius.circular(12.r),
-      ),
-      child: Row(
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8.r),
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ClipRRect(
+          borderRadius: AppRadius.card,
+          child: Container(
+            width: 88,
+            height: 104,
+            color: colors.imagePlaceholder,
             child: Image.network(
               item.imageCover,
-              width: 80.r,
-              height: 80.r,
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => SizedBox(
-                width: 80.r,
-                height: 80.r,
-                child: const Icon(Icons.image_not_supported_outlined),
+              errorBuilder: (_, _, _) => Icon(
+                Icons.image_not_supported_outlined,
+                color: scheme.onSurfaceVariant,
               ),
             ),
           ),
-          SizedBox(width: 12.w),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item.title,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 14.sp,
+        ),
+        const SizedBox(width: AppSpacing.md),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Text(
+                      item.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall,
+                    ),
                   ),
-                ),
-                if (variantLabel.isNotEmpty) ...[
-                  const SizedBox(height: 2),
-                  Text(
-                    variantLabel,
-                    style: TextStyle(color: Colors.grey.shade700, fontSize: 12.sp),
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    icon: Icon(
+                      Icons.close,
+                      size: 18,
+                      color: scheme.onSurfaceVariant,
+                    ),
+                    onPressed: () => cubit.removeItem(item.sku),
                   ),
                 ],
-                const SizedBox(height: 4),
-                Text(
-                  PriceFormatter.egp(item.unitPrice),
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-                Row(
-                  children: [
-                    IconButton(
-                      visualDensity: VisualDensity.compact,
-                      icon: const Icon(Icons.remove_circle_outline),
-                      onPressed: () =>
-                          cubit.updateQuantity(item.sku, item.quantity - 1),
-                    ),
-                    Text(
-                      '${item.quantity}',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    IconButton(
-                      visualDensity: VisualDensity.compact,
-                      icon: const Icon(Icons.add_circle_outline),
-                      onPressed: () =>
-                          cubit.updateQuantity(item.sku, item.quantity + 1),
-                    ),
-                  ],
-                ),
+              ),
+              if (variantLabel.isNotEmpty) ...[
+                Text(variantLabel, style: theme.textTheme.bodySmall),
+                const SizedBox(height: AppSpacing.xs),
               ],
-            ),
+              NovaPrice(price: PriceFormatter.egp(item.unitPrice)),
+              const SizedBox(height: AppSpacing.xs),
+              Row(
+                children: [
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.remove, size: 18),
+                    onPressed: () =>
+                        cubit.updateQuantity(item.sku, item.quantity - 1),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.sm,
+                    ),
+                    child: Text(
+                      '${item.quantity}',
+                      style: theme.textTheme.titleSmall,
+                    ),
+                  ),
+                  IconButton(
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.add, size: 18),
+                    onPressed: () =>
+                        cubit.updateQuantity(item.sku, item.quantity + 1),
+                  ),
+                ],
+              ),
+            ],
           ),
-          IconButton(
-            icon: const Icon(Icons.delete_outline, color: Colors.red),
-            onPressed: () => cubit.removeItem(item.sku),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
@@ -197,26 +205,29 @@ class _TotalBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
     return SafeArea(
       child: Container(
-        padding: EdgeInsets.all(16.r),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border(top: BorderSide(color: Colors.grey.shade200)),
+          color: scheme.surface,
+          border: Border(top: BorderSide(color: scheme.outlineVariant)),
         ),
-        child: Row(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(
-              child: Text(
-                'Total: ${PriceFormatter.egp(total)}',
-                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
-              ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('TOTAL', style: theme.textTheme.labelLarge),
+                NovaPrice(price: PriceFormatter.egp(total), large: true),
+              ],
             ),
+            const SizedBox(height: AppSpacing.md),
             ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.black,
-                foregroundColor: Colors.white,
-              ),
               onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('Checkout coming soon')),
               ),
@@ -242,21 +253,29 @@ class _Message extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(text, textAlign: TextAlign.center),
-          const SizedBox(height: 12),
-          ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.black,
-              foregroundColor: Colors.white,
+      child: Padding(
+        padding: AppSpacing.page,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              text,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyLarge,
             ),
-            onPressed: onPressed,
-            child: Text(buttonLabel),
-          ),
-        ],
+            const SizedBox(height: AppSpacing.lg),
+            SizedBox(
+              width: 180,
+              child: ElevatedButton(
+                onPressed: onPressed,
+                child: Text(buttonLabel),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

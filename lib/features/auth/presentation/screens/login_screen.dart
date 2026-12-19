@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/constants/app_assets.dart';
 import 'package:nova_store/core/routes/route_name.dart';
+import 'package:nova_store/core/theme/theme.dart';
 import 'package:nova_store/features/auth/presentation/manager/auth_cubit.dart';
 import 'package:nova_store/features/auth/presentation/manager/auth_state.dart';
 import 'package:nova_store/features/auth/presentation/widgets/auth_button_widget.dart';
@@ -49,10 +49,6 @@ class _LoginScreenState extends State<LoginScreen> {
             child: const Text('Cancel'),
           ),
           ElevatedButton(
-            style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.black,
-              foregroundColor: Colors.white,
-            ),
             onPressed: () {
               final email = resetEmailController.text.trim();
               if (email.isEmpty || !email.contains('@')) return;
@@ -68,18 +64,21 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
     return Scaffold(
       appBar: AppBar(
         title: Image.asset(
-          AppAssets.novaLogoBanner,
-          height: 26.h,
+          AppAssets.novaLogoBannerTransparent,
+          height: 24,
           fit: BoxFit.contain,
+          color: scheme.onSurface,
         ),
         centerTitle: true,
-        foregroundColor: Colors.white,
       ),
       body: Padding(
-        padding: EdgeInsets.all(12.r),
+        padding: AppSpacing.page,
         child: Center(
           child: SingleChildScrollView(
             child: Form(
@@ -90,7 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(state.message),
-                        backgroundColor: Colors.green,
+                        backgroundColor: NovaColors.of(context).inStock,
                       ),
                     );
                     if (Navigator.canPop(context)) {
@@ -102,23 +101,32 @@ class _LoginScreenState extends State<LoginScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(state.message),
-                        backgroundColor: Colors.green,
+                        backgroundColor: NovaColors.of(context).inStock,
                       ),
                     );
                   } else if (state is ErrorState) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(state.errorMessage),
-                        backgroundColor: Colors.red,
+                        backgroundColor: scheme.error,
                       ),
                     );
                   }
                 },
                 builder: (context, state) {
                   return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      SizedBox(height: 16.h),
+                      Text('SIGN IN', style: theme.textTheme.displaySmall),
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        'Welcome back to Nova Store',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.xxl),
                       CustomTextField(
                         label: 'Email',
                         hint: 'Enter your email',
@@ -137,7 +145,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           return null;
                         },
                       ),
-                      SizedBox(height: 12.h),
+                      const SizedBox(height: AppSpacing.md),
                       CustomTextField(
                         isPassword: true,
                         label: 'Password',
@@ -157,37 +165,46 @@ class _LoginScreenState extends State<LoginScreen> {
                         alignment: Alignment.centerRight,
                         child: TextButton(
                           onPressed: _showForgotPasswordDialog,
-                          child: const Text(
-                            'Forgot password?',
-                            style: TextStyle(color: Colors.black87),
+                          style: TextButton.styleFrom(
+                            foregroundColor: scheme.secondary,
                           ),
+                          child: const Text('Forgot password?'),
                         ),
                       ),
-                      SizedBox(height: 8.h),
-                      state is LoadingState
-                          ? const CircularProgressIndicator(color: Colors.black)
-                          : AuthButtonWidget(
-                              text: 'Login',
-                              onPressed: () {
-                                if (_formKey.currentState!.validate()) {
-                                  context.read<AuthCubit>().login(
-                                    _emailController.text.trim(),
-                                    _passwordController.text,
-                                  );
-                                }
-                              },
-                            ),
-                      SizedBox(height: 12.h),
-                      InkWell(
-                        onTap: () {
-                          Navigator.pushNamed(context, RouteName.register);
+                      const SizedBox(height: AppSpacing.sm),
+                      AuthButtonWidget(
+                        text: 'Login',
+                        isLoading: state is LoadingState,
+                        onPressed: () {
+                          if (_formKey.currentState!.validate()) {
+                            context.read<AuthCubit>().login(
+                              _emailController.text.trim(),
+                              _passwordController.text,
+                            );
+                          }
                         },
-                        child: Text(
-                          "Don't have an account? Register",
-                          style: TextStyle(
-                            color: Colors.black,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14.sp,
+                      ),
+                      const SizedBox(height: AppSpacing.lg),
+                      Center(
+                        child: TextButton(
+                          onPressed: () {
+                            Navigator.pushNamed(context, RouteName.register);
+                          },
+                          child: Text.rich(
+                            TextSpan(
+                              text: "Don't have an account? ",
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: scheme.onSurfaceVariant,
+                              ),
+                              children: [
+                                TextSpan(
+                                  text: 'Register',
+                                  style: theme.textTheme.labelLarge?.copyWith(
+                                    color: scheme.secondary,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),

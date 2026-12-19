@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/constants/app_assets.dart';
 import 'package:nova_store/core/routes/route_name.dart';
+import 'package:nova_store/core/theme/theme.dart';
 import 'package:nova_store/features/auth/domain/entity/register_request_entity.dart';
 import 'package:nova_store/features/auth/presentation/manager/auth_cubit.dart';
 import 'package:nova_store/features/auth/presentation/manager/auth_state.dart';
@@ -36,18 +36,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
     return Scaffold(
       appBar: AppBar(
         title: Image.asset(
-          AppAssets.novaLogoBanner,
-          height: 26.h,
+          AppAssets.novaLogoBannerTransparent,
+          height: 24,
           fit: BoxFit.contain,
+          color: scheme.onSurface,
         ),
         centerTitle: true,
-        foregroundColor: Colors.white,
       ),
       body: Padding(
-        padding: EdgeInsets.all(12.r),
+        padding: AppSpacing.page,
         child: Center(
           child: SingleChildScrollView(
             child: Form(
@@ -58,7 +61,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(state.message),
-                        backgroundColor: Colors.green,
+                        backgroundColor: NovaColors.of(context).inStock,
                       ),
                     );
                     Navigator.pushNamedAndRemoveUntil(
@@ -70,15 +73,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(state.errorMessage),
-                        backgroundColor: Colors.red,
+                        backgroundColor: scheme.error,
                       ),
                     );
                   }
                 },
                 builder: (context, state) {
                   return Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      SizedBox(height: 12.h),
+                      const SizedBox(height: AppSpacing.md),
+                      Text('CREATE ACCOUNT', style: theme.textTheme.displaySmall),
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        'Join Nova Store to track your bag and wishlist',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.xxl),
                       CustomTextField(
                         label: 'Name',
                         hint: 'Enter your name',
@@ -93,7 +106,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           return null;
                         },
                       ),
-                      SizedBox(height: 12.h),
+                      const SizedBox(height: AppSpacing.md),
                       CustomTextField(
                         label: 'Email',
                         hint: 'Enter your email',
@@ -112,7 +125,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           return null;
                         },
                       ),
-                      SizedBox(height: 12.h),
+                      const SizedBox(height: AppSpacing.md),
                       CustomTextField(
                         isPassword: true,
                         label: 'Password',
@@ -128,7 +141,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           return null;
                         },
                       ),
-                      SizedBox(height: 12.h),
+                      const SizedBox(height: AppSpacing.md),
                       CustomTextField(
                         isPassword: true,
                         label: 'Confirm Password',
@@ -144,7 +157,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           return null;
                         },
                       ),
-                      SizedBox(height: 12.h),
+                      const SizedBox(height: AppSpacing.md),
                       CustomTextField(
                         label: 'Phone',
                         hint: '01012345678',
@@ -163,27 +176,25 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           return null;
                         },
                       ),
-                      SizedBox(height: 16.h),
-                      state is LoadingState
-                          ? const CircularProgressIndicator(color: Colors.black)
-                          : AuthButtonWidget(
-                              text: 'Done',
-                              onPressed: () {
-                                if (_formKey.currentState!.validate()) {
-                                  final requestEntity = RegisterRequestEntity(
-                                    name: _nameController.text.trim(),
-                                    email: _emailController.text.trim(),
-                                    password: _passwordController.text,
-                                    rePassword: _rePasswordController.text,
-                                    phone: _phoneController.text.trim(),
-                                  );
+                      const SizedBox(height: AppSpacing.xxl),
+                      AuthButtonWidget(
+                        text: 'Create Account',
+                        isLoading: state is LoadingState,
+                        onPressed: () {
+                          if (_formKey.currentState!.validate()) {
+                            final requestEntity = RegisterRequestEntity(
+                              name: _nameController.text.trim(),
+                              email: _emailController.text.trim(),
+                              password: _passwordController.text,
+                              rePassword: _rePasswordController.text,
+                              phone: _phoneController.text.trim(),
+                            );
 
-                                  context.read<AuthCubit>().register(
-                                    requestEntity,
-                                  );
-                                }
-                              },
-                            ),
+                            context.read<AuthCubit>().register(requestEntity);
+                          }
+                        },
+                      ),
+                      const SizedBox(height: AppSpacing.xxl),
                     ],
                   );
                 },

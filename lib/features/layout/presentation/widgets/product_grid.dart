@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:nova_store/core/theme/theme.dart';
 import 'package:nova_store/core/utils/price_formatter.dart';
 import 'package:nova_store/features/layout/domain/entity/products_entity.dart';
 import 'package:nova_store/features/layout/presentation/widgets/nova_loading_widget.dart';
+import 'package:nova_store/features/wish_list/presentation/widgets/wish_list_button.dart';
 
 class ProductsGrid extends StatelessWidget {
   final List<ProductEntity> products;
@@ -10,138 +11,140 @@ class ProductsGrid extends StatelessWidget {
 
   const ProductsGrid({super.key, required this.products, this.onProductTap});
 
+  String? _discountLabel(ProductEntity p) {
+    if (!p.hasDiscount) return null;
+    final pct = (((p.oldPrice! - p.price) / p.oldPrice!) * 100).round();
+    return pct > 0 ? '-$pct%' : null;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = NovaColors.of(context);
+
     return GridView.builder(
-      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 12.h),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
-        childAspectRatio: 0.68,
-        crossAxisSpacing: 12.w,
-        mainAxisSpacing: 12.h,
+        childAspectRatio: 0.62,
+        crossAxisSpacing: AppSpacing.gridGap,
+        mainAxisSpacing: AppSpacing.lg,
       ),
       itemCount: products.length,
       itemBuilder: (context, index) {
         final product = products[index];
-        final hasDiscount = product.hasDiscount;
+        final discount = _discountLabel(product);
+
         return InkWell(
           onTap: () => onProductTap?.call(product),
-          borderRadius: BorderRadius.circular(12.r),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(color: Colors.grey.shade200),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.grey.withValues(alpha: 0.05),
-                  blurRadius: 5,
-                  spreadRadius: 1,
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(12.r),
-                    ),
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        Container(
-                          color: Colors.grey.shade100,
-                          child: Image.network(
-                            product.imageCover,
-                            fit: BoxFit.cover,
-                            loadingBuilder: (context, child, loadingProgress) {
-                              if (loadingProgress == null) return child;
-                              return Center(
-                                child: NovaLoadingWidget(
-                                  height: 18.h,
-                                  useBadge: true,
-                                ),
-                              );
-                            },
-                            errorBuilder: (_, __, ___) => const Center(
-                              child: Icon(
-                                Icons.error_outline,
-                                color: Colors.red,
-                              ),
-                            ),
-                          ),
-                        ),
-                        if (!product.inStock)
-                          Positioned(
-                            top: 8.h,
-                            left: 8.w,
-                            child: Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 8.w,
-                                vertical: 4.h,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.red.shade700,
-                                borderRadius: BorderRadius.circular(6.r),
-                              ),
-                              child: Text(
-                                'Out of stock',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 10.sp,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.all(8.r),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+          borderRadius: AppRadius.card,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: AppRadius.card,
+                  child: Stack(
+                    fit: StackFit.expand,
                     children: [
-                      Text(
-                        product.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13.sp,
+                      Container(
+                        color: colors.imagePlaceholder,
+                        child: Image.network(
+                          product.imageCover,
+                          fit: BoxFit.cover,
+                          loadingBuilder: (context, child, loadingProgress) {
+                            if (loadingProgress == null) return child;
+                            return const Center(
+                              child: NovaLoadingWidget(
+                                height: 18,
+                                useBadge: true,
+                              ),
+                            );
+                          },
+                          errorBuilder: (_, _, _) => Center(
+                            child: Icon(
+                              Icons.image_not_supported_outlined,
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
                         ),
                       ),
-                      SizedBox(height: 6.h),
-                      Row(
-                        children: [
-                          Text(
-                            PriceFormatter.egp(product.price),
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 13.sp,
+                      if (!product.inStock)
+                        Positioned(
+                          top: AppSpacing.sm,
+                          left: AppSpacing.sm,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: colors.outOfStock,
+                              borderRadius: AppRadius.xsAll,
+                            ),
+                            child: Text(
+                              'OUT OF STOCK',
+                              style: AppPriceStyles.badge(AppColors.white),
                             ),
                           ),
-                          if (hasDiscount) ...[
-                            SizedBox(width: 6.w),
-                            Text(
-                              PriceFormatter.egpValue(product.oldPrice!),
-                              style: TextStyle(
-                                color: Colors.grey,
-                                fontSize: 11.sp,
-                                decoration: TextDecoration.lineThrough,
+                        )
+                      else if (discount != null)
+                        Positioned(
+                          top: AppSpacing.sm,
+                          left: AppSpacing.sm,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: colors.discountBackground,
+                              borderRadius: AppRadius.xsAll,
+                            ),
+                            child: Text(
+                              discount,
+                              style: AppPriceStyles.discount(
+                                colors.discountForeground,
                               ),
                             ),
-                          ],
-                        ],
+                          ),
+                        ),
+                      Positioned(
+                        top: AppSpacing.sm,
+                        right: AppSpacing.sm,
+                        child: Container(
+                          padding: const EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.surface.withValues(
+                              alpha: 0.9,
+                            ),
+                            shape: BoxShape.circle,
+                          ),
+                          child: WishlistButton(
+                            productId: product.id,
+                            size: 18,
+                          ),
+                        ),
                       ),
                     ],
                   ),
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                product.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleSmall,
+              ),
+              const SizedBox(height: AppSpacing.xxs),
+              NovaPrice(
+                price: PriceFormatter.egp(product.price),
+                oldPrice: product.hasDiscount
+                    ? PriceFormatter.egp(product.oldPrice!)
+                    : null,
+              ),
+            ],
           ),
         );
       },

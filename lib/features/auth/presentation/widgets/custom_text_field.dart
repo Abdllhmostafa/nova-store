@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomTextField extends StatefulWidget {
   final String label;
@@ -9,7 +8,7 @@ class CustomTextField extends StatefulWidget {
   final TextInputType keyboardType;
   final bool isPassword;
   final Widget? prefixIcon;
-  final Color labelColor;
+  final Color? labelColor;
 
   const CustomTextField({
     super.key,
@@ -20,7 +19,7 @@ class CustomTextField extends StatefulWidget {
     this.keyboardType = TextInputType.text,
     this.isPassword = false,
     this.prefixIcon,
-    this.labelColor = Colors.white,
+    this.labelColor,
   });
 
   @override
@@ -32,24 +31,23 @@ class _CustomTextFieldState extends State<CustomTextField> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return TextFormField(
       controller: widget.controller,
       validator: widget.validator,
       keyboardType: widget.keyboardType,
       obscureText: widget.isPassword ? _obscureText : false,
-      style: TextStyle(fontSize: 16.sp, color: Colors.black87),
+      style: theme.textTheme.bodyLarge,
       decoration: InputDecoration(
+        labelText: widget.label,
         hintText: widget.hint,
-        hintStyle: TextStyle(fontSize: 14.sp, color: Colors.black45),
-        filled: true,
-        fillColor: Colors.white,
         prefixIcon: widget.prefixIcon,
         suffixIcon: widget.isPassword
             ? IconButton(
                 icon: Icon(
                   _obscureText ? Icons.visibility_off : Icons.visibility,
-                  color: Colors.black,
-                  size: 22.r,
+                  size: 20,
                 ),
                 onPressed: () {
                   setState(() {
@@ -58,30 +56,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 },
               )
             : null,
-        contentPadding: EdgeInsets.symmetric(
-          horizontal: 16.w,
-          vertical: 16.h,
-        ),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15.r),
-          borderSide: BorderSide.none,
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15.r),
-          borderSide: const BorderSide(color: Colors.black, width: 1.5),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15.r),
-          borderSide: const BorderSide(color: Colors.black, width: 1.5),
-        ),
-        errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15.r),
-          borderSide: const BorderSide(color: Colors.red, width: 1.5),
-        ),
-        focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15.r),
-          borderSide: const BorderSide(color: Colors.red, width: 1.5),
-        ),
       ),
     );
   }
