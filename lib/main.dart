@@ -1,20 +1,25 @@
 import 'dart:async';
 
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/di/injection.dart';
-import 'package:nova_store/core/network/session_expiry_notifier.dart';
 import 'package:nova_store/core/routes/app_routers.dart';
 import 'package:nova_store/core/routes/route_name.dart';
+import 'package:nova_store/features/auth/domain/repos/auth_repo.dart';
 import 'package:nova_store/features/auth/presentation/manager/auth_cubit.dart';
 import 'package:nova_store/features/cart/presentation/manager/cart_cubit.dart';
 import 'package:nova_store/features/layout/presentation/manager/categories_cubit.dart';
 import 'package:nova_store/features/layout/presentation/manager/home_cubit.dart';
 import 'package:nova_store/features/wish_list/presentation/manager/wish_list_cubit.dart';
+import 'package:nova_store/firebase_options.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   configureDependencies();
   runApp(const MyApp());
 }
@@ -28,39 +33,32 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
   final AppRouters _appRouters = AppRouters();
-  StreamSubscription<void>? _sessionExpiredSubscription;
+  late final CartCubit _cartCubit;
+  late final WishlistCubit _wishlistCubit;
+  StreamSubscription<bool>? _authSubscription;
 
   @override
   void initState() {
     super.initState();
-    _sessionExpiredSubscription = getIt<SessionExpiryNotifier>()
-        .onSessionExpired
-        .listen((_) {
-          _handleSessionExpired();
-        });
-  }
+    _cartCubit = getIt<CartCubit>();
+    _wishlistCubit = getIt<WishlistCubit>();
 
-  void _handleSessionExpired() {
-    final navigator = AppRouters.navigatorKey.currentState;
-    final context = AppRouters.navigatorKey.currentContext;
-    if (navigator == null) return;
-
-    if (context != null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'Session expired. Please sign in again — your cart is saved.',
-          ),
-        ),
-      );
-    }
-
-    navigator.pushNamedAndRemoveUntil(RouteName.login, (route) => false);
+    // Keep cart & wishlist synchronized with Firebase Auth session state.
+    _authSubscription = getIt<AuthRepo>().authStateChanges.listen((isSignedIn) {
+      if (!isSignedIn) {
+        _cartCubit.reset();
+        _wishlistCubit.reset();
+      } else {
+        _wishlistCubit.getWishlist();
+      }
+    });
   }
 
   @override
   void dispose() {
-    _sessionExpiredSubscription?.cancel();
+    _authSubscription?.cancel();
+    _cartCubit.close();
+    _wishlistCubit.close();
     super.dispose();
   }
 
@@ -69,12 +67,12 @@ class _MyAppState extends State<MyApp> {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => getIt<AuthCubit>()),
-        BlocProvider(create: (context) => getIt<CategoriesCubit>()),
-        BlocProvider(create: (context) => getIt<HomeCubit>()..getProducts()),
-        BlocProvider(create: (context) => getIt<CartCubit>()),
         BlocProvider(
-          create: (context) => getIt<WishlistCubit>()..getWishlist(),
+          create: (context) => getIt<CategoriesCubit>()..getCategories(),
         ),
+        BlocProvider(create: (context) => getIt<HomeCubit>()..getProducts()),
+        BlocProvider.value(value: _cartCubit),
+        BlocProvider.value(value: _wishlistCubit),
       ],
       child: ScreenUtilInit(
         designSize: const Size(375, 812),

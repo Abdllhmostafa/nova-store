@@ -1,13 +1,12 @@
-import 'package:dio/dio.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:injectable/injectable.dart';
-import 'package:nova_store/core/network/dio_client.dart';
-import 'package:nova_store/core/services/app_service.dart';
 
 @module
 abstract class RegisterModule {
   @lazySingleton
-  Dio dio(DioClient dioClient) => dioClient.dio;
+  FirebaseAuth get firebaseAuth => FirebaseAuth.instance;
 
   @lazySingleton
-  AppService authApiService(Dio dio) => AppService(dio);
+  FirebaseFirestore get firestore => FirebaseFirestore.instance;
 }

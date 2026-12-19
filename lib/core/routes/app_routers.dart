@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nova_store/core/di/injection.dart';
 import 'package:nova_store/core/routes/route_name.dart';
 import 'package:nova_store/features/auth/presentation/manager/auth_cubit.dart';
 import 'package:nova_store/features/auth/presentation/screens/login_screen.dart';
+import 'package:nova_store/features/auth/presentation/screens/register_screen.dart';
 import 'package:nova_store/features/cart/presentation/screens/cart_screen.dart';
 import 'package:nova_store/features/layout/domain/entity/products_entity.dart';
 import 'package:nova_store/features/layout/presentation/manager/home_cubit.dart';
 import 'package:nova_store/features/layout/presentation/screens/layout_screen.dart';
-import 'package:nova_store/features/auth/presentation/screens/register_screen.dart';
 import 'package:nova_store/features/layout/presentation/screens/product_details_screen.dart';
 import 'package:nova_store/features/layout/presentation/screens/products_screen.dart';
 import 'package:nova_store/features/profile/presentation/manager/profile_cubit.dart';
@@ -23,6 +22,7 @@ import 'package:nova_store/features/wish_list/presentation/screens/wish_list_scr
 class AppRouters {
   static final GlobalKey<NavigatorState> navigatorKey =
       GlobalKey<NavigatorState>();
+
   Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case RouteName.splash:
@@ -31,14 +31,14 @@ class AppRouters {
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (context) => getIt<AuthCubit>(),
-            child: LoginScreen(),
+            child: const LoginScreen(),
           ),
         );
       case RouteName.register:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
             create: (context) => getIt<AuthCubit>(),
-            child: RegisterScreen(),
+            child: const RegisterScreen(),
           ),
         );
       case RouteName.layout:

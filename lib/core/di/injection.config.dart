@@ -10,21 +10,24 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
-import 'package:dio/dio.dart' as _i361;
+import 'package:cloud_firestore/cloud_firestore.dart' as _i974;
+import 'package:firebase_auth/firebase_auth.dart' as _i59;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:nova_store/core/di/register_module.dart' as _i413;
-import 'package:nova_store/core/network/auth_queued_interceptor.dart' as _i62;
-import 'package:nova_store/core/network/dio_client.dart' as _i669;
-import 'package:nova_store/core/network/session_expiry_notifier.dart' as _i697;
-import 'package:nova_store/core/services/app_service.dart' as _i593;
 import 'package:nova_store/features/auth/data/data_source/auth_local_data_source.dart'
     as _i1056;
+import 'package:nova_store/features/auth/data/data_source/auth_remote_data_source.dart'
+    as _i260;
+import 'package:nova_store/features/auth/data/data_source/auth_remote_data_source_impl.dart'
+    as _i1037;
 import 'package:nova_store/features/auth/data/repos_imp/auth_repo_imp.dart'
     as _i803;
 import 'package:nova_store/features/auth/domain/repos/auth_repo.dart' as _i501;
 import 'package:nova_store/features/auth/domain/usecase/login_use_case.dart'
     as _i816;
+import 'package:nova_store/features/auth/domain/usecase/logout_use_case.dart'
+    as _i35;
 import 'package:nova_store/features/auth/domain/usecase/register_use_case.dart'
     as _i126;
 import 'package:nova_store/features/auth/presentation/manager/auth_cubit.dart'
@@ -104,90 +107,31 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i689.SearchProductsUseCase>(
       () => _i689.SearchProductsUseCase(),
     );
-    gh.lazySingleton<_i697.SessionExpiryNotifier>(
-      () => _i697.SessionExpiryNotifier(),
-      dispose: (i) => i.dispose(),
+    gh.lazySingleton<_i59.FirebaseAuth>(() => registerModule.firebaseAuth);
+    gh.lazySingleton<_i974.FirebaseFirestore>(() => registerModule.firestore);
+    gh.lazySingleton<_i516.ProfileRemoteDataSource>(
+      () => _i909.ProfileRemoteDataSourceImpl(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+      ),
     );
-    gh.lazySingleton<_i62.TokenReader>(() => _i62.SecureStorageTokenReader());
+    gh.lazySingleton<_i260.AuthRemoteDataSource>(
+      () => _i1037.AuthRemoteDataSourceImpl(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+      ),
+    );
+    gh.lazySingleton<_i963.CartRemoteDataSource>(
+      () => _i182.CartRemoteDataSourceImpl(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+      ),
+    );
     gh.factory<_i882.SearchCubit>(
       () => _i882.SearchCubit(gh<_i689.SearchProductsUseCase>()),
     );
     gh.lazySingleton<_i1056.AuthLocalDataSource>(
       () => _i1056.AuthLocalDataSourceImpl(),
-    );
-    gh.lazySingleton<_i62.AuthQueuedInterceptor>(
-      () => _i62.AuthQueuedInterceptor(
-        gh<_i62.TokenReader>(),
-        gh<_i697.SessionExpiryNotifier>(),
-      ),
-    );
-    gh.lazySingleton<_i669.DioClient>(
-      () => _i669.DioClient(gh<_i62.AuthQueuedInterceptor>()),
-    );
-    gh.lazySingleton<_i361.Dio>(
-      () => registerModule.dio(gh<_i669.DioClient>()),
-    );
-    gh.lazySingleton<_i593.AppService>(
-      () => registerModule.authApiService(gh<_i361.Dio>()),
-    );
-    gh.lazySingleton<_i516.ProfileRemoteDataSource>(
-      () => _i909.ProfileRemoteDataSourceImpl(gh<_i593.AppService>()),
-    );
-    gh.lazySingleton<_i389.ProductRemoteDataSource>(
-      () => _i986.ProductRemoteDataSourceImpl(gh<_i593.AppService>()),
-    );
-    gh.lazySingleton<_i477.ProfileRepo>(
-      () => _i259.ProfileRepoImpl(
-        gh<_i516.ProfileRemoteDataSource>(),
-        gh<_i1056.AuthLocalDataSource>(),
-      ),
-    );
-    gh.factory<_i784.GetProfileUseCase>(
-      () => _i784.GetProfileUseCase(gh<_i477.ProfileRepo>()),
-    );
-    gh.factory<_i784.UpdateProfileUseCase>(
-      () => _i784.UpdateProfileUseCase(gh<_i477.ProfileRepo>()),
-    );
-    gh.factory<_i784.ChangePasswordUseCase>(
-      () => _i784.ChangePasswordUseCase(gh<_i477.ProfileRepo>()),
-    );
-    gh.lazySingleton<_i358.CategoryRemoteDataSource>(
-      () => _i772.CategoryRemoteDataSourceImpl(
-        apiService: gh<_i593.AppService>(),
-      ),
-    );
-    gh.lazySingleton<_i501.AuthRepo>(
-      () => _i803.AuthRepoImpl(
-        gh<_i593.AppService>(),
-        gh<_i1056.AuthLocalDataSource>(),
-      ),
-    );
-    gh.lazySingleton<_i57.WishlistRemoteDataSource>(
-      () => _i985.WishlistRemoteDataSourceImpl(gh<_i593.AppService>()),
-    );
-    gh.lazySingleton<_i963.CartRemoteDataSource>(
-      () => _i182.CartRemoteDataSourceImpl(gh<_i593.AppService>()),
-    );
-    gh.factory<_i16.ProfileCubit>(
-      () => _i16.ProfileCubit(
-        gh<_i784.GetProfileUseCase>(),
-        gh<_i784.UpdateProfileUseCase>(),
-        gh<_i784.ChangePasswordUseCase>(),
-      ),
-    );
-    gh.lazySingleton<_i435.ProductsRepo>(
-      () => _i313.ProductsRepoImpl(gh<_i389.ProductRemoteDataSource>()),
-    );
-    gh.factory<_i816.LoginUseCase>(
-      () => _i816.LoginUseCase(gh<_i501.AuthRepo>()),
-    );
-    gh.factory<_i126.RegisterUseCase>(
-      () => _i126.RegisterUseCase(gh<_i501.AuthRepo>()),
-    );
-    gh.lazySingleton<_i329.CategoryRepo>(
-      () => _i278.CategoryRepoImpl(
-        categoryRemoteDataSource: gh<_i358.CategoryRemoteDataSource>(),
-      ),
     );
     gh.lazySingleton<_i255.CartRepo>(
       () => _i314.CartRepoImpl(gh<_i963.CartRemoteDataSource>()),
@@ -207,6 +151,76 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i33.ClearCartUseCase>(
       () => _i33.ClearCartUseCase(gh<_i255.CartRepo>()),
     );
+    gh.lazySingleton<_i477.ProfileRepo>(
+      () => _i259.ProfileRepoImpl(
+        gh<_i516.ProfileRemoteDataSource>(),
+        gh<_i1056.AuthLocalDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i389.ProductRemoteDataSource>(
+      () => _i986.ProductRemoteDataSourceImpl(gh<_i974.FirebaseFirestore>()),
+    );
+    gh.factory<_i784.GetProfileUseCase>(
+      () => _i784.GetProfileUseCase(gh<_i477.ProfileRepo>()),
+    );
+    gh.factory<_i784.UpdateProfileUseCase>(
+      () => _i784.UpdateProfileUseCase(gh<_i477.ProfileRepo>()),
+    );
+    gh.factory<_i784.ChangePasswordUseCase>(
+      () => _i784.ChangePasswordUseCase(gh<_i477.ProfileRepo>()),
+    );
+    gh.lazySingleton<_i501.AuthRepo>(
+      () => _i803.AuthRepoImpl(
+        gh<_i260.AuthRemoteDataSource>(),
+        gh<_i1056.AuthLocalDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i358.CategoryRemoteDataSource>(
+      () => _i772.CategoryRemoteDataSourceImpl(gh<_i974.FirebaseFirestore>()),
+    );
+    gh.lazySingleton<_i57.WishlistRemoteDataSource>(
+      () => _i985.WishlistRemoteDataSourceImpl(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+        gh<_i389.ProductRemoteDataSource>(),
+      ),
+    );
+    gh.factory<_i16.ProfileCubit>(
+      () => _i16.ProfileCubit(
+        gh<_i784.GetProfileUseCase>(),
+        gh<_i784.UpdateProfileUseCase>(),
+        gh<_i784.ChangePasswordUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i435.ProductsRepo>(
+      () => _i313.ProductsRepoImpl(gh<_i389.ProductRemoteDataSource>()),
+    );
+    gh.factory<_i244.CartCubit>(
+      () => _i244.CartCubit(
+        gh<_i33.GetCartUseCase>(),
+        gh<_i33.AddToCartUseCase>(),
+        gh<_i33.UpdateCartItemUseCase>(),
+        gh<_i33.RemoveCartItemUseCase>(),
+        gh<_i33.ClearCartUseCase>(),
+      ),
+    );
+    gh.factory<_i816.LoginUseCase>(
+      () => _i816.LoginUseCase(gh<_i501.AuthRepo>()),
+    );
+    gh.factory<_i35.LogoutUseCase>(
+      () => _i35.LogoutUseCase(gh<_i501.AuthRepo>()),
+    );
+    gh.factory<_i35.ForgotPasswordUseCase>(
+      () => _i35.ForgotPasswordUseCase(gh<_i501.AuthRepo>()),
+    );
+    gh.factory<_i126.RegisterUseCase>(
+      () => _i126.RegisterUseCase(gh<_i501.AuthRepo>()),
+    );
+    gh.lazySingleton<_i329.CategoryRepo>(
+      () => _i278.CategoryRepoImpl(
+        categoryRemoteDataSource: gh<_i358.CategoryRemoteDataSource>(),
+      ),
+    );
     gh.factory<_i580.GetProductsUseCase>(
       () => _i580.GetProductsUseCase(gh<_i435.ProductsRepo>()),
     );
@@ -223,15 +237,8 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i426.AuthCubit(
         gh<_i816.LoginUseCase>(),
         gh<_i126.RegisterUseCase>(),
-      ),
-    );
-    gh.factory<_i244.CartCubit>(
-      () => _i244.CartCubit(
-        gh<_i33.GetCartUseCase>(),
-        gh<_i33.AddToCartUseCase>(),
-        gh<_i33.UpdateCartItemUseCase>(),
-        gh<_i33.RemoveCartItemUseCase>(),
-        gh<_i33.ClearCartUseCase>(),
+        gh<_i35.LogoutUseCase>(),
+        gh<_i35.ForgotPasswordUseCase>(),
       ),
     );
     gh.factory<_i317.GetWishlistUseCase>(

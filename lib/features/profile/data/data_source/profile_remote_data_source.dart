@@ -1,14 +1,15 @@
-import 'package:nova_store/features/auth/data/models/login_models/user_model.dart';
+import 'package:nova_store/features/auth/domain/entity/user_entity.dart';
 
 abstract class ProfileRemoteDataSource {
-  Future<UserModel?> updateProfile({
+  Future<UserEntity?> getProfile();
+
+  Future<UserEntity> updateProfile({
     required String name,
     String? email,
     String? phone,
   });
 
-  /// بترجّع التوكن الجديد لو السيرفر بعته
-  Future<String?> changePassword({
+  Future<void> changePassword({
     required String currentPassword,
     required String newPassword,
   });
