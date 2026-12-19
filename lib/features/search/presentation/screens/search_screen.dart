@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nova_store/core/routes/route_name.dart';
 import 'package:nova_store/features/layout/presentation/widgets/product_grid.dart';
@@ -24,20 +23,22 @@ class _SearchScreenState extends State<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
     return Scaffold(
-      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.black,
-        foregroundColor: Colors.white,
         title: TextField(
           controller: _controller,
           autofocus: true,
-          cursorColor: Colors.white,
-          style: TextStyle(color: Colors.white, fontSize: 16.sp),
-          decoration: InputDecoration(
-            hintText: 'what do you search for?',
-            hintStyle: TextStyle(color: Colors.white54, fontSize: 14.sp),
+          style: theme.textTheme.bodyLarge,
+          decoration: const InputDecoration(
+            hintText: 'Search by name, category or color',
+            filled: false,
             border: InputBorder.none,
+            enabledBorder: InputBorder.none,
+            focusedBorder: InputBorder.none,
+            contentPadding: EdgeInsets.zero,
           ),
           onChanged: context.read<SearchCubit>().search,
         ),
@@ -66,15 +67,19 @@ class _SearchScreenState extends State<SearchScreen> {
           if (state is SearchEmptyState) {
             return Center(
               child: Text(
-                'لا توجد نتائج عن "${state.query}"',
-                style: TextStyle(fontSize: 15.sp),
+                'No results for "${state.query}"',
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                ),
               ),
             );
           }
           return Center(
             child: Text(
-              'search by name, category or color',
-              style: TextStyle(fontSize: 15.sp),
+              'Search by name, category or color',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: scheme.onSurfaceVariant,
+              ),
             ),
           );
         },

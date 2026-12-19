@@ -7,17 +7,20 @@ import 'package:nova_store/features/wish_list/presentation/manager/wish_list_sta
 class WishlistButton extends StatelessWidget {
   final String productId;
   final double size;
-  final Color inactiveColor;
+  final Color? inactiveColor;
 
   const WishlistButton({
     super.key,
     required this.productId,
-    this.size = 24,
-    this.inactiveColor = Colors.black,
+    this.size = 22,
+    this.inactiveColor,
   });
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final defaultColor = inactiveColor ?? scheme.onSurface;
+
     return BlocBuilder<WishlistCubit, WishlistState>(
       builder: (context, state) {
         final isFav =
@@ -28,7 +31,6 @@ class WishlistButton extends StatelessWidget {
             final cubit = context.read<WishlistCubit>();
             final navigator = Navigator.of(context);
             await cubit.toggle(productId);
-            // مش مسجل دخول: افتح الـ login وحمّل القائمة بعد ما يرجع
             if (cubit.state is WishlistUnauthorizedState) {
               await navigator.pushNamed(RouteName.login);
               cubit.getWishlist();
@@ -37,7 +39,7 @@ class WishlistButton extends StatelessWidget {
           child: Icon(
             isFav ? Icons.favorite : Icons.favorite_border_rounded,
             size: size,
-            color: isFav ? Colors.red : inactiveColor,
+            color: isFav ? scheme.tertiary : defaultColor,
           ),
         );
       },

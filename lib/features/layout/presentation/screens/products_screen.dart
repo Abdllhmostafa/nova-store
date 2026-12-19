@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/features/layout/domain/entity/products_entity.dart';
 import 'package:nova_store/features/layout/presentation/widgets/product_grid.dart';
 
@@ -17,13 +16,17 @@ class ProductsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
       appBar: AppBar(title: Text(title), centerTitle: true),
       body: products.isEmpty
           ? Center(
               child: Text(
-                'no products on this category',
-                style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold),
+                'No products in this category',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
             )
           : ProductsGrid(products: products, onProductTap: onProductTap),

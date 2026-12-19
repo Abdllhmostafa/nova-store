@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/routes/route_name.dart';
+import 'package:nova_store/core/theme/theme.dart';
 import 'package:nova_store/features/layout/presentation/widgets/nova_loading_widget.dart';
 
 class HomeBannerSlider extends StatefulWidget {
@@ -16,36 +16,33 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
   int _currentIndex = 0;
   Timer? _timer;
 
-  final List<Map<String, dynamic>> _banners = const [
+  static const List<Map<String, String>> _banners = [
     {
       'title': 'NEW\nSHIRTS',
-      'subtitle': 'Crisp Oxford & Linen\nEveryday Essentials',
+      'subtitle': 'Crisp Oxford & Linen essentials',
       'buttonText': 'Shop Now',
       'categoryId': 'shirts',
       'categoryName': 'Shirts',
       'imageUrl':
           'https://images.pexels.com/photos/8483487/pexels-photo-8483487.jpeg?auto=compress&cs=tinysrgb&w=900',
-      'backgroundColor': Color(0xFFF9D634),
     },
     {
       'title': 'UP TO\n25% OFF',
-      'subtitle': 'Outerwear & Jackets\nBuilt for the Season',
+      'subtitle': 'Outerwear built for the season',
       'buttonText': 'Explore',
       'categoryId': 'outerwear',
       'categoryName': 'Outerwear',
       'imageUrl':
           'https://images.pexels.com/photos/5418892/pexels-photo-5418892.jpeg?auto=compress&cs=tinysrgb&w=900',
-      'backgroundColor': Color(0xFFFFE082),
     },
     {
       'title': 'FRESH\nDRESSES',
-      'subtitle': 'Effortless Fits in\nNew Seasonal Colors',
+      'subtitle': 'Effortless fits in new colors',
       'buttonText': 'Shop Now',
       'categoryId': 'dresses',
       'categoryName': 'Dresses',
       'imageUrl':
           'https://images.pexels.com/photos/7219679/pexels-photo-7219679.jpeg?auto=compress&cs=tinysrgb&w=900',
-      'backgroundColor': Color(0xFFFFD54F),
     },
   ];
 
@@ -61,7 +58,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
         final nextIndex = (_currentIndex + 1) % _banners.length;
         _pageController.animateToPage(
           nextIndex,
-          duration: const Duration(milliseconds: 600),
+          duration: const Duration(milliseconds: 500),
           curve: Curves.easeInOut,
         );
       }
@@ -77,60 +74,59 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = NovaColors.of(context);
+
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
+      padding: AppSpacing.page,
       child: SizedBox(
-        height: 175.h,
+        height: 184,
         child: Stack(
           children: [
             PageView.builder(
               controller: _pageController,
               itemCount: _banners.length,
               onPageChanged: (index) {
-                setState(() {
-                  _currentIndex = index;
-                });
+                setState(() => _currentIndex = index);
               },
               itemBuilder: (context, index) {
                 final banner = _banners[index];
                 return ClipRRect(
-                  borderRadius: BorderRadius.circular(16.sp),
+                  borderRadius: AppRadius.card,
                   child: Container(
-                    color: banner['backgroundColor'] as Color,
+                    color: AppColors.grey900,
                     child: Stack(
+                      fit: StackFit.expand,
                       children: [
-                        Positioned(
-                          right: -10,
-                          top: 0,
-                          bottom: 0,
-                          width: MediaQuery.of(context).size.width * 0.52,
-                          child: Image.network(
-                            banner['imageUrl'] as String,
-                            fit: BoxFit.cover,
-                            loadingBuilder: (context, child, loadingProgress) {
-                              if (loadingProgress == null) return child;
-                              return Center(
+                        Image.network(
+                          banner['imageUrl']!,
+                          fit: BoxFit.cover,
+                          loadingBuilder: (context, child, loadingProgress) {
+                            if (loadingProgress == null) return child;
+                            return ColoredBox(
+                              color: colors.imagePlaceholder,
+                              child: const Center(
                                 child: NovaLoadingWidget(
-                                  height: 20.h,
+                                  height: 20,
                                   useBadge: true,
                                 ),
-                              );
-                            },
-                            errorBuilder: (context, error, stackTrace) =>
-                                Center(
-                                  child: Icon(
-                                    Icons.checkroom,
-                                    size: 90.sp,
-                                    color: Colors.black,
-                                  ),
-                                ),
+                              ),
+                            );
+                          },
+                          errorBuilder: (_, _, _) => const Center(
+                            child: Icon(
+                              Icons.checkroom,
+                              size: 64,
+                              color: AppColors.grey500,
+                            ),
                           ),
                         ),
+                        // Dark scrim for crisp white editorial text over photos
+                        ColoredBox(
+                          color: AppColors.black.withValues(alpha: 0.48),
+                        ),
                         Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 18.w,
-                            vertical: 12.h,
-                          ),
+                          padding: const EdgeInsets.all(AppSpacing.xl),
                           child: Align(
                             alignment: Alignment.centerLeft,
                             child: SingleChildScrollView(
@@ -140,60 +136,41 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Text(
-                                    banner['title'] as String,
-                                    style: TextStyle(
-                                      color: Colors.black,
-                                      fontSize: 20.sp,
-                                      fontWeight: FontWeight.w900,
-                                      height: 1.05,
+                                    banner['title']!,
+                                    style: theme.textTheme.displaySmall?.copyWith(
+                                      color: AppColors.white,
+                                      height: 1.1,
                                     ),
                                   ),
-                                  SizedBox(height: 4.h),
+                                  const SizedBox(height: AppSpacing.xs),
                                   Text(
-                                    banner['subtitle'] as String,
-                                    style: TextStyle(
-                                      color: Colors.black87,
-                                      fontSize: 12.sp,
-                                      fontWeight: FontWeight.w500,
-                                      height: 1.15,
+                                    banner['subtitle']!,
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: AppColors.white.withValues(
+                                        alpha: 0.88,
+                                      ),
                                     ),
                                   ),
-                                  SizedBox(height: 8.h),
+                                  const SizedBox(height: AppSpacing.md),
                                   ElevatedButton(
                                     onPressed: () => Navigator.pushNamed(
                                       context,
                                       RouteName.productsScreen,
                                       arguments: {
-                                        'categoryId':
-                                            banner['categoryId'] as String,
-                                        'categoryName':
-                                            banner['categoryName'] as String,
+                                        'categoryId': banner['categoryId']!,
+                                        'categoryName': banner['categoryName']!,
                                       },
                                     ),
                                     style: ElevatedButton.styleFrom(
-                                      backgroundColor: Colors.black,
-                                      foregroundColor: Colors.white,
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 18.w,
-                                        vertical: 6.h,
-                                      ),
-                                      minimumSize: Size.zero,
-                                      tapTargetSize:
-                                          MaterialTapTargetSize.shrinkWrap,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(
-                                          10.r,
-                                        ),
-                                      ),
-                                      elevation: 0,
-                                    ),
-                                    child: Text(
-                                      banner['buttonText'] as String,
-                                      style: TextStyle(
-                                        fontSize: 11.5.sp,
-                                        fontWeight: FontWeight.bold,
+                                      backgroundColor: AppColors.white,
+                                      foregroundColor: AppColors.black,
+                                      minimumSize: const Size(0, 38),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: AppSpacing.lg,
+                                        vertical: AppSpacing.sm,
                                       ),
                                     ),
+                                    child: Text(banner['buttonText']!),
                                   ),
                                 ],
                               ),
@@ -207,7 +184,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
               },
             ),
             Positioned(
-              bottom: 10.h,
+              bottom: AppSpacing.md,
               left: 0,
               right: 0,
               child: Row(
@@ -215,15 +192,15 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
                 children: List.generate(
                   _banners.length,
                   (index) => AnimatedContainer(
-                    duration: const Duration(milliseconds: 300),
-                    margin: EdgeInsets.symmetric(horizontal: 4.w),
-                    width: 8,
-                    height: 8,
+                    duration: const Duration(milliseconds: 250),
+                    margin: const EdgeInsets.symmetric(horizontal: 3),
+                    width: _currentIndex == index ? 20 : 6,
+                    height: 3,
                     decoration: BoxDecoration(
                       color: _currentIndex == index
-                          ? Colors.black
-                          : Colors.white.withValues(alpha: 0.9),
-                      shape: BoxShape.circle,
+                          ? AppColors.white
+                          : AppColors.white.withValues(alpha: 0.45),
+                      borderRadius: AppRadius.xsAll,
                     ),
                   ),
                 ),

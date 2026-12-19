@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/routes/route_name.dart';
+import 'package:nova_store/core/theme/theme.dart';
 import 'package:nova_store/core/utils/price_formatter.dart';
 import 'package:nova_store/features/cart/domain/entity/cart_item_entity.dart';
 import 'package:nova_store/features/cart/presentation/manager/cart_cubit.dart';
@@ -44,8 +44,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     final p = widget.product;
     if (p.variants.isEmpty) return null;
     if (_selectedSize != null && _selectedColor != null) {
-      final exact = p.findVariant(_selectedSize!, _selectedColor!);
-      if (exact != null) return exact;
+      return p.findVariant(_selectedSize!, _selectedColor!);
     }
     return null;
   }
@@ -77,15 +76,20 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         .join(' ');
   }
 
+  String? _discountLabel(ProductEntity p) {
+    if (!p.hasDiscount) return null;
+    final pct = (((p.oldPrice! - p.price) / p.oldPrice!) * 100).round();
+    return pct > 0 ? '-$pct%' : null;
+  }
+
   void _addToCart() {
     final p = widget.product;
     final variant = _selectedVariant;
 
     if (variant == null) {
-      final fallbackSku = p.id;
       context.read<CartCubit>().addToCart(
         CartItemEntity(
-          sku: fallbackSku,
+          sku: p.id,
           productId: p.id,
           title: p.title,
           titleAr: p.titleAr,
@@ -122,9 +126,12 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final colors = NovaColors.of(context);
+
     final p = widget.product;
     final images = p.images.isNotEmpty ? p.images : [p.imageCover];
-    final hasDiscount = p.hasDiscount;
     final variant = _selectedVariant;
     final hasVariants = p.variants.isNotEmpty;
     final availableStock = hasVariants ? (variant?.stock ?? 0) : p.quantity;
@@ -141,11 +148,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           messenger.showSnackBar(
             SnackBar(
               content: Text(state.message!),
-              backgroundColor: Colors.green,
               duration: const Duration(seconds: 3),
               action: SnackBarAction(
-                label: 'View cart',
-                textColor: Colors.white,
+                label: 'View bag',
                 onPressed: () => navigator.pushNamed(RouteName.cart),
               ),
             ),
@@ -157,7 +162,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           navigator.pushNamed(RouteName.login);
         } else if (state is CartErrorState) {
           messenger.showSnackBar(
-            SnackBar(content: Text(state.message), backgroundColor: Colors.red),
+            SnackBar(
+              content: Text(state.message),
+              backgroundColor: scheme.error,
+            ),
           );
         }
       },
@@ -166,14 +174,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           title: Text(p.title, maxLines: 1, overflow: TextOverflow.ellipsis),
           actions: [
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: WishlistButton(
-                productId: p.id,
-                inactiveColor: Colors.white,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+              child: WishlistButton(productId: p.id),
             ),
             IconButton(
-              icon: const Icon(Icons.shopping_cart_outlined),
+              icon: const Icon(Icons.shopping_bag_outlined),
               onPressed: () => Navigator.pushNamed(context, RouteName.cart),
             ),
           ],
@@ -182,210 +187,152 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                height: 320.h,
+              Container(
+                height: 360,
+                color: colors.imagePlaceholder,
                 child: PageView.builder(
                   itemCount: images.length,
                   onPageChanged: (i) => setState(() => _page = i),
                   itemBuilder: (_, i) => Image.network(
                     images[i],
-                    fit: BoxFit.contain,
+                    fit: BoxFit.cover,
                     loadingBuilder: (context, child, loadingProgress) {
                       if (loadingProgress == null) return child;
-                      return Center(
-                        child: NovaLoadingWidget(height: 36.h, useBadge: true),
+                      return const Center(
+                        child: NovaLoadingWidget(height: 32, useBadge: true),
                       );
                     },
-                    errorBuilder: (_, __, ___) =>
-                        const Center(child: Icon(Icons.error_outline)),
+                    errorBuilder: (_, _, _) => Center(
+                      child: Icon(
+                        Icons.image_not_supported_outlined,
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
                   ),
                 ),
               ),
               if (images.length > 1)
                 Padding(
-                  padding: EdgeInsets.only(top: 8.h),
+                  padding: const EdgeInsets.only(top: AppSpacing.md),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: List.generate(
                       images.length,
-                      (i) => Container(
-                        margin: EdgeInsets.symmetric(horizontal: 3.w),
-                        width: (i == _page ? 10 : 6).w,
-                        height: 6.h,
+                      (i) => AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        margin: const EdgeInsets.symmetric(horizontal: 3),
+                        width: i == _page ? 20 : 6,
+                        height: 3,
                         decoration: BoxDecoration(
                           color: i == _page
-                              ? Colors.black
-                              : Colors.grey.shade400,
-                          borderRadius: BorderRadius.circular(3.r),
+                              ? scheme.onSurface
+                              : scheme.outline,
+                          borderRadius: AppRadius.xsAll,
                         ),
                       ),
                     ),
                   ),
                 ),
               Padding(
-                padding: EdgeInsets.all(16.r),
+                padding: const EdgeInsets.all(AppSpacing.lg),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (p.categoryName.isNotEmpty)
                       Text(
-                        p.categoryName,
-                        style: const TextStyle(
-                          color: Colors.grey,
-                          fontWeight: FontWeight.w600,
-                        ),
+                        p.categoryName.toUpperCase(),
+                        style: theme.textTheme.labelSmall,
                       ),
-                    SizedBox(height: 4.h),
-                    Text(
-                      p.title,
-                      style: TextStyle(
-                        fontSize: 20.sp,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    SizedBox(height: 8.h),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(p.title, style: theme.textTheme.headlineMedium),
+                    const SizedBox(height: AppSpacing.sm),
                     Row(
                       children: [
-                        Icon(Icons.star, color: Colors.amber, size: 18.r),
-                        SizedBox(width: 4.w),
+                        Icon(Icons.star, color: scheme.onSurface, size: 16),
+                        const SizedBox(width: AppSpacing.xs),
                         Text(
                           '${p.rating} (${p.ratingCount})',
-                          style: TextStyle(fontSize: 14.sp),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: scheme.onSurface,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
-                        SizedBox(width: 16.w),
+                        const SizedBox(width: AppSpacing.lg),
                         Text(
                           '${p.sold} sold',
-                          style: TextStyle(color: Colors.grey, fontSize: 14.sp),
+                          style: theme.textTheme.bodySmall,
                         ),
                       ],
                     ),
-                    SizedBox(height: 12.h),
-                    Row(
-                      children: [
-                        Text(
-                          PriceFormatter.egp(p.price),
-                          style: TextStyle(
-                            fontSize: 22.sp,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        if (hasDiscount) ...[
-                          SizedBox(width: 8.w),
-                          Text(
-                            PriceFormatter.egp(p.oldPrice!),
-                            style: TextStyle(
-                              color: Colors.grey,
-                              fontSize: 16.sp,
-                              decoration: TextDecoration.lineThrough,
-                            ),
-                          ),
-                        ],
-                      ],
+                    const SizedBox(height: AppSpacing.md),
+                    NovaPrice(
+                      price: PriceFormatter.egp(p.price),
+                      oldPrice: p.hasDiscount
+                          ? PriceFormatter.egp(p.oldPrice!)
+                          : null,
+                      discountLabel: _discountLabel(p),
+                      large: true,
                     ),
-                    SizedBox(height: 6.h),
+                    const SizedBox(height: AppSpacing.sm),
                     Text(
                       availableStock > 0
-                          ? 'In stock ($availableStock)'
+                          ? availableStock <= 3
+                                ? 'Only $availableStock left'
+                                : 'In stock ($availableStock)'
                           : 'Out of stock',
-                      style: TextStyle(
-                        color: availableStock > 0 ? Colors.green : Colors.red,
-                        fontSize: 14.sp,
-                        fontWeight: FontWeight.w600,
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: availableStock > 0
+                            ? availableStock <= 3
+                                  ? colors.lowStock
+                                  : colors.inStock
+                            : colors.outOfStock,
                       ),
                     ),
                     if (p.colors.isNotEmpty) ...[
-                      SizedBox(height: 16.h),
+                      const SizedBox(height: AppSpacing.xxl),
                       Text(
-                        'Color: ${_selectedColor != null ? _formatColorLabel(_selectedColor!) : ''}',
-                        style: TextStyle(
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        'COLOR: ${_selectedColor != null ? _formatColorLabel(_selectedColor!) : ''}',
+                        style: theme.textTheme.labelLarge,
                       ),
-                      SizedBox(height: 8.h),
+                      const SizedBox(height: AppSpacing.sm),
                       Wrap(
-                        spacing: 10.w,
-                        runSpacing: 8.h,
+                        spacing: AppSpacing.sm,
+                        runSpacing: AppSpacing.sm,
                         children: p.colors.map((color) {
-                          final selected = color == _selectedColor;
-                          return GestureDetector(
+                          return NovaColorSwatch(
+                            color: _parseHex(_colorHexFor(color)),
+                            selected: color == _selectedColor,
                             onTap: () => setState(() => _selectedColor = color),
-                            child: Container(
-                              padding: EdgeInsets.all(2.r),
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: selected
-                                      ? Colors.black
-                                      : Colors.grey.shade400,
-                                  width: selected ? 2.5 : 1,
-                                ),
-                              ),
-                              child: CircleAvatar(
-                                radius: 14.r,
-                                backgroundColor: _parseHex(
-                                  _colorHexFor(color),
-                                ),
-                              ),
-                            ),
                           );
                         }).toList(),
                       ),
                     ],
                     if (p.sizes.isNotEmpty) ...[
-                      SizedBox(height: 16.h),
-                      Text(
-                        'Size',
-                        style: TextStyle(
-                          fontSize: 15.sp,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      SizedBox(height: 8.h),
+                      const SizedBox(height: AppSpacing.xxl),
+                      Text('SIZE', style: theme.textTheme.labelLarge),
+                      const SizedBox(height: AppSpacing.sm),
                       Wrap(
-                        spacing: 8.w,
-                        runSpacing: 8.h,
+                        spacing: AppSpacing.sm,
+                        runSpacing: AppSpacing.sm,
                         children: p.sizes.map((size) {
-                          final selected = size == _selectedSize;
                           final combo = _selectedColor != null
                               ? p.findVariant(size, _selectedColor!)
                               : null;
-                          final outOfStock =
-                              combo != null && !combo.inStock;
-                          return ChoiceChip(
-                            label: Text(
-                              size,
-                              style: TextStyle(
-                                color: selected
-                                    ? Colors.white
-                                    : (outOfStock
-                                          ? Colors.grey
-                                          : Colors.black),
-                                decoration: outOfStock
-                                    ? TextDecoration.lineThrough
-                                    : null,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                            selected: selected,
-                            selectedColor: Colors.black,
-                            backgroundColor: Colors.white,
-                            onSelected: (_) =>
-                                setState(() => _selectedSize = size),
+                          return NovaSizeChip(
+                            label: size,
+                            selected: size == _selectedSize,
+                            soldOut: combo != null && !combo.inStock,
+                            onTap: () => setState(() => _selectedSize = size),
                           );
                         }).toList(),
                       ),
                     ],
-                    SizedBox(height: 16.h),
-                    Text(
-                      'Description',
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    SizedBox(height: 6.h),
-                    Text(p.description, style: TextStyle(fontSize: 14.sp)),
+                    const SizedBox(height: AppSpacing.xxl),
+                    const Divider(),
+                    const SizedBox(height: AppSpacing.lg),
+                    Text('DESCRIPTION', style: theme.textTheme.labelLarge),
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(p.description, style: theme.textTheme.bodyMedium),
                   ],
                 ),
               ),
@@ -393,25 +340,16 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           ),
         ),
         bottomNavigationBar: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.all(16.r),
-            child: SizedBox(
-              height: 50.h,
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.black,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12.r),
-                  ),
-                ),
-                icon: Icon(Icons.add_shopping_cart, size: 20.r),
-                label: Text(
-                  canAdd ? 'Add to Cart' : 'Out of stock',
-                  style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.bold),
-                ),
-                onPressed: canAdd ? _addToCart : null,
-              ),
+          child: Container(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            decoration: BoxDecoration(
+              color: scheme.surface,
+              border: Border(top: BorderSide(color: scheme.outlineVariant)),
+            ),
+            child: ElevatedButton.icon(
+              icon: const Icon(Icons.shopping_bag_outlined, size: 20),
+              label: Text(canAdd ? 'Add to bag' : 'Out of stock'),
+              onPressed: canAdd ? _addToCart : null,
             ),
           ),
         ),

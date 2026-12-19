@@ -86,9 +86,20 @@ void main() {
     await getIt.reset();
   });
 
-  testWidgets('App smoke test', (WidgetTester tester) async {
+  testWidgets('Splash flies nova_wordmark Hero into LayoutScreen', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const MyApp());
     expect(find.byType(MaterialApp), findsOneWidget);
+    expect(find.byType(Hero), findsOneWidget);
+
+    // Advance past splash delay (1400ms) into the 600ms Hero flight.
+    await tester.pump(const Duration(milliseconds: 1400));
+    await tester.pump(const Duration(milliseconds: 300));
+
+    // Advance to the end of the transition (600ms total).
+    await tester.pump(const Duration(milliseconds: 350));
     await tester.pump();
+    expect(find.byType(Hero), findsOneWidget);
   });
 }
