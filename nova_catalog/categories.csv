@@ -1,0 +1,6 @@
+﻿id,name,nameAr,imageUrl,order,isActive
+shirts,Shirts,قمصان,https://images.pexels.com/photos/8483487/pexels-photo-8483487.jpeg?auto=compress&cs=tinysrgb&w=900,1,True
+tshirts,T-Shirts,تيشيرتات,https://images.pexels.com/photos/34334481/pexels-photo-34334481.jpeg?auto=compress&cs=tinysrgb&w=900,2,True
+trousers,Trousers,بناطيل,https://images.pexels.com/photos/6069083/pexels-photo-6069083.jpeg?auto=compress&cs=tinysrgb&w=900,3,True
+outerwear,Outerwear,جواكيت وأوتروير,https://images.pexels.com/photos/5418892/pexels-photo-5418892.jpeg?auto=compress&cs=tinysrgb&w=900,4,True
+dresses,Dresses,فساتين,https://images.pexels.com/photos/7219679/pexels-photo-7219679.jpeg?auto=compress&cs=tinysrgb&w=900,5,True

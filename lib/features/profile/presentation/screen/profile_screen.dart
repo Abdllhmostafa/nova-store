@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/routes/route_name.dart';
 import 'package:nova_store/features/auth/domain/entity/user_entity.dart';
-import 'package:nova_store/features/auth/presentation/manager/Auth_cubit.dart';
+import 'package:nova_store/features/auth/presentation/manager/auth_cubit.dart';
 import 'package:nova_store/features/cart/presentation/manager/cart_cubit.dart';
 import 'package:nova_store/features/profile/presentation/manager/profile_cubit.dart';
 import 'package:nova_store/features/profile/presentation/manager/profile_state.dart';
@@ -57,7 +57,10 @@ class ProfileScreen extends StatelessWidget {
                   SizedBox(height: 12.h),
                   Text(
                     'Please login to view your profile',
-                    style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w500),
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                   SizedBox(height: 16.h),
                   ElevatedButton(
@@ -172,11 +175,7 @@ class _ProfileViewBody extends StatelessWidget {
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      Icons.phone_android,
-                      size: 16.r,
-                      color: Colors.grey,
-                    ),
+                    Icon(Icons.phone_android, size: 16.r, color: Colors.grey),
                     SizedBox(width: 6.w),
                     Text(
                       phone,
@@ -201,10 +200,7 @@ class _ProfileViewBody extends StatelessWidget {
                       SizedBox(width: 6.w),
                       Text(
                         email,
-                        style: TextStyle(
-                          fontSize: 14.sp,
-                          color: Colors.grey,
-                        ),
+                        style: TextStyle(fontSize: 14.sp, color: Colors.grey),
                       ),
                     ],
                   ),
@@ -341,7 +337,10 @@ class _ProfileViewBody extends StatelessWidget {
                   ),
                   title: Text(
                     'Change Profile Data',
-                    style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600),
+                    style: TextStyle(
+                      fontSize: 15.sp,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   subtitle: Text(
                     'Update name, phone, or email (optional)',
@@ -371,7 +370,10 @@ class _ProfileViewBody extends StatelessWidget {
                   ),
                   title: Text(
                     'Change Password',
-                    style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600),
+                    style: TextStyle(
+                      fontSize: 15.sp,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   subtitle: Text(
                     'Update your security password (optional)',

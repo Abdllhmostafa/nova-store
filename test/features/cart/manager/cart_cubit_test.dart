@@ -1,11 +1,11 @@
 import 'package:dart_either/dart_either.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:nova_store/core/error/failure.dart';
 import 'package:nova_store/features/cart/data/models/cart_model.dart';
 import 'package:nova_store/features/cart/domain/use_case/cart_use_cases.dart';
 import 'package:nova_store/features/cart/presentation/manager/cart_cubit.dart';
 import 'package:nova_store/features/cart/presentation/manager/cart_state.dart';
-import 'package:test/test.dart';
 
 class MockGetCartUseCase extends Mock implements GetCartUseCase {}
 
@@ -29,6 +29,7 @@ void main() {
 
   const productId = '1';
   const count = 2;
+
   setUp(() {
     mockGetCartUseCase = MockGetCartUseCase();
     mockAddToCartUseCase = MockAddToCartUseCase();
@@ -43,6 +44,7 @@ void main() {
       mockClearCartUseCase,
     );
   });
+
   tearDown(() async {
     await cubit.close();
   });
@@ -75,6 +77,7 @@ void main() {
         verifyNoMoreInteractions(mockGetCartUseCase);
       },
     );
+
     test(
       'emits [CartLoadingState, CartErrorState] when getCart fails with Failure',
       () async {
@@ -84,9 +87,11 @@ void main() {
         ).thenAnswer((_) async => Left(ServerFailure(message)));
         final states = <CartState>[];
         final sub = cubit.stream.listen(states.add);
+
         await cubit.getCart();
         await Future<void>.delayed(Duration.zero);
         await sub.cancel();
+
         expect(states.length, 2);
         expect(states[0], isA<CartLoadingState>());
         expect(
@@ -97,13 +102,13 @@ void main() {
         verifyNoMoreInteractions(mockGetCartUseCase);
       },
     );
+
     test(
-      'emits [CartLoadingState, CartErrorState] when getCart fails with Failure',
+      'emits [CartLoadingState, CartUnauthorizedState] when getCart fails with UnauthorizedFailure',
       () async {
-        const message = 'failed to fetch cart';
         when(
           () => mockGetCartUseCase(),
-        ).thenAnswer((_) async => Left(ServerFailure(message)));
+        ).thenAnswer((_) async => Left(UnauthorizedFailure('Unauthorized')));
         final states = <CartState>[];
         final sub = cubit.stream.listen(states.add);
 
@@ -113,15 +118,13 @@ void main() {
 
         expect(states.length, 2);
         expect(states[0], isA<CartLoadingState>());
-        expect(
-          states[1],
-          isA<CartErrorState>().having((s) => s.message, 'message', message),
-        );
+        expect(states[1], isA<CartUnauthorizedState>());
         verify(() => mockGetCartUseCase()).called(1);
         verifyNoMoreInteractions(mockGetCartUseCase);
       },
     );
   });
+
   group('addToCart', () {
     // ملحوظة: هنا مفيش CartLoadingState قبل النتيجة حسب سلوك الـ Cubit
     test('emits [CartSuccessState] when addToCart succeeds', () async {
@@ -377,5 +380,19 @@ void main() {
         verifyNoMoreInteractions(mockClearCartUseCase);
       },
     );
+  });
+
+  group('reset', () {
+    test('emits [CartInitialState] when reset is called', () async {
+      final states = <CartState>[];
+      final sub = cubit.stream.listen(states.add);
+
+      cubit.reset();
+      await Future<void>.delayed(Duration.zero);
+      await sub.cancel();
+
+      expect(states, [isA<CartInitialState>()]);
+      expect(cubit.state, isA<CartInitialState>());
+    });
   });
 }

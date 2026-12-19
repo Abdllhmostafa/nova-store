@@ -1,0 +1,5462 @@
+{
+  "categories": [
+    {
+      "id": "shirts",
+      "name": "Shirts",
+      "nameAr": "قمصان",
+      "imageUrl": "https://images.pexels.com/photos/8483487/pexels-photo-8483487.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "order": 1,
+      "isActive": true
+    },
+    {
+      "id": "tshirts",
+      "name": "T-Shirts",
+      "nameAr": "تيشيرتات",
+      "imageUrl": "https://images.pexels.com/photos/34334481/pexels-photo-34334481.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "order": 2,
+      "isActive": true
+    },
+    {
+      "id": "trousers",
+      "name": "Trousers",
+      "nameAr": "بناطيل",
+      "imageUrl": "https://images.pexels.com/photos/6069083/pexels-photo-6069083.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "order": 3,
+      "isActive": true
+    },
+    {
+      "id": "outerwear",
+      "name": "Outerwear",
+      "nameAr": "جواكيت وأوتروير",
+      "imageUrl": "https://images.pexels.com/photos/5418892/pexels-photo-5418892.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "order": 4,
+      "isActive": true
+    },
+    {
+      "id": "dresses",
+      "name": "Dresses",
+      "nameAr": "فساتين",
+      "imageUrl": "https://images.pexels.com/photos/7219679/pexels-photo-7219679.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "order": 5,
+      "isActive": true
+    }
+  ],
+  "products": [
+    {
+      "id": "shirt-01",
+      "title": "Oxford Cotton Shirt",
+      "titleAr": "قميص أوكسفورد قطن",
+      "description": "قميص أوكسفورد من قطن 100% بقصة مستقيمة وياقة مقواة، مناسب للشغل والمناسبات. قابل للغسل في الغسالة على 30 درجة.",
+      "categoryId": "shirts",
+      "categoryName": "Shirts",
+      "categoryNameAr": "قمصان",
+      "price": 89900,
+      "oldPrice": 109900,
+      "imageCover": "https://images.pexels.com/photos/28576622/pexels-photo-28576622.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/28576622/pexels-photo-28576622.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/8148576/pexels-photo-8148576.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "white",
+        "light-blue"
+      ],
+      "variantKeys": [
+        "L|light-blue",
+        "L|white",
+        "M|light-blue",
+        "M|white",
+        "S|light-blue",
+        "S|white",
+        "XL|light-blue",
+        "XL|white"
+      ],
+      "variants": [
+        {
+          "sku": "shirt-01-S-white",
+          "size": "S",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 1
+        },
+        {
+          "sku": "shirt-01-S-light-blue",
+          "size": "S",
+          "color": "light-blue",
+          "colorHex": "#a8c6e0",
+          "stock": 1
+        },
+        {
+          "sku": "shirt-01-M-white",
+          "size": "M",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 9
+        },
+        {
+          "sku": "shirt-01-M-light-blue",
+          "size": "M",
+          "color": "light-blue",
+          "colorHex": "#a8c6e0",
+          "stock": 0
+        },
+        {
+          "sku": "shirt-01-L-white",
+          "size": "L",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 10
+        },
+        {
+          "sku": "shirt-01-L-light-blue",
+          "size": "L",
+          "color": "light-blue",
+          "colorHex": "#a8c6e0",
+          "stock": 1
+        },
+        {
+          "sku": "shirt-01-XL-white",
+          "size": "XL",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 12
+        },
+        {
+          "sku": "shirt-01-XL-light-blue",
+          "size": "XL",
+          "color": "light-blue",
+          "colorHex": "#a8c6e0",
+          "stock": 6
+        }
+      ],
+      "quantity": 40,
+      "rating": 3.9,
+      "ratingCount": 10,
+      "sold": 24,
+      "isActive": true,
+      "searchKeywords": [
+        "light-blue",
+        "oxford cotton shirt",
+        "shirts",
+        "white",
+        "قمصان",
+        "قميص أوكسفورد قطن"
+      ],
+      "order": 1,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "shirt-02",
+      "title": "Linen Summer Shirt",
+      "titleAr": "قميص كتان صيفي",
+      "description": "قميص كتان خفيف بقصة واسعة وكم قصير، بيسمح بمرور الهوا في الحر. يكوى على حرارة منخفضة.",
+      "categoryId": "shirts",
+      "categoryName": "Shirts",
+      "categoryNameAr": "قمصان",
+      "price": 74900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/28576630/pexels-photo-28576630.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/28576630/pexels-photo-28576630.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/22441297/pexels-photo-22441297.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "beige",
+        "white"
+      ],
+      "variantKeys": [
+        "L|beige",
+        "L|white",
+        "M|beige",
+        "M|white",
+        "S|beige",
+        "S|white",
+        "XL|beige",
+        "XL|white"
+      ],
+      "variants": [
+        {
+          "sku": "shirt-02-S-beige",
+          "size": "S",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 10
+        },
+        {
+          "sku": "shirt-02-S-white",
+          "size": "S",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 4
+        },
+        {
+          "sku": "shirt-02-M-beige",
+          "size": "M",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 12
+        },
+        {
+          "sku": "shirt-02-M-white",
+          "size": "M",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 5
+        },
+        {
+          "sku": "shirt-02-L-beige",
+          "size": "L",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 4
+        },
+        {
+          "sku": "shirt-02-L-white",
+          "size": "L",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 2
+        },
+        {
+          "sku": "shirt-02-XL-beige",
+          "size": "XL",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 9
+        },
+        {
+          "sku": "shirt-02-XL-white",
+          "size": "XL",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 10
+        }
+      ],
+      "quantity": 56,
+      "rating": 4,
+      "ratingCount": 34,
+      "sold": 78,
+      "isActive": true,
+      "searchKeywords": [
+        "beige",
+        "linen summer shirt",
+        "shirts",
+        "white",
+        "قمصان",
+        "قميص كتان صيفي"
+      ],
+      "order": 2,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "shirt-03",
+      "title": "Slim Fit Poplin Shirt",
+      "titleAr": "قميص بوبلين سليم فيت",
+      "description": "قميص بوبلين ناعم بقصة سليم فيت وأزرار مخفية، القطعة الأساسية في الدولاب.",
+      "categoryId": "shirts",
+      "categoryName": "Shirts",
+      "categoryNameAr": "قمصان",
+      "price": 64900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/3735641/pexels-photo-3735641.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/20129409/pexels-photo-20129409.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "white",
+        "navy"
+      ],
+      "variantKeys": [
+        "L|navy",
+        "L|white",
+        "M|navy",
+        "M|white",
+        "S|navy",
+        "S|white",
+        "XL|navy",
+        "XL|white"
+      ],
+      "variants": [
+        {
+          "sku": "shirt-03-S-white",
+          "size": "S",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 11
+        },
+        {
+          "sku": "shirt-03-S-navy",
+          "size": "S",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 9
+        },
+        {
+          "sku": "shirt-03-M-white",
+          "size": "M",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 6
+        },
+        {
+          "sku": "shirt-03-M-navy",
+          "size": "M",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 4
+        },
+        {
+          "sku": "shirt-03-L-white",
+          "size": "L",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 3
+        },
+        {
+          "sku": "shirt-03-L-navy",
+          "size": "L",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 9
+        },
+        {
+          "sku": "shirt-03-XL-white",
+          "size": "XL",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 8
+        },
+        {
+          "sku": "shirt-03-XL-navy",
+          "size": "XL",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 1
+        }
+      ],
+      "quantity": 51,
+      "rating": 4.5,
+      "ratingCount": 16,
+      "sold": 40,
+      "isActive": true,
+      "searchKeywords": [
+        "navy",
+        "shirts",
+        "slim fit poplin shirt",
+        "white",
+        "قمصان",
+        "قميص بوبلين سليم فيت"
+      ],
+      "order": 3,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "shirt-04",
+      "title": "Checked Flannel Shirt",
+      "titleAr": "قميص كاروه فلانيل",
+      "description": "قميص فلانيل دافي بقصة كلاسيك وكاروه صغير، ينفع مفتوح فوق تيشيرت.",
+      "categoryId": "shirts",
+      "categoryName": "Shirts",
+      "categoryNameAr": "قمصان",
+      "price": 79900,
+      "oldPrice": 94900,
+      "imageCover": "https://images.pexels.com/photos/14867670/pexels-photo-14867670.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/14867670/pexels-photo-14867670.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/9889565/pexels-photo-9889565.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "red",
+        "navy"
+      ],
+      "variantKeys": [
+        "L|navy",
+        "L|red",
+        "M|navy",
+        "M|red",
+        "S|navy",
+        "S|red",
+        "XL|navy",
+        "XL|red"
+      ],
+      "variants": [
+        {
+          "sku": "shirt-04-S-red",
+          "size": "S",
+          "color": "red",
+          "colorHex": "#a83232",
+          "stock": 1
+        },
+        {
+          "sku": "shirt-04-S-navy",
+          "size": "S",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 5
+        },
+        {
+          "sku": "shirt-04-M-red",
+          "size": "M",
+          "color": "red",
+          "colorHex": "#a83232",
+          "stock": 11
+        },
+        {
+          "sku": "shirt-04-M-navy",
+          "size": "M",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 5
+        },
+        {
+          "sku": "shirt-04-L-red",
+          "size": "L",
+          "color": "red",
+          "colorHex": "#a83232",
+          "stock": 2
+        },
+        {
+          "sku": "shirt-04-L-navy",
+          "size": "L",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 5
+        },
+        {
+          "sku": "shirt-04-XL-red",
+          "size": "XL",
+          "color": "red",
+          "colorHex": "#a83232",
+          "stock": 7
+        },
+        {
+          "sku": "shirt-04-XL-navy",
+          "size": "XL",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 10
+        }
+      ],
+      "quantity": 46,
+      "rating": 3.9,
+      "ratingCount": 16,
+      "sold": 20,
+      "isActive": true,
+      "searchKeywords": [
+        "checked flannel shirt",
+        "navy",
+        "red",
+        "shirts",
+        "قمصان",
+        "قميص كاروه فلانيل"
+      ],
+      "order": 4,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "shirt-05",
+      "title": "Denim Overshirt",
+      "titleAr": "قميص دنيم أوفرشيرت",
+      "description": "أوفرشيرت دنيم تقيل بجيوب على الصدر، يلبس كقميص أو جاكيت خفيف.",
+      "categoryId": "shirts",
+      "categoryName": "Shirts",
+      "categoryNameAr": "قمصان",
+      "price": 109900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/9558723/pexels-photo-9558723.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/9558723/pexels-photo-9558723.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/8532616/pexels-photo-8532616.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "blue",
+        "black"
+      ],
+      "variantKeys": [
+        "L|black",
+        "L|blue",
+        "M|black",
+        "M|blue",
+        "S|black",
+        "S|blue",
+        "XL|black",
+        "XL|blue"
+      ],
+      "variants": [
+        {
+          "sku": "shirt-05-S-blue",
+          "size": "S",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 5
+        },
+        {
+          "sku": "shirt-05-S-black",
+          "size": "S",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 11
+        },
+        {
+          "sku": "shirt-05-M-blue",
+          "size": "M",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 12
+        },
+        {
+          "sku": "shirt-05-M-black",
+          "size": "M",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 3
+        },
+        {
+          "sku": "shirt-05-L-blue",
+          "size": "L",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 7
+        },
+        {
+          "sku": "shirt-05-L-black",
+          "size": "L",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 2
+        },
+        {
+          "sku": "shirt-05-XL-blue",
+          "size": "XL",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 6
+        },
+        {
+          "sku": "shirt-05-XL-black",
+          "size": "XL",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 7
+        }
+      ],
+      "quantity": 53,
+      "rating": 4.5,
+      "ratingCount": 23,
+      "sold": 57,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "blue",
+        "denim overshirt",
+        "shirts",
+        "قمصان",
+        "قميص دنيم أوفرشيرت"
+      ],
+      "order": 5,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "shirt-06",
+      "title": "Mandarin Collar Shirt",
+      "titleAr": "قميص برقبة مانداري",
+      "description": "قميص بياقة مانداري من غير أزرار ظاهرة، بقصة مستقيمة وقماش قطن مخلوط.",
+      "categoryId": "shirts",
+      "categoryName": "Shirts",
+      "categoryNameAr": "قمصان",
+      "price": 84900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/13094146/pexels-photo-13094146.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/13094146/pexels-photo-13094146.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/8386654/pexels-photo-8386654.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "off-white",
+        "olive"
+      ],
+      "variantKeys": [
+        "L|off-white",
+        "L|olive",
+        "M|off-white",
+        "M|olive",
+        "S|off-white",
+        "S|olive",
+        "XL|off-white",
+        "XL|olive"
+      ],
+      "variants": [
+        {
+          "sku": "shirt-06-S-off-white",
+          "size": "S",
+          "color": "off-white",
+          "colorHex": "#efe9dd",
+          "stock": 7
+        },
+        {
+          "sku": "shirt-06-S-olive",
+          "size": "S",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 3
+        },
+        {
+          "sku": "shirt-06-M-off-white",
+          "size": "M",
+          "color": "off-white",
+          "colorHex": "#efe9dd",
+          "stock": 12
+        },
+        {
+          "sku": "shirt-06-M-olive",
+          "size": "M",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 2
+        },
+        {
+          "sku": "shirt-06-L-off-white",
+          "size": "L",
+          "color": "off-white",
+          "colorHex": "#efe9dd",
+          "stock": 2
+        },
+        {
+          "sku": "shirt-06-L-olive",
+          "size": "L",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 11
+        },
+        {
+          "sku": "shirt-06-XL-off-white",
+          "size": "XL",
+          "color": "off-white",
+          "colorHex": "#efe9dd",
+          "stock": 5
+        },
+        {
+          "sku": "shirt-06-XL-olive",
+          "size": "XL",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 12
+        }
+      ],
+      "quantity": 54,
+      "rating": 4,
+      "ratingCount": 14,
+      "sold": 68,
+      "isActive": true,
+      "searchKeywords": [
+        "mandarin collar shirt",
+        "off-white",
+        "olive",
+        "shirts",
+        "قمصان",
+        "قميص برقبة مانداري"
+      ],
+      "order": 6,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "shirt-07",
+      "title": "Striped Business Shirt",
+      "titleAr": "قميص مقلم كلاسيك",
+      "description": "قميص مقلم بخطوط رفيعة وقصة كلاسيك، مناسب للانترفيو والشغل اليومي.",
+      "categoryId": "shirts",
+      "categoryName": "Shirts",
+      "categoryNameAr": "قمصان",
+      "price": 69900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/102129/pexels-photo-102129.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/102129/pexels-photo-102129.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/20059224/pexels-photo-20059224.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "white",
+        "light-blue"
+      ],
+      "variantKeys": [
+        "L|light-blue",
+        "L|white",
+        "M|light-blue",
+        "M|white",
+        "S|light-blue",
+        "S|white",
+        "XL|light-blue",
+        "XL|white"
+      ],
+      "variants": [
+        {
+          "sku": "shirt-07-S-white",
+          "size": "S",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 2
+        },
+        {
+          "sku": "shirt-07-S-light-blue",
+          "size": "S",
+          "color": "light-blue",
+          "colorHex": "#a8c6e0",
+          "stock": 2
+        },
+        {
+          "sku": "shirt-07-M-white",
+          "size": "M",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 6
+        },
+        {
+          "sku": "shirt-07-M-light-blue",
+          "size": "M",
+          "color": "light-blue",
+          "colorHex": "#a8c6e0",
+          "stock": 2
+        },
+        {
+          "sku": "shirt-07-L-white",
+          "size": "L",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 7
+        },
+        {
+          "sku": "shirt-07-L-light-blue",
+          "size": "L",
+          "color": "light-blue",
+          "colorHex": "#a8c6e0",
+          "stock": 12
+        },
+        {
+          "sku": "shirt-07-XL-white",
+          "size": "XL",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 9
+        },
+        {
+          "sku": "shirt-07-XL-light-blue",
+          "size": "XL",
+          "color": "light-blue",
+          "colorHex": "#a8c6e0",
+          "stock": 7
+        }
+      ],
+      "quantity": 47,
+      "rating": 4.3,
+      "ratingCount": 14,
+      "sold": 78,
+      "isActive": true,
+      "searchKeywords": [
+        "light-blue",
+        "shirts",
+        "striped business shirt",
+        "white",
+        "قمصان",
+        "قميص مقلم كلاسيك"
+      ],
+      "order": 7,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "shirt-08",
+      "title": "Black Formal Shirt",
+      "titleAr": "قميص أسود فورمال",
+      "description": "قميص أسود سادة بقماش ساتان مطفي، بيتلبس مع بنطلون قماش أو جينز.",
+      "categoryId": "shirts",
+      "categoryName": "Shirts",
+      "categoryNameAr": "قمصان",
+      "price": 74900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/26601197/pexels-photo-26601197.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/26601197/pexels-photo-26601197.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/7679666/pexels-photo-7679666.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "black",
+        "grey"
+      ],
+      "variantKeys": [
+        "L|black",
+        "L|grey",
+        "M|black",
+        "M|grey",
+        "S|black",
+        "S|grey",
+        "XL|black",
+        "XL|grey"
+      ],
+      "variants": [
+        {
+          "sku": "shirt-08-S-black",
+          "size": "S",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 1
+        },
+        {
+          "sku": "shirt-08-S-grey",
+          "size": "S",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 2
+        },
+        {
+          "sku": "shirt-08-M-black",
+          "size": "M",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 3
+        },
+        {
+          "sku": "shirt-08-M-grey",
+          "size": "M",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 6
+        },
+        {
+          "sku": "shirt-08-L-black",
+          "size": "L",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 6
+        },
+        {
+          "sku": "shirt-08-L-grey",
+          "size": "L",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 9
+        },
+        {
+          "sku": "shirt-08-XL-black",
+          "size": "XL",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 4
+        },
+        {
+          "sku": "shirt-08-XL-grey",
+          "size": "XL",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 0
+        }
+      ],
+      "quantity": 31,
+      "rating": 4.7,
+      "ratingCount": 32,
+      "sold": 46,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "black formal shirt",
+        "grey",
+        "shirts",
+        "قمصان",
+        "قميص أسود فورمال"
+      ],
+      "order": 8,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "shirt-09",
+      "title": "Corduroy Shirt",
+      "titleAr": "قميص كوردروري",
+      "description": "قميص كوردروري بخطوط بارزة، دافي للشتا وبيتبني عليه لوك كامل.",
+      "categoryId": "shirts",
+      "categoryName": "Shirts",
+      "categoryNameAr": "قمصان",
+      "price": 94900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/29906028/pexels-photo-29906028.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/29906028/pexels-photo-29906028.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/16729452/pexels-photo-16729452.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "brown",
+        "olive"
+      ],
+      "variantKeys": [
+        "L|brown",
+        "L|olive",
+        "M|brown",
+        "M|olive",
+        "S|brown",
+        "S|olive",
+        "XL|brown",
+        "XL|olive"
+      ],
+      "variants": [
+        {
+          "sku": "shirt-09-S-brown",
+          "size": "S",
+          "color": "brown",
+          "colorHex": "#6b4a2f",
+          "stock": 10
+        },
+        {
+          "sku": "shirt-09-S-olive",
+          "size": "S",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 3
+        },
+        {
+          "sku": "shirt-09-M-brown",
+          "size": "M",
+          "color": "brown",
+          "colorHex": "#6b4a2f",
+          "stock": 8
+        },
+        {
+          "sku": "shirt-09-M-olive",
+          "size": "M",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 8
+        },
+        {
+          "sku": "shirt-09-L-brown",
+          "size": "L",
+          "color": "brown",
+          "colorHex": "#6b4a2f",
+          "stock": 1
+        },
+        {
+          "sku": "shirt-09-L-olive",
+          "size": "L",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 4
+        },
+        {
+          "sku": "shirt-09-XL-brown",
+          "size": "XL",
+          "color": "brown",
+          "colorHex": "#6b4a2f",
+          "stock": 3
+        },
+        {
+          "sku": "shirt-09-XL-olive",
+          "size": "XL",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 0
+        }
+      ],
+      "quantity": 37,
+      "rating": 4.7,
+      "ratingCount": 36,
+      "sold": 0,
+      "isActive": true,
+      "searchKeywords": [
+        "brown",
+        "corduroy shirt",
+        "olive",
+        "shirts",
+        "قمصان",
+        "قميص كوردروري"
+      ],
+      "order": 9,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "shirt-10",
+      "title": "Short Sleeve Resort Shirt",
+      "titleAr": "قميص نص كم صيفي",
+      "description": "قميص نص كم بقصة مريحة وأزرار كاملة، خفيف للبحر والمشاوير الصيفية.",
+      "categoryId": "shirts",
+      "categoryName": "Shirts",
+      "categoryNameAr": "قمصان",
+      "price": 59900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/5490963/pexels-photo-5490963.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/5490963/pexels-photo-5490963.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/30940601/pexels-photo-30940601.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "white",
+        "turquoise"
+      ],
+      "variantKeys": [
+        "L|turquoise",
+        "L|white",
+        "M|turquoise",
+        "M|white",
+        "S|turquoise",
+        "S|white",
+        "XL|turquoise",
+        "XL|white"
+      ],
+      "variants": [
+        {
+          "sku": "shirt-10-S-white",
+          "size": "S",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 8
+        },
+        {
+          "sku": "shirt-10-S-turquoise",
+          "size": "S",
+          "color": "turquoise",
+          "colorHex": "#2fa3a3",
+          "stock": 8
+        },
+        {
+          "sku": "shirt-10-M-white",
+          "size": "M",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 7
+        },
+        {
+          "sku": "shirt-10-M-turquoise",
+          "size": "M",
+          "color": "turquoise",
+          "colorHex": "#2fa3a3",
+          "stock": 11
+        },
+        {
+          "sku": "shirt-10-L-white",
+          "size": "L",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 11
+        },
+        {
+          "sku": "shirt-10-L-turquoise",
+          "size": "L",
+          "color": "turquoise",
+          "colorHex": "#2fa3a3",
+          "stock": 4
+        },
+        {
+          "sku": "shirt-10-XL-white",
+          "size": "XL",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 10
+        },
+        {
+          "sku": "shirt-10-XL-turquoise",
+          "size": "XL",
+          "color": "turquoise",
+          "colorHex": "#2fa3a3",
+          "stock": 12
+        }
+      ],
+      "quantity": 71,
+      "rating": 4.2,
+      "ratingCount": 24,
+      "sold": 28,
+      "isActive": true,
+      "searchKeywords": [
+        "shirts",
+        "short sleeve resort shirt",
+        "turquoise",
+        "white",
+        "قمصان",
+        "قميص نص كم صيفي"
+      ],
+      "order": 10,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "tee-01",
+      "title": "Heavy Cotton Basic Tee",
+      "titleAr": "تيشيرت قطن تقيل",
+      "description": "تيشيرت من قطن 240 جرام بقصة مستقيمة، مش بيشف ومش بيتفلفل بعد الغسيل.",
+      "categoryId": "tshirts",
+      "categoryName": "T-Shirts",
+      "categoryNameAr": "تيشيرتات",
+      "price": 44900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/37704850/pexels-photo-37704850.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/37704850/pexels-photo-37704850.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/18186106/pexels-photo-18186106.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "white",
+        "black"
+      ],
+      "variantKeys": [
+        "L|black",
+        "L|white",
+        "M|black",
+        "M|white",
+        "S|black",
+        "S|white",
+        "XL|black",
+        "XL|white"
+      ],
+      "variants": [
+        {
+          "sku": "tee-01-S-white",
+          "size": "S",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 7
+        },
+        {
+          "sku": "tee-01-S-black",
+          "size": "S",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 3
+        },
+        {
+          "sku": "tee-01-M-white",
+          "size": "M",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 6
+        },
+        {
+          "sku": "tee-01-M-black",
+          "size": "M",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 2
+        },
+        {
+          "sku": "tee-01-L-white",
+          "size": "L",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 5
+        },
+        {
+          "sku": "tee-01-L-black",
+          "size": "L",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 3
+        },
+        {
+          "sku": "tee-01-XL-white",
+          "size": "XL",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 0
+        },
+        {
+          "sku": "tee-01-XL-black",
+          "size": "XL",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 2
+        }
+      ],
+      "quantity": 28,
+      "rating": 4.1,
+      "ratingCount": 14,
+      "sold": 38,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "heavy cotton basic tee",
+        "t-shirts",
+        "white",
+        "تيشيرت قطن تقيل",
+        "تيشيرتات"
+      ],
+      "order": 11,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "tee-02",
+      "title": "Oversized Drop Shoulder Tee",
+      "titleAr": "تيشيرت أوفرسايز دروب شولدر",
+      "description": "تيشيرت أوفرسايز بكتف منزل، القصة اللي بتتلبس مع بنطلون واسع.",
+      "categoryId": "tshirts",
+      "categoryName": "T-Shirts",
+      "categoryNameAr": "تيشيرتات",
+      "price": 49900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/11671964/pexels-photo-11671964.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/11671964/pexels-photo-11671964.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/37704838/pexels-photo-37704838.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "beige",
+        "black"
+      ],
+      "variantKeys": [
+        "L|beige",
+        "L|black",
+        "M|beige",
+        "M|black",
+        "S|beige",
+        "S|black",
+        "XL|beige",
+        "XL|black"
+      ],
+      "variants": [
+        {
+          "sku": "tee-02-S-beige",
+          "size": "S",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 0
+        },
+        {
+          "sku": "tee-02-S-black",
+          "size": "S",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 1
+        },
+        {
+          "sku": "tee-02-M-beige",
+          "size": "M",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 4
+        },
+        {
+          "sku": "tee-02-M-black",
+          "size": "M",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 11
+        },
+        {
+          "sku": "tee-02-L-beige",
+          "size": "L",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 9
+        },
+        {
+          "sku": "tee-02-L-black",
+          "size": "L",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 0
+        },
+        {
+          "sku": "tee-02-XL-beige",
+          "size": "XL",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 3
+        },
+        {
+          "sku": "tee-02-XL-black",
+          "size": "XL",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 4
+        }
+      ],
+      "quantity": 32,
+      "rating": 4.2,
+      "ratingCount": 22,
+      "sold": 36,
+      "isActive": true,
+      "searchKeywords": [
+        "beige",
+        "black",
+        "oversized drop shoulder tee",
+        "t-shirts",
+        "تيشيرت أوفرسايز دروب شولدر",
+        "تيشيرتات"
+      ],
+      "order": 12,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "tee-03",
+      "title": "Pique Polo Shirt",
+      "titleAr": "بولو بيكيه",
+      "description": "بولو بيكيه بياقة وأزرار، مرتب من غير ما يبقى فورمال.",
+      "categoryId": "tshirts",
+      "categoryName": "T-Shirts",
+      "categoryNameAr": "تيشيرتات",
+      "price": 54900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/20458071/pexels-photo-20458071.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/20458071/pexels-photo-20458071.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/3998646/pexels-photo-3998646.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "navy",
+        "white"
+      ],
+      "variantKeys": [
+        "L|navy",
+        "L|white",
+        "M|navy",
+        "M|white",
+        "S|navy",
+        "S|white",
+        "XL|navy",
+        "XL|white"
+      ],
+      "variants": [
+        {
+          "sku": "tee-03-S-navy",
+          "size": "S",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 4
+        },
+        {
+          "sku": "tee-03-S-white",
+          "size": "S",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 11
+        },
+        {
+          "sku": "tee-03-M-navy",
+          "size": "M",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 12
+        },
+        {
+          "sku": "tee-03-M-white",
+          "size": "M",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 9
+        },
+        {
+          "sku": "tee-03-L-navy",
+          "size": "L",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 4
+        },
+        {
+          "sku": "tee-03-L-white",
+          "size": "L",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 4
+        },
+        {
+          "sku": "tee-03-XL-navy",
+          "size": "XL",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 4
+        },
+        {
+          "sku": "tee-03-XL-white",
+          "size": "XL",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 6
+        }
+      ],
+      "quantity": 54,
+      "rating": 3.9,
+      "ratingCount": 18,
+      "sold": 72,
+      "isActive": true,
+      "searchKeywords": [
+        "navy",
+        "pique polo shirt",
+        "t-shirts",
+        "white",
+        "بولو بيكيه",
+        "تيشيرتات"
+      ],
+      "order": 13,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "tee-04",
+      "title": "Graphic Print Tee",
+      "titleAr": "تيشيرت بطبعات",
+      "description": "تيشيرت بطبعة أمامية صغيرة، قطن ناعم وقصة عادية.",
+      "categoryId": "tshirts",
+      "categoryName": "T-Shirts",
+      "categoryNameAr": "تيشيرتات",
+      "price": 39900,
+      "oldPrice": 49900,
+      "imageCover": "https://images.pexels.com/photos/35675692/pexels-photo-35675692.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/35675692/pexels-photo-35675692.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/5746086/pexels-photo-5746086.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "white",
+        "grey"
+      ],
+      "variantKeys": [
+        "L|grey",
+        "L|white",
+        "M|grey",
+        "M|white",
+        "S|grey",
+        "S|white",
+        "XL|grey",
+        "XL|white"
+      ],
+      "variants": [
+        {
+          "sku": "tee-04-S-white",
+          "size": "S",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 3
+        },
+        {
+          "sku": "tee-04-S-grey",
+          "size": "S",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 6
+        },
+        {
+          "sku": "tee-04-M-white",
+          "size": "M",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 1
+        },
+        {
+          "sku": "tee-04-M-grey",
+          "size": "M",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 9
+        },
+        {
+          "sku": "tee-04-L-white",
+          "size": "L",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 1
+        },
+        {
+          "sku": "tee-04-L-grey",
+          "size": "L",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 1
+        },
+        {
+          "sku": "tee-04-XL-white",
+          "size": "XL",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 1
+        },
+        {
+          "sku": "tee-04-XL-grey",
+          "size": "XL",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 0
+        }
+      ],
+      "quantity": 22,
+      "rating": 4.6,
+      "ratingCount": 26,
+      "sold": 20,
+      "isActive": true,
+      "searchKeywords": [
+        "graphic print tee",
+        "grey",
+        "t-shirts",
+        "white",
+        "تيشيرت بطبعات",
+        "تيشيرتات"
+      ],
+      "order": 14,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "tee-05",
+      "title": "Mint Cotton Tee",
+      "titleAr": "تيشيرت قطن نعناعي",
+      "description": "تيشيرت بلون نعناعي هادي من قطن مخلوط، خفيف على الجسم.",
+      "categoryId": "tshirts",
+      "categoryName": "T-Shirts",
+      "categoryNameAr": "تيشيرتات",
+      "price": 37900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/34156905/pexels-photo-34156905.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/34156905/pexels-photo-34156905.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/37704839/pexels-photo-37704839.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "mint",
+        "white"
+      ],
+      "variantKeys": [
+        "L|mint",
+        "L|white",
+        "M|mint",
+        "M|white",
+        "S|mint",
+        "S|white",
+        "XL|mint",
+        "XL|white"
+      ],
+      "variants": [
+        {
+          "sku": "tee-05-S-mint",
+          "size": "S",
+          "color": "mint",
+          "colorHex": "#b7dcc4",
+          "stock": 3
+        },
+        {
+          "sku": "tee-05-S-white",
+          "size": "S",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 0
+        },
+        {
+          "sku": "tee-05-M-mint",
+          "size": "M",
+          "color": "mint",
+          "colorHex": "#b7dcc4",
+          "stock": 10
+        },
+        {
+          "sku": "tee-05-M-white",
+          "size": "M",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 10
+        },
+        {
+          "sku": "tee-05-L-mint",
+          "size": "L",
+          "color": "mint",
+          "colorHex": "#b7dcc4",
+          "stock": 5
+        },
+        {
+          "sku": "tee-05-L-white",
+          "size": "L",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 12
+        },
+        {
+          "sku": "tee-05-XL-mint",
+          "size": "XL",
+          "color": "mint",
+          "colorHex": "#b7dcc4",
+          "stock": 4
+        },
+        {
+          "sku": "tee-05-XL-white",
+          "size": "XL",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 4
+        }
+      ],
+      "quantity": 48,
+      "rating": 4.1,
+      "ratingCount": 8,
+      "sold": 2,
+      "isActive": true,
+      "searchKeywords": [
+        "mint",
+        "mint cotton tee",
+        "t-shirts",
+        "white",
+        "تيشيرت قطن نعناعي",
+        "تيشيرتات"
+      ],
+      "order": 15,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "tee-06",
+      "title": "Long Sleeve Henley",
+      "titleAr": "تيشيرت هنلي كم طويل",
+      "description": "هنلي بأزرار عند الرقبة وكم طويل، بيتلبس لوحده أو تحت جاكيت.",
+      "categoryId": "tshirts",
+      "categoryName": "T-Shirts",
+      "categoryNameAr": "تيشيرتات",
+      "price": 47900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/37704844/pexels-photo-37704844.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/37704844/pexels-photo-37704844.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/37704851/pexels-photo-37704851.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "charcoal",
+        "olive"
+      ],
+      "variantKeys": [
+        "L|charcoal",
+        "L|olive",
+        "M|charcoal",
+        "M|olive",
+        "S|charcoal",
+        "S|olive",
+        "XL|charcoal",
+        "XL|olive"
+      ],
+      "variants": [
+        {
+          "sku": "tee-06-S-charcoal",
+          "size": "S",
+          "color": "charcoal",
+          "colorHex": "#3a3a3a",
+          "stock": 7
+        },
+        {
+          "sku": "tee-06-S-olive",
+          "size": "S",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 3
+        },
+        {
+          "sku": "tee-06-M-charcoal",
+          "size": "M",
+          "color": "charcoal",
+          "colorHex": "#3a3a3a",
+          "stock": 11
+        },
+        {
+          "sku": "tee-06-M-olive",
+          "size": "M",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 5
+        },
+        {
+          "sku": "tee-06-L-charcoal",
+          "size": "L",
+          "color": "charcoal",
+          "colorHex": "#3a3a3a",
+          "stock": 8
+        },
+        {
+          "sku": "tee-06-L-olive",
+          "size": "L",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 7
+        },
+        {
+          "sku": "tee-06-XL-charcoal",
+          "size": "XL",
+          "color": "charcoal",
+          "colorHex": "#3a3a3a",
+          "stock": 10
+        },
+        {
+          "sku": "tee-06-XL-olive",
+          "size": "XL",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 1
+        }
+      ],
+      "quantity": 52,
+      "rating": 4.8,
+      "ratingCount": 17,
+      "sold": 51,
+      "isActive": true,
+      "searchKeywords": [
+        "charcoal",
+        "long sleeve henley",
+        "olive",
+        "t-shirts",
+        "تيشيرت هنلي كم طويل",
+        "تيشيرتات"
+      ],
+      "order": 16,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "tee-07",
+      "title": "V-Neck Cotton Tee",
+      "titleAr": "تيشيرت رقبة V",
+      "description": "تيشيرت برقبة V من قطن ناعم، قصة قريبة من الجسم.",
+      "categoryId": "tshirts",
+      "categoryName": "T-Shirts",
+      "categoryNameAr": "تيشيرتات",
+      "price": 35900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/4440567/pexels-photo-4440567.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/4440567/pexels-photo-4440567.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/581087/pexels-photo-581087.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "white",
+        "navy"
+      ],
+      "variantKeys": [
+        "L|navy",
+        "L|white",
+        "M|navy",
+        "M|white",
+        "S|navy",
+        "S|white",
+        "XL|navy",
+        "XL|white"
+      ],
+      "variants": [
+        {
+          "sku": "tee-07-S-white",
+          "size": "S",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 6
+        },
+        {
+          "sku": "tee-07-S-navy",
+          "size": "S",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 11
+        },
+        {
+          "sku": "tee-07-M-white",
+          "size": "M",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 10
+        },
+        {
+          "sku": "tee-07-M-navy",
+          "size": "M",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 12
+        },
+        {
+          "sku": "tee-07-L-white",
+          "size": "L",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 10
+        },
+        {
+          "sku": "tee-07-L-navy",
+          "size": "L",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 3
+        },
+        {
+          "sku": "tee-07-XL-white",
+          "size": "XL",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 8
+        },
+        {
+          "sku": "tee-07-XL-navy",
+          "size": "XL",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 10
+        }
+      ],
+      "quantity": 70,
+      "rating": 3.9,
+      "ratingCount": 8,
+      "sold": 22,
+      "isActive": true,
+      "searchKeywords": [
+        "navy",
+        "t-shirts",
+        "v-neck cotton tee",
+        "white",
+        "تيشيرت رقبة V",
+        "تيشيرتات"
+      ],
+      "order": 17,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "tee-08",
+      "title": "Sport Dry-Fit Tee",
+      "titleAr": "تيشيرت رياضي دراي فيت",
+      "description": "تيشيرت بوليستر دراي فيت بيسحب العرق بسرعة، للجيم والمشي.",
+      "categoryId": "tshirts",
+      "categoryName": "T-Shirts",
+      "categoryNameAr": "تيشيرتات",
+      "price": 42900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/4440569/pexels-photo-4440569.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/4440569/pexels-photo-4440569.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/31155535/pexels-photo-31155535.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "black",
+        "blue"
+      ],
+      "variantKeys": [
+        "L|black",
+        "L|blue",
+        "M|black",
+        "M|blue",
+        "S|black",
+        "S|blue",
+        "XL|black",
+        "XL|blue"
+      ],
+      "variants": [
+        {
+          "sku": "tee-08-S-black",
+          "size": "S",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 11
+        },
+        {
+          "sku": "tee-08-S-blue",
+          "size": "S",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 0
+        },
+        {
+          "sku": "tee-08-M-black",
+          "size": "M",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 7
+        },
+        {
+          "sku": "tee-08-M-blue",
+          "size": "M",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 2
+        },
+        {
+          "sku": "tee-08-L-black",
+          "size": "L",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 9
+        },
+        {
+          "sku": "tee-08-L-blue",
+          "size": "L",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 3
+        },
+        {
+          "sku": "tee-08-XL-black",
+          "size": "XL",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 7
+        },
+        {
+          "sku": "tee-08-XL-blue",
+          "size": "XL",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 11
+        }
+      ],
+      "quantity": 50,
+      "rating": 4.4,
+      "ratingCount": 15,
+      "sold": 29,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "blue",
+        "sport dry-fit tee",
+        "t-shirts",
+        "تيشيرت رياضي دراي فيت",
+        "تيشيرتات"
+      ],
+      "order": 18,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "tee-09",
+      "title": "Striped Breton Tee",
+      "titleAr": "تيشيرت بريتون مقلم",
+      "description": "تيشيرت مقلم بخطوط أفقية وقصة مستقيمة، كلاسيكي ومريح.",
+      "categoryId": "tshirts",
+      "categoryName": "T-Shirts",
+      "categoryNameAr": "تيشيرتات",
+      "price": 41900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/11125301/pexels-photo-11125301.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/11125301/pexels-photo-11125301.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/4440571/pexels-photo-4440571.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "navy",
+        "white"
+      ],
+      "variantKeys": [
+        "L|navy",
+        "L|white",
+        "M|navy",
+        "M|white",
+        "S|navy",
+        "S|white",
+        "XL|navy",
+        "XL|white"
+      ],
+      "variants": [
+        {
+          "sku": "tee-09-S-navy",
+          "size": "S",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 1
+        },
+        {
+          "sku": "tee-09-S-white",
+          "size": "S",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 10
+        },
+        {
+          "sku": "tee-09-M-navy",
+          "size": "M",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 9
+        },
+        {
+          "sku": "tee-09-M-white",
+          "size": "M",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 10
+        },
+        {
+          "sku": "tee-09-L-navy",
+          "size": "L",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 10
+        },
+        {
+          "sku": "tee-09-L-white",
+          "size": "L",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 7
+        },
+        {
+          "sku": "tee-09-XL-navy",
+          "size": "XL",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 8
+        },
+        {
+          "sku": "tee-09-XL-white",
+          "size": "XL",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 5
+        }
+      ],
+      "quantity": 60,
+      "rating": 3.9,
+      "ratingCount": 38,
+      "sold": 62,
+      "isActive": true,
+      "searchKeywords": [
+        "navy",
+        "striped breton tee",
+        "t-shirts",
+        "white",
+        "تيشيرت بريتون مقلم",
+        "تيشيرتات"
+      ],
+      "order": 19,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "tee-10",
+      "title": "Cropped Cotton Tee",
+      "titleAr": "تيشيرت كروب قطن",
+      "description": "تيشيرت كروب بقصة قصيرة عند الوسط، قطن سميك شوية.",
+      "categoryId": "tshirts",
+      "categoryName": "T-Shirts",
+      "categoryNameAr": "تيشيرتات",
+      "price": 38900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/4440576/pexels-photo-4440576.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/4440576/pexels-photo-4440576.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/8408539/pexels-photo-8408539.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "white",
+        "pink"
+      ],
+      "variantKeys": [
+        "L|pink",
+        "L|white",
+        "M|pink",
+        "M|white",
+        "S|pink",
+        "S|white",
+        "XL|pink",
+        "XL|white"
+      ],
+      "variants": [
+        {
+          "sku": "tee-10-S-white",
+          "size": "S",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 0
+        },
+        {
+          "sku": "tee-10-S-pink",
+          "size": "S",
+          "color": "pink",
+          "colorHex": "#e8b4c0",
+          "stock": 2
+        },
+        {
+          "sku": "tee-10-M-white",
+          "size": "M",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 7
+        },
+        {
+          "sku": "tee-10-M-pink",
+          "size": "M",
+          "color": "pink",
+          "colorHex": "#e8b4c0",
+          "stock": 8
+        },
+        {
+          "sku": "tee-10-L-white",
+          "size": "L",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 9
+        },
+        {
+          "sku": "tee-10-L-pink",
+          "size": "L",
+          "color": "pink",
+          "colorHex": "#e8b4c0",
+          "stock": 3
+        },
+        {
+          "sku": "tee-10-XL-white",
+          "size": "XL",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 7
+        },
+        {
+          "sku": "tee-10-XL-pink",
+          "size": "XL",
+          "color": "pink",
+          "colorHex": "#e8b4c0",
+          "stock": 12
+        }
+      ],
+      "quantity": 48,
+      "rating": 4,
+      "ratingCount": 21,
+      "sold": 15,
+      "isActive": true,
+      "searchKeywords": [
+        "cropped cotton tee",
+        "pink",
+        "t-shirts",
+        "white",
+        "تيشيرت كروب قطن",
+        "تيشيرتات"
+      ],
+      "order": 20,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "trouser-01",
+      "title": "Slim Fit Chinos",
+      "titleAr": "بنطلون شينو سليم",
+      "description": "شينو قطن بقصة سليم فيت وجيوب جانبية، ينفع شغل وخروج.",
+      "categoryId": "trousers",
+      "categoryName": "Trousers",
+      "categoryNameAr": "بناطيل",
+      "price": 89900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/16729456/pexels-photo-16729456.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/16729456/pexels-photo-16729456.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/15130699/pexels-photo-15130699.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "colors": [
+        "beige",
+        "navy"
+      ],
+      "variantKeys": [
+        "30|beige",
+        "30|navy",
+        "32|beige",
+        "32|navy",
+        "34|beige",
+        "34|navy",
+        "36|beige",
+        "36|navy"
+      ],
+      "variants": [
+        {
+          "sku": "trouser-01-30-beige",
+          "size": "30",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 8
+        },
+        {
+          "sku": "trouser-01-30-navy",
+          "size": "30",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 10
+        },
+        {
+          "sku": "trouser-01-32-beige",
+          "size": "32",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 0
+        },
+        {
+          "sku": "trouser-01-32-navy",
+          "size": "32",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 6
+        },
+        {
+          "sku": "trouser-01-34-beige",
+          "size": "34",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 6
+        },
+        {
+          "sku": "trouser-01-34-navy",
+          "size": "34",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 12
+        },
+        {
+          "sku": "trouser-01-36-beige",
+          "size": "36",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 0
+        },
+        {
+          "sku": "trouser-01-36-navy",
+          "size": "36",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 2
+        }
+      ],
+      "quantity": 44,
+      "rating": 4.3,
+      "ratingCount": 41,
+      "sold": 35,
+      "isActive": true,
+      "searchKeywords": [
+        "beige",
+        "navy",
+        "slim fit chinos",
+        "trousers",
+        "بناطيل",
+        "بنطلون شينو سليم"
+      ],
+      "order": 21,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "trouser-02",
+      "title": "Straight Leg Jeans",
+      "titleAr": "بنطلون جينز مستقيم",
+      "description": "جينز دنيم تقيل بقصة مستقيمة، مش بيتغير مقاسه بعد الغسيل.",
+      "categoryId": "trousers",
+      "categoryName": "Trousers",
+      "categoryNameAr": "بناطيل",
+      "price": 109900,
+      "oldPrice": 129900,
+      "imageCover": "https://images.pexels.com/photos/4109798/pexels-photo-4109798.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/4109798/pexels-photo-4109798.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/17630811/pexels-photo-17630811.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "colors": [
+        "indigo",
+        "black"
+      ],
+      "variantKeys": [
+        "30|black",
+        "30|indigo",
+        "32|black",
+        "32|indigo",
+        "34|black",
+        "34|indigo",
+        "36|black",
+        "36|indigo"
+      ],
+      "variants": [
+        {
+          "sku": "trouser-02-30-indigo",
+          "size": "30",
+          "color": "indigo",
+          "colorHex": "#2b3a67",
+          "stock": 9
+        },
+        {
+          "sku": "trouser-02-30-black",
+          "size": "30",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 5
+        },
+        {
+          "sku": "trouser-02-32-indigo",
+          "size": "32",
+          "color": "indigo",
+          "colorHex": "#2b3a67",
+          "stock": 5
+        },
+        {
+          "sku": "trouser-02-32-black",
+          "size": "32",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 11
+        },
+        {
+          "sku": "trouser-02-34-indigo",
+          "size": "34",
+          "color": "indigo",
+          "colorHex": "#2b3a67",
+          "stock": 6
+        },
+        {
+          "sku": "trouser-02-34-black",
+          "size": "34",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 8
+        },
+        {
+          "sku": "trouser-02-36-indigo",
+          "size": "36",
+          "color": "indigo",
+          "colorHex": "#2b3a67",
+          "stock": 1
+        },
+        {
+          "sku": "trouser-02-36-black",
+          "size": "36",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 0
+        }
+      ],
+      "quantity": 45,
+      "rating": 3.9,
+      "ratingCount": 9,
+      "sold": 23,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "indigo",
+        "straight leg jeans",
+        "trousers",
+        "بناطيل",
+        "بنطلون جينز مستقيم"
+      ],
+      "order": 22,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "trouser-03",
+      "title": "Wide Leg Trousers",
+      "titleAr": "بنطلون واسع",
+      "description": "بنطلون واسع بقماش ساقط وحزام داخلي، مريح وبيطلع لوك مرتب.",
+      "categoryId": "trousers",
+      "categoryName": "Trousers",
+      "categoryNameAr": "بناطيل",
+      "price": 94900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/19867663/pexels-photo-19867663.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/19867663/pexels-photo-19867663.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/6046220/pexels-photo-6046220.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "colors": [
+        "black",
+        "cream"
+      ],
+      "variantKeys": [
+        "30|black",
+        "30|cream",
+        "32|black",
+        "32|cream",
+        "34|black",
+        "34|cream",
+        "36|black",
+        "36|cream"
+      ],
+      "variants": [
+        {
+          "sku": "trouser-03-30-black",
+          "size": "30",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 7
+        },
+        {
+          "sku": "trouser-03-30-cream",
+          "size": "30",
+          "color": "cream",
+          "colorHex": "#efe6d5",
+          "stock": 1
+        },
+        {
+          "sku": "trouser-03-32-black",
+          "size": "32",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 4
+        },
+        {
+          "sku": "trouser-03-32-cream",
+          "size": "32",
+          "color": "cream",
+          "colorHex": "#efe6d5",
+          "stock": 4
+        },
+        {
+          "sku": "trouser-03-34-black",
+          "size": "34",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 6
+        },
+        {
+          "sku": "trouser-03-34-cream",
+          "size": "34",
+          "color": "cream",
+          "colorHex": "#efe6d5",
+          "stock": 1
+        },
+        {
+          "sku": "trouser-03-36-black",
+          "size": "36",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 3
+        },
+        {
+          "sku": "trouser-03-36-cream",
+          "size": "36",
+          "color": "cream",
+          "colorHex": "#efe6d5",
+          "stock": 5
+        }
+      ],
+      "quantity": 31,
+      "rating": 4.5,
+      "ratingCount": 9,
+      "sold": 43,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "cream",
+        "trousers",
+        "wide leg trousers",
+        "بناطيل",
+        "بنطلون واسع"
+      ],
+      "order": 23,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "trouser-04",
+      "title": "Cargo Pants",
+      "titleAr": "بنطلون كارجو",
+      "description": "كارجو بجيوب على الجنب وقماش متين، عملي للشغل والمشاوير.",
+      "categoryId": "trousers",
+      "categoryName": "Trousers",
+      "categoryNameAr": "بناطيل",
+      "price": 99900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/16390583/pexels-photo-16390583.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/16390583/pexels-photo-16390583.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/16390576/pexels-photo-16390576.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "colors": [
+        "olive",
+        "black"
+      ],
+      "variantKeys": [
+        "30|black",
+        "30|olive",
+        "32|black",
+        "32|olive",
+        "34|black",
+        "34|olive",
+        "36|black",
+        "36|olive"
+      ],
+      "variants": [
+        {
+          "sku": "trouser-04-30-olive",
+          "size": "30",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 6
+        },
+        {
+          "sku": "trouser-04-30-black",
+          "size": "30",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 6
+        },
+        {
+          "sku": "trouser-04-32-olive",
+          "size": "32",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 4
+        },
+        {
+          "sku": "trouser-04-32-black",
+          "size": "32",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 2
+        },
+        {
+          "sku": "trouser-04-34-olive",
+          "size": "34",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 1
+        },
+        {
+          "sku": "trouser-04-34-black",
+          "size": "34",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 7
+        },
+        {
+          "sku": "trouser-04-36-olive",
+          "size": "36",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 1
+        },
+        {
+          "sku": "trouser-04-36-black",
+          "size": "36",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 9
+        }
+      ],
+      "quantity": 36,
+      "rating": 4.5,
+      "ratingCount": 41,
+      "sold": 35,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "cargo pants",
+        "olive",
+        "trousers",
+        "بناطيل",
+        "بنطلون كارجو"
+      ],
+      "order": 24,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "trouser-05",
+      "title": "Tailored Dress Pants",
+      "titleAr": "بنطلون قماش كلاسيك",
+      "description": "بنطلون قماش بكوى ثابت عند الساق، مناسب للانترفيو والمناسبات.",
+      "categoryId": "trousers",
+      "categoryName": "Trousers",
+      "categoryNameAr": "بناطيل",
+      "price": 115000,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/4614224/pexels-photo-4614224.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/4614224/pexels-photo-4614224.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/36548644/pexels-photo-36548644.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "colors": [
+        "black",
+        "grey"
+      ],
+      "variantKeys": [
+        "30|black",
+        "30|grey",
+        "32|black",
+        "32|grey",
+        "34|black",
+        "34|grey",
+        "36|black",
+        "36|grey"
+      ],
+      "variants": [
+        {
+          "sku": "trouser-05-30-black",
+          "size": "30",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 7
+        },
+        {
+          "sku": "trouser-05-30-grey",
+          "size": "30",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 11
+        },
+        {
+          "sku": "trouser-05-32-black",
+          "size": "32",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 11
+        },
+        {
+          "sku": "trouser-05-32-grey",
+          "size": "32",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 0
+        },
+        {
+          "sku": "trouser-05-34-black",
+          "size": "34",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 1
+        },
+        {
+          "sku": "trouser-05-34-grey",
+          "size": "34",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 6
+        },
+        {
+          "sku": "trouser-05-36-black",
+          "size": "36",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 8
+        },
+        {
+          "sku": "trouser-05-36-grey",
+          "size": "36",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 2
+        }
+      ],
+      "quantity": 46,
+      "rating": 4.9,
+      "ratingCount": 41,
+      "sold": 5,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "grey",
+        "tailored dress pants",
+        "trousers",
+        "بناطيل",
+        "بنطلون قماش كلاسيك"
+      ],
+      "order": 25,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "trouser-06",
+      "title": "Linen Trousers",
+      "titleAr": "بنطلون كتان",
+      "description": "بنطلون كتان خفيف بقصة مستقيمة ومطاط عند الوسط، مثالي للصيف.",
+      "categoryId": "trousers",
+      "categoryName": "Trousers",
+      "categoryNameAr": "بناطيل",
+      "price": 79900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/3927390/pexels-photo-3927390.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/3927390/pexels-photo-3927390.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/16390574/pexels-photo-16390574.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "colors": [
+        "beige",
+        "white"
+      ],
+      "variantKeys": [
+        "30|beige",
+        "30|white",
+        "32|beige",
+        "32|white",
+        "34|beige",
+        "34|white",
+        "36|beige",
+        "36|white"
+      ],
+      "variants": [
+        {
+          "sku": "trouser-06-30-beige",
+          "size": "30",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 2
+        },
+        {
+          "sku": "trouser-06-30-white",
+          "size": "30",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 11
+        },
+        {
+          "sku": "trouser-06-32-beige",
+          "size": "32",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 3
+        },
+        {
+          "sku": "trouser-06-32-white",
+          "size": "32",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 12
+        },
+        {
+          "sku": "trouser-06-34-beige",
+          "size": "34",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 5
+        },
+        {
+          "sku": "trouser-06-34-white",
+          "size": "34",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 6
+        },
+        {
+          "sku": "trouser-06-36-beige",
+          "size": "36",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 4
+        },
+        {
+          "sku": "trouser-06-36-white",
+          "size": "36",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 12
+        }
+      ],
+      "quantity": 55,
+      "rating": 4.8,
+      "ratingCount": 39,
+      "sold": 43,
+      "isActive": true,
+      "searchKeywords": [
+        "beige",
+        "linen trousers",
+        "trousers",
+        "white",
+        "بناطيل",
+        "بنطلون كتان"
+      ],
+      "order": 26,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "trouser-07",
+      "title": "Jogger Sweatpants",
+      "titleAr": "بنطلون جوجر",
+      "description": "جوجر قطن مبطن بمطاط عند الكعب، للبيت والخروجات السريعة.",
+      "categoryId": "trousers",
+      "categoryName": "Trousers",
+      "categoryNameAr": "بناطيل",
+      "price": 64900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/20143795/pexels-photo-20143795.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/20143795/pexels-photo-20143795.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/16390581/pexels-photo-16390581.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "colors": [
+        "grey",
+        "black"
+      ],
+      "variantKeys": [
+        "30|black",
+        "30|grey",
+        "32|black",
+        "32|grey",
+        "34|black",
+        "34|grey",
+        "36|black",
+        "36|grey"
+      ],
+      "variants": [
+        {
+          "sku": "trouser-07-30-grey",
+          "size": "30",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 2
+        },
+        {
+          "sku": "trouser-07-30-black",
+          "size": "30",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 0
+        },
+        {
+          "sku": "trouser-07-32-grey",
+          "size": "32",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 6
+        },
+        {
+          "sku": "trouser-07-32-black",
+          "size": "32",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 11
+        },
+        {
+          "sku": "trouser-07-34-grey",
+          "size": "34",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 8
+        },
+        {
+          "sku": "trouser-07-34-black",
+          "size": "34",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 6
+        },
+        {
+          "sku": "trouser-07-36-grey",
+          "size": "36",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 8
+        },
+        {
+          "sku": "trouser-07-36-black",
+          "size": "36",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 11
+        }
+      ],
+      "quantity": 52,
+      "rating": 4.8,
+      "ratingCount": 31,
+      "sold": 35,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "grey",
+        "jogger sweatpants",
+        "trousers",
+        "بناطيل",
+        "بنطلون جوجر"
+      ],
+      "order": 27,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "trouser-08",
+      "title": "Ripped Denim Jeans",
+      "titleAr": "بنطلون جينز مقطع",
+      "description": "جينز بتقطيع عند الركبة وقصة سليم، ستايل كاجوال.",
+      "categoryId": "trousers",
+      "categoryName": "Trousers",
+      "categoryNameAr": "بناطيل",
+      "price": 104900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/1598507/pexels-photo-1598507.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/1598507/pexels-photo-1598507.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/7764608/pexels-photo-7764608.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "colors": [
+        "blue",
+        "light-blue"
+      ],
+      "variantKeys": [
+        "30|blue",
+        "30|light-blue",
+        "32|blue",
+        "32|light-blue",
+        "34|blue",
+        "34|light-blue",
+        "36|blue",
+        "36|light-blue"
+      ],
+      "variants": [
+        {
+          "sku": "trouser-08-30-blue",
+          "size": "30",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 7
+        },
+        {
+          "sku": "trouser-08-30-light-blue",
+          "size": "30",
+          "color": "light-blue",
+          "colorHex": "#a8c6e0",
+          "stock": 5
+        },
+        {
+          "sku": "trouser-08-32-blue",
+          "size": "32",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 0
+        },
+        {
+          "sku": "trouser-08-32-light-blue",
+          "size": "32",
+          "color": "light-blue",
+          "colorHex": "#a8c6e0",
+          "stock": 8
+        },
+        {
+          "sku": "trouser-08-34-blue",
+          "size": "34",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 0
+        },
+        {
+          "sku": "trouser-08-34-light-blue",
+          "size": "34",
+          "color": "light-blue",
+          "colorHex": "#a8c6e0",
+          "stock": 3
+        },
+        {
+          "sku": "trouser-08-36-blue",
+          "size": "36",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 4
+        },
+        {
+          "sku": "trouser-08-36-light-blue",
+          "size": "36",
+          "color": "light-blue",
+          "colorHex": "#a8c6e0",
+          "stock": 8
+        }
+      ],
+      "quantity": 35,
+      "rating": 4.9,
+      "ratingCount": 32,
+      "sold": 16,
+      "isActive": true,
+      "searchKeywords": [
+        "blue",
+        "light-blue",
+        "ripped denim jeans",
+        "trousers",
+        "بناطيل",
+        "بنطلون جينز مقطع"
+      ],
+      "order": 28,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "trouser-09",
+      "title": "Corduroy Pants",
+      "titleAr": "بنطلون كوردروري",
+      "description": "بنطلون كوردروري دافي بخطوط بارزة، قطعة شتوية بتحتفظ بالحرارة.",
+      "categoryId": "trousers",
+      "categoryName": "Trousers",
+      "categoryNameAr": "بناطيل",
+      "price": 89900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/6764132/pexels-photo-6764132.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/6764132/pexels-photo-6764132.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/4210860/pexels-photo-4210860.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "colors": [
+        "brown",
+        "olive"
+      ],
+      "variantKeys": [
+        "30|brown",
+        "30|olive",
+        "32|brown",
+        "32|olive",
+        "34|brown",
+        "34|olive",
+        "36|brown",
+        "36|olive"
+      ],
+      "variants": [
+        {
+          "sku": "trouser-09-30-brown",
+          "size": "30",
+          "color": "brown",
+          "colorHex": "#6b4a2f",
+          "stock": 7
+        },
+        {
+          "sku": "trouser-09-30-olive",
+          "size": "30",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 9
+        },
+        {
+          "sku": "trouser-09-32-brown",
+          "size": "32",
+          "color": "brown",
+          "colorHex": "#6b4a2f",
+          "stock": 6
+        },
+        {
+          "sku": "trouser-09-32-olive",
+          "size": "32",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 5
+        },
+        {
+          "sku": "trouser-09-34-brown",
+          "size": "34",
+          "color": "brown",
+          "colorHex": "#6b4a2f",
+          "stock": 10
+        },
+        {
+          "sku": "trouser-09-34-olive",
+          "size": "34",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 3
+        },
+        {
+          "sku": "trouser-09-36-brown",
+          "size": "36",
+          "color": "brown",
+          "colorHex": "#6b4a2f",
+          "stock": 11
+        },
+        {
+          "sku": "trouser-09-36-olive",
+          "size": "36",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 6
+        }
+      ],
+      "quantity": 57,
+      "rating": 4.8,
+      "ratingCount": 30,
+      "sold": 54,
+      "isActive": true,
+      "searchKeywords": [
+        "brown",
+        "corduroy pants",
+        "olive",
+        "trousers",
+        "بناطيل",
+        "بنطلون كوردروري"
+      ],
+      "order": 29,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "trouser-10",
+      "title": "Pleated Trousers",
+      "titleAr": "بنطلون بليسيه",
+      "description": "بنطلون بكسرات أمامية وقصة واسعة شوية، بيتنسق مع قميص أو تيشيرت.",
+      "categoryId": "trousers",
+      "categoryName": "Trousers",
+      "categoryNameAr": "بناطيل",
+      "price": 99900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/17286059/pexels-photo-17286059.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/17286059/pexels-photo-17286059.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/7538291/pexels-photo-7538291.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "colors": [
+        "grey",
+        "navy"
+      ],
+      "variantKeys": [
+        "30|grey",
+        "30|navy",
+        "32|grey",
+        "32|navy",
+        "34|grey",
+        "34|navy",
+        "36|grey",
+        "36|navy"
+      ],
+      "variants": [
+        {
+          "sku": "trouser-10-30-grey",
+          "size": "30",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 8
+        },
+        {
+          "sku": "trouser-10-30-navy",
+          "size": "30",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 4
+        },
+        {
+          "sku": "trouser-10-32-grey",
+          "size": "32",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 4
+        },
+        {
+          "sku": "trouser-10-32-navy",
+          "size": "32",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 3
+        },
+        {
+          "sku": "trouser-10-34-grey",
+          "size": "34",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 10
+        },
+        {
+          "sku": "trouser-10-34-navy",
+          "size": "34",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 1
+        },
+        {
+          "sku": "trouser-10-36-grey",
+          "size": "36",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 11
+        },
+        {
+          "sku": "trouser-10-36-navy",
+          "size": "36",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 4
+        }
+      ],
+      "quantity": 45,
+      "rating": 4.2,
+      "ratingCount": 14,
+      "sold": 58,
+      "isActive": true,
+      "searchKeywords": [
+        "grey",
+        "navy",
+        "pleated trousers",
+        "trousers",
+        "بناطيل",
+        "بنطلون بليسيه"
+      ],
+      "order": 30,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "jacket-01",
+      "title": "Denim Trucker Jacket",
+      "titleAr": "جاكيت دنيم تراكر",
+      "description": "جاكيت دنيم كلاسيك بجيوب صدر وأزرار معدنية، بيتلبس طول السنة.",
+      "categoryId": "outerwear",
+      "categoryName": "Outerwear",
+      "categoryNameAr": "جواكيت وأوتروير",
+      "price": 149900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/11096066/pexels-photo-11096066.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/11096066/pexels-photo-11096066.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/8463179/pexels-photo-8463179.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "blue",
+        "black"
+      ],
+      "variantKeys": [
+        "L|black",
+        "L|blue",
+        "M|black",
+        "M|blue",
+        "S|black",
+        "S|blue",
+        "XL|black",
+        "XL|blue"
+      ],
+      "variants": [
+        {
+          "sku": "jacket-01-S-blue",
+          "size": "S",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 11
+        },
+        {
+          "sku": "jacket-01-S-black",
+          "size": "S",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 12
+        },
+        {
+          "sku": "jacket-01-M-blue",
+          "size": "M",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 7
+        },
+        {
+          "sku": "jacket-01-M-black",
+          "size": "M",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 12
+        },
+        {
+          "sku": "jacket-01-L-blue",
+          "size": "L",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 12
+        },
+        {
+          "sku": "jacket-01-L-black",
+          "size": "L",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 8
+        },
+        {
+          "sku": "jacket-01-XL-blue",
+          "size": "XL",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 12
+        },
+        {
+          "sku": "jacket-01-XL-black",
+          "size": "XL",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 1
+        }
+      ],
+      "quantity": 75,
+      "rating": 3.9,
+      "ratingCount": 28,
+      "sold": 12,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "blue",
+        "denim trucker jacket",
+        "outerwear",
+        "جاكيت دنيم تراكر",
+        "جواكيت وأوتروير"
+      ],
+      "order": 31,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "jacket-02",
+      "title": "Black Leather Jacket",
+      "titleAr": "جاكيت جلد أسود",
+      "description": "جاكيت جلد صناعي بسحاب أمامي وبطانة دافية، القطعة اللي بتفرق في اللوك.",
+      "categoryId": "outerwear",
+      "categoryName": "Outerwear",
+      "categoryNameAr": "جواكيت وأوتروير",
+      "price": 279900,
+      "oldPrice": 319900,
+      "imageCover": "https://images.pexels.com/photos/37595197/pexels-photo-37595197.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/37595197/pexels-photo-37595197.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/16341730/pexels-photo-16341730.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "black"
+      ],
+      "variantKeys": [
+        "L|black",
+        "M|black",
+        "S|black",
+        "XL|black"
+      ],
+      "variants": [
+        {
+          "sku": "jacket-02-S-black",
+          "size": "S",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 3
+        },
+        {
+          "sku": "jacket-02-M-black",
+          "size": "M",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 8
+        },
+        {
+          "sku": "jacket-02-L-black",
+          "size": "L",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 5
+        },
+        {
+          "sku": "jacket-02-XL-black",
+          "size": "XL",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 3
+        }
+      ],
+      "quantity": 19,
+      "rating": 4,
+      "ratingCount": 21,
+      "sold": 15,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "black leather jacket",
+        "outerwear",
+        "جاكيت جلد أسود",
+        "جواكيت وأوتروير"
+      ],
+      "order": 32,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "jacket-03",
+      "title": "Bomber Jacket",
+      "titleAr": "جاكيت بومبر",
+      "description": "بومبر بقماش متين ومطاط عند الكعب، خفيف ودافي في نفس الوقت.",
+      "categoryId": "outerwear",
+      "categoryName": "Outerwear",
+      "categoryNameAr": "جواكيت وأوتروير",
+      "price": 169900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/6909817/pexels-photo-6909817.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/6909817/pexels-photo-6909817.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/7454714/pexels-photo-7454714.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "black",
+        "olive"
+      ],
+      "variantKeys": [
+        "L|black",
+        "L|olive",
+        "M|black",
+        "M|olive",
+        "S|black",
+        "S|olive",
+        "XL|black",
+        "XL|olive"
+      ],
+      "variants": [
+        {
+          "sku": "jacket-03-S-black",
+          "size": "S",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 12
+        },
+        {
+          "sku": "jacket-03-S-olive",
+          "size": "S",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 4
+        },
+        {
+          "sku": "jacket-03-M-black",
+          "size": "M",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 2
+        },
+        {
+          "sku": "jacket-03-M-olive",
+          "size": "M",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 1
+        },
+        {
+          "sku": "jacket-03-L-black",
+          "size": "L",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 12
+        },
+        {
+          "sku": "jacket-03-L-olive",
+          "size": "L",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 6
+        },
+        {
+          "sku": "jacket-03-XL-black",
+          "size": "XL",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 11
+        },
+        {
+          "sku": "jacket-03-XL-olive",
+          "size": "XL",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 4
+        }
+      ],
+      "quantity": 52,
+      "rating": 4.5,
+      "ratingCount": 44,
+      "sold": 68,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "bomber jacket",
+        "olive",
+        "outerwear",
+        "جاكيت بومبر",
+        "جواكيت وأوتروير"
+      ],
+      "order": 33,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "jacket-04",
+      "title": "Wool Blend Coat",
+      "titleAr": "بالطو صوف",
+      "description": "بالطو مخلوط صوف بطول تحت الركبة وجيوب داخلية، للشتا الجد.",
+      "categoryId": "outerwear",
+      "categoryName": "Outerwear",
+      "categoryNameAr": "جواكيت وأوتروير",
+      "price": 259900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/8112996/pexels-photo-8112996.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/8112996/pexels-photo-8112996.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/31733950/pexels-photo-31733950.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "camel",
+        "grey"
+      ],
+      "variantKeys": [
+        "L|camel",
+        "L|grey",
+        "M|camel",
+        "M|grey",
+        "S|camel",
+        "S|grey",
+        "XL|camel",
+        "XL|grey"
+      ],
+      "variants": [
+        {
+          "sku": "jacket-04-S-camel",
+          "size": "S",
+          "color": "camel",
+          "colorHex": "#b98f5e",
+          "stock": 4
+        },
+        {
+          "sku": "jacket-04-S-grey",
+          "size": "S",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 7
+        },
+        {
+          "sku": "jacket-04-M-camel",
+          "size": "M",
+          "color": "camel",
+          "colorHex": "#b98f5e",
+          "stock": 12
+        },
+        {
+          "sku": "jacket-04-M-grey",
+          "size": "M",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 1
+        },
+        {
+          "sku": "jacket-04-L-camel",
+          "size": "L",
+          "color": "camel",
+          "colorHex": "#b98f5e",
+          "stock": 4
+        },
+        {
+          "sku": "jacket-04-L-grey",
+          "size": "L",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 11
+        },
+        {
+          "sku": "jacket-04-XL-camel",
+          "size": "XL",
+          "color": "camel",
+          "colorHex": "#b98f5e",
+          "stock": 10
+        },
+        {
+          "sku": "jacket-04-XL-grey",
+          "size": "XL",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 5
+        }
+      ],
+      "quantity": 54,
+      "rating": 4.7,
+      "ratingCount": 7,
+      "sold": 41,
+      "isActive": true,
+      "searchKeywords": [
+        "camel",
+        "grey",
+        "outerwear",
+        "wool blend coat",
+        "بالطو صوف",
+        "جواكيت وأوتروير"
+      ],
+      "order": 34,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "jacket-05",
+      "title": "Puffer Jacket",
+      "titleAr": "جاكيت بافر",
+      "description": "بافر مبطن بطبقة عازلة، خفيف في الوزن ودافي في البرد.",
+      "categoryId": "outerwear",
+      "categoryName": "Outerwear",
+      "categoryNameAr": "جواكيت وأوتروير",
+      "price": 189900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/16008693/pexels-photo-16008693.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/16008693/pexels-photo-16008693.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/1853988/pexels-photo-1853988.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "black",
+        "navy"
+      ],
+      "variantKeys": [
+        "L|black",
+        "L|navy",
+        "M|black",
+        "M|navy",
+        "S|black",
+        "S|navy",
+        "XL|black",
+        "XL|navy"
+      ],
+      "variants": [
+        {
+          "sku": "jacket-05-S-black",
+          "size": "S",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 6
+        },
+        {
+          "sku": "jacket-05-S-navy",
+          "size": "S",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 0
+        },
+        {
+          "sku": "jacket-05-M-black",
+          "size": "M",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 12
+        },
+        {
+          "sku": "jacket-05-M-navy",
+          "size": "M",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 5
+        },
+        {
+          "sku": "jacket-05-L-black",
+          "size": "L",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 9
+        },
+        {
+          "sku": "jacket-05-L-navy",
+          "size": "L",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 10
+        },
+        {
+          "sku": "jacket-05-XL-black",
+          "size": "XL",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 7
+        },
+        {
+          "sku": "jacket-05-XL-navy",
+          "size": "XL",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 5
+        }
+      ],
+      "quantity": 54,
+      "rating": 4.8,
+      "ratingCount": 11,
+      "sold": 85,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "navy",
+        "outerwear",
+        "puffer jacket",
+        "جاكيت بافر",
+        "جواكيت وأوتروير"
+      ],
+      "order": 35,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "jacket-06",
+      "title": "Hooded Windbreaker",
+      "titleAr": "جاكيت ويندبريكر بكابوتشو",
+      "description": "ويندبريكر بكابوتشو وقماش مقاوم للمية الخفيفة، مناسب للشتا المصري.",
+      "categoryId": "outerwear",
+      "categoryName": "Outerwear",
+      "categoryNameAr": "جواكيت وأوتروير",
+      "price": 129900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/6045049/pexels-photo-6045049.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/6045049/pexels-photo-6045049.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/11585383/pexels-photo-11585383.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "grey",
+        "blue"
+      ],
+      "variantKeys": [
+        "L|blue",
+        "L|grey",
+        "M|blue",
+        "M|grey",
+        "S|blue",
+        "S|grey",
+        "XL|blue",
+        "XL|grey"
+      ],
+      "variants": [
+        {
+          "sku": "jacket-06-S-grey",
+          "size": "S",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 10
+        },
+        {
+          "sku": "jacket-06-S-blue",
+          "size": "S",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 2
+        },
+        {
+          "sku": "jacket-06-M-grey",
+          "size": "M",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 10
+        },
+        {
+          "sku": "jacket-06-M-blue",
+          "size": "M",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 9
+        },
+        {
+          "sku": "jacket-06-L-grey",
+          "size": "L",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 0
+        },
+        {
+          "sku": "jacket-06-L-blue",
+          "size": "L",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 12
+        },
+        {
+          "sku": "jacket-06-XL-grey",
+          "size": "XL",
+          "color": "grey",
+          "colorHex": "#7a7a7a",
+          "stock": 6
+        },
+        {
+          "sku": "jacket-06-XL-blue",
+          "size": "XL",
+          "color": "blue",
+          "colorHex": "#2f5f9e",
+          "stock": 10
+        }
+      ],
+      "quantity": 59,
+      "rating": 4.6,
+      "ratingCount": 17,
+      "sold": 1,
+      "isActive": true,
+      "searchKeywords": [
+        "blue",
+        "grey",
+        "hooded windbreaker",
+        "outerwear",
+        "جاكيت ويندبريكر بكابوتشو",
+        "جواكيت وأوتروير"
+      ],
+      "order": 36,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "jacket-07",
+      "title": "Corduroy Overshirt Jacket",
+      "titleAr": "جاكيت كوردروري",
+      "description": "جاكيت كوردروري بجيوب أمامية، طبقة وسط بين القميص والجاكيت.",
+      "categoryId": "outerwear",
+      "categoryName": "Outerwear",
+      "categoryNameAr": "جواكيت وأوتروير",
+      "price": 139900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/21777956/pexels-photo-21777956.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/21777956/pexels-photo-21777956.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/15923909/pexels-photo-15923909.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "brown",
+        "olive"
+      ],
+      "variantKeys": [
+        "L|brown",
+        "L|olive",
+        "M|brown",
+        "M|olive",
+        "S|brown",
+        "S|olive",
+        "XL|brown",
+        "XL|olive"
+      ],
+      "variants": [
+        {
+          "sku": "jacket-07-S-brown",
+          "size": "S",
+          "color": "brown",
+          "colorHex": "#6b4a2f",
+          "stock": 0
+        },
+        {
+          "sku": "jacket-07-S-olive",
+          "size": "S",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 8
+        },
+        {
+          "sku": "jacket-07-M-brown",
+          "size": "M",
+          "color": "brown",
+          "colorHex": "#6b4a2f",
+          "stock": 4
+        },
+        {
+          "sku": "jacket-07-M-olive",
+          "size": "M",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 12
+        },
+        {
+          "sku": "jacket-07-L-brown",
+          "size": "L",
+          "color": "brown",
+          "colorHex": "#6b4a2f",
+          "stock": 5
+        },
+        {
+          "sku": "jacket-07-L-olive",
+          "size": "L",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 10
+        },
+        {
+          "sku": "jacket-07-XL-brown",
+          "size": "XL",
+          "color": "brown",
+          "colorHex": "#6b4a2f",
+          "stock": 1
+        },
+        {
+          "sku": "jacket-07-XL-olive",
+          "size": "XL",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 6
+        }
+      ],
+      "quantity": 46,
+      "rating": 4.4,
+      "ratingCount": 27,
+      "sold": 11,
+      "isActive": true,
+      "searchKeywords": [
+        "brown",
+        "corduroy overshirt jacket",
+        "olive",
+        "outerwear",
+        "جاكيت كوردروري",
+        "جواكيت وأوتروير"
+      ],
+      "order": 37,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "jacket-08",
+      "title": "Quilted Vest",
+      "titleAr": "فيست مبطن",
+      "description": "فيست مبطن بيتلبس فوق هودي أو قميص، دافي من غير إحساس بالتقيل.",
+      "categoryId": "outerwear",
+      "categoryName": "Outerwear",
+      "categoryNameAr": "جواكيت وأوتروير",
+      "price": 89900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/18344069/pexels-photo-18344069.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/18344069/pexels-photo-18344069.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/5424909/pexels-photo-5424909.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "black",
+        "olive"
+      ],
+      "variantKeys": [
+        "L|black",
+        "L|olive",
+        "M|black",
+        "M|olive",
+        "S|black",
+        "S|olive",
+        "XL|black",
+        "XL|olive"
+      ],
+      "variants": [
+        {
+          "sku": "jacket-08-S-black",
+          "size": "S",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 6
+        },
+        {
+          "sku": "jacket-08-S-olive",
+          "size": "S",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 7
+        },
+        {
+          "sku": "jacket-08-M-black",
+          "size": "M",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 3
+        },
+        {
+          "sku": "jacket-08-M-olive",
+          "size": "M",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 11
+        },
+        {
+          "sku": "jacket-08-L-black",
+          "size": "L",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 0
+        },
+        {
+          "sku": "jacket-08-L-olive",
+          "size": "L",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 2
+        },
+        {
+          "sku": "jacket-08-XL-black",
+          "size": "XL",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 9
+        },
+        {
+          "sku": "jacket-08-XL-olive",
+          "size": "XL",
+          "color": "olive",
+          "colorHex": "#6b6b3a",
+          "stock": 8
+        }
+      ],
+      "quantity": 46,
+      "rating": 4.4,
+      "ratingCount": 40,
+      "sold": 14,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "olive",
+        "outerwear",
+        "quilted vest",
+        "جواكيت وأوتروير",
+        "فيست مبطن"
+      ],
+      "order": 38,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "jacket-09",
+      "title": "Track Jacket",
+      "titleAr": "جاكيت تراك",
+      "description": "تراك جاكيت بسحاب كامل وخطين على الجنب، رياضي ومرتب.",
+      "categoryId": "outerwear",
+      "categoryName": "Outerwear",
+      "categoryNameAr": "جواكيت وأوتروير",
+      "price": 114900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/9825209/pexels-photo-9825209.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/9825209/pexels-photo-9825209.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/33880475/pexels-photo-33880475.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "navy",
+        "white"
+      ],
+      "variantKeys": [
+        "L|navy",
+        "L|white",
+        "M|navy",
+        "M|white",
+        "S|navy",
+        "S|white",
+        "XL|navy",
+        "XL|white"
+      ],
+      "variants": [
+        {
+          "sku": "jacket-09-S-navy",
+          "size": "S",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 7
+        },
+        {
+          "sku": "jacket-09-S-white",
+          "size": "S",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 0
+        },
+        {
+          "sku": "jacket-09-M-navy",
+          "size": "M",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 6
+        },
+        {
+          "sku": "jacket-09-M-white",
+          "size": "M",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 5
+        },
+        {
+          "sku": "jacket-09-L-navy",
+          "size": "L",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 1
+        },
+        {
+          "sku": "jacket-09-L-white",
+          "size": "L",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 5
+        },
+        {
+          "sku": "jacket-09-XL-navy",
+          "size": "XL",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 4
+        },
+        {
+          "sku": "jacket-09-XL-white",
+          "size": "XL",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 7
+        }
+      ],
+      "quantity": 35,
+      "rating": 4.3,
+      "ratingCount": 10,
+      "sold": 14,
+      "isActive": true,
+      "searchKeywords": [
+        "navy",
+        "outerwear",
+        "track jacket",
+        "white",
+        "جاكيت تراك",
+        "جواكيت وأوتروير"
+      ],
+      "order": 39,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "jacket-10",
+      "title": "Trench Coat",
+      "titleAr": "ترنش كوت",
+      "description": "ترنش بحزام عند الوسط وياقة عريضة، كلاسيكي بيفضل موضة.",
+      "categoryId": "outerwear",
+      "categoryName": "Outerwear",
+      "categoryNameAr": "جواكيت وأوتروير",
+      "price": 239900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/41755175/pexels-photo-41755175.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/41755175/pexels-photo-41755175.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/16428734/pexels-photo-16428734.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        "beige",
+        "black"
+      ],
+      "variantKeys": [
+        "L|beige",
+        "L|black",
+        "M|beige",
+        "M|black",
+        "S|beige",
+        "S|black",
+        "XL|beige",
+        "XL|black"
+      ],
+      "variants": [
+        {
+          "sku": "jacket-10-S-beige",
+          "size": "S",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 2
+        },
+        {
+          "sku": "jacket-10-S-black",
+          "size": "S",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 5
+        },
+        {
+          "sku": "jacket-10-M-beige",
+          "size": "M",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 6
+        },
+        {
+          "sku": "jacket-10-M-black",
+          "size": "M",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 4
+        },
+        {
+          "sku": "jacket-10-L-beige",
+          "size": "L",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 6
+        },
+        {
+          "sku": "jacket-10-L-black",
+          "size": "L",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 9
+        },
+        {
+          "sku": "jacket-10-XL-beige",
+          "size": "XL",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 5
+        },
+        {
+          "sku": "jacket-10-XL-black",
+          "size": "XL",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 10
+        }
+      ],
+      "quantity": 47,
+      "rating": 4.3,
+      "ratingCount": 24,
+      "sold": 88,
+      "isActive": true,
+      "searchKeywords": [
+        "beige",
+        "black",
+        "outerwear",
+        "trench coat",
+        "ترنش كوت",
+        "جواكيت وأوتروير"
+      ],
+      "order": 40,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "dress-01",
+      "title": "Satin Slip Dress",
+      "titleAr": "فستان ساتان",
+      "description": "فستان ساتان بحمالات رفيعة وقصة مائلة، للخروجات والمناسبات الصغيرة.",
+      "categoryId": "dresses",
+      "categoryName": "Dresses",
+      "categoryNameAr": "فساتين",
+      "price": 129900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/35538618/pexels-photo-35538618.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/35538618/pexels-photo-35538618.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/19895958/pexels-photo-19895958.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "black",
+        "cream"
+      ],
+      "variantKeys": [
+        "L|black",
+        "L|cream",
+        "M|black",
+        "M|cream",
+        "S|black",
+        "S|cream",
+        "XS|black",
+        "XS|cream"
+      ],
+      "variants": [
+        {
+          "sku": "dress-01-XS-black",
+          "size": "XS",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 10
+        },
+        {
+          "sku": "dress-01-XS-cream",
+          "size": "XS",
+          "color": "cream",
+          "colorHex": "#efe6d5",
+          "stock": 3
+        },
+        {
+          "sku": "dress-01-S-black",
+          "size": "S",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 6
+        },
+        {
+          "sku": "dress-01-S-cream",
+          "size": "S",
+          "color": "cream",
+          "colorHex": "#efe6d5",
+          "stock": 2
+        },
+        {
+          "sku": "dress-01-M-black",
+          "size": "M",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 1
+        },
+        {
+          "sku": "dress-01-M-cream",
+          "size": "M",
+          "color": "cream",
+          "colorHex": "#efe6d5",
+          "stock": 0
+        },
+        {
+          "sku": "dress-01-L-black",
+          "size": "L",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 7
+        },
+        {
+          "sku": "dress-01-L-cream",
+          "size": "L",
+          "color": "cream",
+          "colorHex": "#efe6d5",
+          "stock": 0
+        }
+      ],
+      "quantity": 29,
+      "rating": 4.4,
+      "ratingCount": 41,
+      "sold": 35,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "cream",
+        "dresses",
+        "satin slip dress",
+        "فساتين",
+        "فستان ساتان"
+      ],
+      "order": 41,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "dress-02",
+      "title": "Floral Midi Dress",
+      "titleAr": "فستان ميدي مشجر",
+      "description": "فستان ميدي بطول تحت الركبة وطبعة ورد، قماش خفيف بيتحرك مع الحركة.",
+      "categoryId": "dresses",
+      "categoryName": "Dresses",
+      "categoryNameAr": "فساتين",
+      "price": 114900,
+      "oldPrice": 139900,
+      "imageCover": "https://images.pexels.com/photos/12468413/pexels-photo-12468413.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/12468413/pexels-photo-12468413.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/11689092/pexels-photo-11689092.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "floral",
+        "navy"
+      ],
+      "variantKeys": [
+        "L|floral",
+        "L|navy",
+        "M|floral",
+        "M|navy",
+        "S|floral",
+        "S|navy",
+        "XS|floral",
+        "XS|navy"
+      ],
+      "variants": [
+        {
+          "sku": "dress-02-XS-floral",
+          "size": "XS",
+          "color": "floral",
+          "colorHex": "#b06a8a",
+          "stock": 3
+        },
+        {
+          "sku": "dress-02-XS-navy",
+          "size": "XS",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 12
+        },
+        {
+          "sku": "dress-02-S-floral",
+          "size": "S",
+          "color": "floral",
+          "colorHex": "#b06a8a",
+          "stock": 11
+        },
+        {
+          "sku": "dress-02-S-navy",
+          "size": "S",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 0
+        },
+        {
+          "sku": "dress-02-M-floral",
+          "size": "M",
+          "color": "floral",
+          "colorHex": "#b06a8a",
+          "stock": 0
+        },
+        {
+          "sku": "dress-02-M-navy",
+          "size": "M",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 5
+        },
+        {
+          "sku": "dress-02-L-floral",
+          "size": "L",
+          "color": "floral",
+          "colorHex": "#b06a8a",
+          "stock": 8
+        },
+        {
+          "sku": "dress-02-L-navy",
+          "size": "L",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 0
+        }
+      ],
+      "quantity": 39,
+      "rating": 4.5,
+      "ratingCount": 12,
+      "sold": 56,
+      "isActive": true,
+      "searchKeywords": [
+        "dresses",
+        "floral",
+        "floral midi dress",
+        "navy",
+        "فساتين",
+        "فستان ميدي مشجر"
+      ],
+      "order": 42,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "dress-03",
+      "title": "Linen Summer Dress",
+      "titleAr": "فستان كتان صيفي",
+      "description": "فستان كتان واسع بأزرار أمامية، مريح في الحر وبيتبني عليه حزام.",
+      "categoryId": "dresses",
+      "categoryName": "Dresses",
+      "categoryNameAr": "فساتين",
+      "price": 99900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/11203484/pexels-photo-11203484.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/11203484/pexels-photo-11203484.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/19895977/pexels-photo-19895977.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "white",
+        "beige"
+      ],
+      "variantKeys": [
+        "L|beige",
+        "L|white",
+        "M|beige",
+        "M|white",
+        "S|beige",
+        "S|white",
+        "XS|beige",
+        "XS|white"
+      ],
+      "variants": [
+        {
+          "sku": "dress-03-XS-white",
+          "size": "XS",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 8
+        },
+        {
+          "sku": "dress-03-XS-beige",
+          "size": "XS",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 7
+        },
+        {
+          "sku": "dress-03-S-white",
+          "size": "S",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 0
+        },
+        {
+          "sku": "dress-03-S-beige",
+          "size": "S",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 1
+        },
+        {
+          "sku": "dress-03-M-white",
+          "size": "M",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 9
+        },
+        {
+          "sku": "dress-03-M-beige",
+          "size": "M",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 9
+        },
+        {
+          "sku": "dress-03-L-white",
+          "size": "L",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 7
+        },
+        {
+          "sku": "dress-03-L-beige",
+          "size": "L",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 4
+        }
+      ],
+      "quantity": 45,
+      "rating": 4.1,
+      "ratingCount": 14,
+      "sold": 28,
+      "isActive": true,
+      "searchKeywords": [
+        "beige",
+        "dresses",
+        "linen summer dress",
+        "white",
+        "فساتين",
+        "فستان كتان صيفي"
+      ],
+      "order": 43,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "dress-04",
+      "title": "Sequin Evening Dress",
+      "titleAr": "فستان سواريه بالترتر",
+      "description": "فستان بالترتر اللامع بقصة مستقيمة، للأفراح والمناسبات الكبيرة.",
+      "categoryId": "dresses",
+      "categoryName": "Dresses",
+      "categoryNameAr": "فساتين",
+      "price": 189900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/19895955/pexels-photo-19895955.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/19895955/pexels-photo-19895955.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/19895965/pexels-photo-19895965.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "gold",
+        "black"
+      ],
+      "variantKeys": [
+        "L|black",
+        "L|gold",
+        "M|black",
+        "M|gold",
+        "S|black",
+        "S|gold",
+        "XS|black",
+        "XS|gold"
+      ],
+      "variants": [
+        {
+          "sku": "dress-04-XS-gold",
+          "size": "XS",
+          "color": "gold",
+          "colorHex": "#c9a227",
+          "stock": 6
+        },
+        {
+          "sku": "dress-04-XS-black",
+          "size": "XS",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 8
+        },
+        {
+          "sku": "dress-04-S-gold",
+          "size": "S",
+          "color": "gold",
+          "colorHex": "#c9a227",
+          "stock": 10
+        },
+        {
+          "sku": "dress-04-S-black",
+          "size": "S",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 10
+        },
+        {
+          "sku": "dress-04-M-gold",
+          "size": "M",
+          "color": "gold",
+          "colorHex": "#c9a227",
+          "stock": 6
+        },
+        {
+          "sku": "dress-04-M-black",
+          "size": "M",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 8
+        },
+        {
+          "sku": "dress-04-L-gold",
+          "size": "L",
+          "color": "gold",
+          "colorHex": "#c9a227",
+          "stock": 1
+        },
+        {
+          "sku": "dress-04-L-black",
+          "size": "L",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 12
+        }
+      ],
+      "quantity": 61,
+      "rating": 4.4,
+      "ratingCount": 39,
+      "sold": 73,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "dresses",
+        "gold",
+        "sequin evening dress",
+        "فساتين",
+        "فستان سواريه بالترتر"
+      ],
+      "order": 44,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "dress-05",
+      "title": "Shirt Dress",
+      "titleAr": "فستان قميص",
+      "description": "فستان بقصة القميص وأزرار كاملة وحزام منفصل، ينفع صبح ومسا.",
+      "categoryId": "dresses",
+      "categoryName": "Dresses",
+      "categoryNameAr": "فساتين",
+      "price": 104900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/28651552/pexels-photo-28651552.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/28651552/pexels-photo-28651552.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/19895949/pexels-photo-19895949.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "white",
+        "light-blue"
+      ],
+      "variantKeys": [
+        "L|light-blue",
+        "L|white",
+        "M|light-blue",
+        "M|white",
+        "S|light-blue",
+        "S|white",
+        "XS|light-blue",
+        "XS|white"
+      ],
+      "variants": [
+        {
+          "sku": "dress-05-XS-white",
+          "size": "XS",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 9
+        },
+        {
+          "sku": "dress-05-XS-light-blue",
+          "size": "XS",
+          "color": "light-blue",
+          "colorHex": "#a8c6e0",
+          "stock": 12
+        },
+        {
+          "sku": "dress-05-S-white",
+          "size": "S",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 5
+        },
+        {
+          "sku": "dress-05-S-light-blue",
+          "size": "S",
+          "color": "light-blue",
+          "colorHex": "#a8c6e0",
+          "stock": 3
+        },
+        {
+          "sku": "dress-05-M-white",
+          "size": "M",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 0
+        },
+        {
+          "sku": "dress-05-M-light-blue",
+          "size": "M",
+          "color": "light-blue",
+          "colorHex": "#a8c6e0",
+          "stock": 2
+        },
+        {
+          "sku": "dress-05-L-white",
+          "size": "L",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 0
+        },
+        {
+          "sku": "dress-05-L-light-blue",
+          "size": "L",
+          "color": "light-blue",
+          "colorHex": "#a8c6e0",
+          "stock": 0
+        }
+      ],
+      "quantity": 31,
+      "rating": 4,
+      "ratingCount": 42,
+      "sold": 6,
+      "isActive": true,
+      "searchKeywords": [
+        "dresses",
+        "light-blue",
+        "shirt dress",
+        "white",
+        "فساتين",
+        "فستان قميص"
+      ],
+      "order": 45,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "dress-06",
+      "title": "Maxi Pleated Dress",
+      "titleAr": "فستان ماكسي بليسيه",
+      "description": "فستان ماكسي بكسرات من الوسط، بيتحرك بشكل جميل في المشي.",
+      "categoryId": "dresses",
+      "categoryName": "Dresses",
+      "categoryNameAr": "فساتين",
+      "price": 134900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/17734329/pexels-photo-17734329.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/17734329/pexels-photo-17734329.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/24380112/pexels-photo-24380112.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "green",
+        "black"
+      ],
+      "variantKeys": [
+        "L|black",
+        "L|green",
+        "M|black",
+        "M|green",
+        "S|black",
+        "S|green",
+        "XS|black",
+        "XS|green"
+      ],
+      "variants": [
+        {
+          "sku": "dress-06-XS-green",
+          "size": "XS",
+          "color": "green",
+          "colorHex": "#2f5d3a",
+          "stock": 3
+        },
+        {
+          "sku": "dress-06-XS-black",
+          "size": "XS",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 3
+        },
+        {
+          "sku": "dress-06-S-green",
+          "size": "S",
+          "color": "green",
+          "colorHex": "#2f5d3a",
+          "stock": 4
+        },
+        {
+          "sku": "dress-06-S-black",
+          "size": "S",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 5
+        },
+        {
+          "sku": "dress-06-M-green",
+          "size": "M",
+          "color": "green",
+          "colorHex": "#2f5d3a",
+          "stock": 4
+        },
+        {
+          "sku": "dress-06-M-black",
+          "size": "M",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 11
+        },
+        {
+          "sku": "dress-06-L-green",
+          "size": "L",
+          "color": "green",
+          "colorHex": "#2f5d3a",
+          "stock": 5
+        },
+        {
+          "sku": "dress-06-L-black",
+          "size": "L",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 0
+        }
+      ],
+      "quantity": 35,
+      "rating": 4.9,
+      "ratingCount": 29,
+      "sold": 13,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "dresses",
+        "green",
+        "maxi pleated dress",
+        "فساتين",
+        "فستان ماكسي بليسيه"
+      ],
+      "order": 46,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "dress-07",
+      "title": "Lace Cocktail Dress",
+      "titleAr": "فستان دانتيل كوكتيل",
+      "description": "فستان دانتيل بطبقة داخلية وبطول فوق الركبة، للكوكتيل والمناسبات.",
+      "categoryId": "dresses",
+      "categoryName": "Dresses",
+      "categoryNameAr": "فساتين",
+      "price": 169900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/19895978/pexels-photo-19895978.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/19895978/pexels-photo-19895978.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/19895961/pexels-photo-19895961.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "cream",
+        "black"
+      ],
+      "variantKeys": [
+        "L|black",
+        "L|cream",
+        "M|black",
+        "M|cream",
+        "S|black",
+        "S|cream",
+        "XS|black",
+        "XS|cream"
+      ],
+      "variants": [
+        {
+          "sku": "dress-07-XS-cream",
+          "size": "XS",
+          "color": "cream",
+          "colorHex": "#efe6d5",
+          "stock": 0
+        },
+        {
+          "sku": "dress-07-XS-black",
+          "size": "XS",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 6
+        },
+        {
+          "sku": "dress-07-S-cream",
+          "size": "S",
+          "color": "cream",
+          "colorHex": "#efe6d5",
+          "stock": 1
+        },
+        {
+          "sku": "dress-07-S-black",
+          "size": "S",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 3
+        },
+        {
+          "sku": "dress-07-M-cream",
+          "size": "M",
+          "color": "cream",
+          "colorHex": "#efe6d5",
+          "stock": 2
+        },
+        {
+          "sku": "dress-07-M-black",
+          "size": "M",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 5
+        },
+        {
+          "sku": "dress-07-L-cream",
+          "size": "L",
+          "color": "cream",
+          "colorHex": "#efe6d5",
+          "stock": 1
+        },
+        {
+          "sku": "dress-07-L-black",
+          "size": "L",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 4
+        }
+      ],
+      "quantity": 22,
+      "rating": 4.2,
+      "ratingCount": 27,
+      "sold": 51,
+      "isActive": true,
+      "searchKeywords": [
+        "black",
+        "cream",
+        "dresses",
+        "lace cocktail dress",
+        "فساتين",
+        "فستان دانتيل كوكتيل"
+      ],
+      "order": 47,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "dress-08",
+      "title": "Wrap Dress",
+      "titleAr": "فستان لف",
+      "description": "فستان لف بيتظبط على الوسط، بيناسب أكتر من مقاس.",
+      "categoryId": "dresses",
+      "categoryName": "Dresses",
+      "categoryNameAr": "فساتين",
+      "price": 94900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/19895966/pexels-photo-19895966.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/19895966/pexels-photo-19895966.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/8387147/pexels-photo-8387147.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "navy",
+        "burgundy"
+      ],
+      "variantKeys": [
+        "L|burgundy",
+        "L|navy",
+        "M|burgundy",
+        "M|navy",
+        "S|burgundy",
+        "S|navy",
+        "XS|burgundy",
+        "XS|navy"
+      ],
+      "variants": [
+        {
+          "sku": "dress-08-XS-navy",
+          "size": "XS",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 9
+        },
+        {
+          "sku": "dress-08-XS-burgundy",
+          "size": "XS",
+          "color": "burgundy",
+          "colorHex": "#6d1f2e",
+          "stock": 1
+        },
+        {
+          "sku": "dress-08-S-navy",
+          "size": "S",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 9
+        },
+        {
+          "sku": "dress-08-S-burgundy",
+          "size": "S",
+          "color": "burgundy",
+          "colorHex": "#6d1f2e",
+          "stock": 10
+        },
+        {
+          "sku": "dress-08-M-navy",
+          "size": "M",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 12
+        },
+        {
+          "sku": "dress-08-M-burgundy",
+          "size": "M",
+          "color": "burgundy",
+          "colorHex": "#6d1f2e",
+          "stock": 2
+        },
+        {
+          "sku": "dress-08-L-navy",
+          "size": "L",
+          "color": "navy",
+          "colorHex": "#1f2a44",
+          "stock": 12
+        },
+        {
+          "sku": "dress-08-L-burgundy",
+          "size": "L",
+          "color": "burgundy",
+          "colorHex": "#6d1f2e",
+          "stock": 6
+        }
+      ],
+      "quantity": 61,
+      "rating": 4.6,
+      "ratingCount": 41,
+      "sold": 15,
+      "isActive": true,
+      "searchKeywords": [
+        "burgundy",
+        "dresses",
+        "navy",
+        "wrap dress",
+        "فساتين",
+        "فستان لف"
+      ],
+      "order": 48,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "dress-09",
+      "title": "Knit Bodycon Dress",
+      "titleAr": "فستان تريكو",
+      "description": "فستان تريكو مطاطي بقصة قريبة من الجسم، دافي للشتا.",
+      "categoryId": "dresses",
+      "categoryName": "Dresses",
+      "categoryNameAr": "فساتين",
+      "price": 89900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/31556440/pexels-photo-31556440.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/31556440/pexels-photo-31556440.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/16427119/pexels-photo-16427119.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "black",
+        "beige"
+      ],
+      "variantKeys": [
+        "L|beige",
+        "L|black",
+        "M|beige",
+        "M|black",
+        "S|beige",
+        "S|black",
+        "XS|beige",
+        "XS|black"
+      ],
+      "variants": [
+        {
+          "sku": "dress-09-XS-black",
+          "size": "XS",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 5
+        },
+        {
+          "sku": "dress-09-XS-beige",
+          "size": "XS",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 1
+        },
+        {
+          "sku": "dress-09-S-black",
+          "size": "S",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 1
+        },
+        {
+          "sku": "dress-09-S-beige",
+          "size": "S",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 10
+        },
+        {
+          "sku": "dress-09-M-black",
+          "size": "M",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 7
+        },
+        {
+          "sku": "dress-09-M-beige",
+          "size": "M",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 5
+        },
+        {
+          "sku": "dress-09-L-black",
+          "size": "L",
+          "color": "black",
+          "colorHex": "#141414",
+          "stock": 11
+        },
+        {
+          "sku": "dress-09-L-beige",
+          "size": "L",
+          "color": "beige",
+          "colorHex": "#d9c9a8",
+          "stock": 12
+        }
+      ],
+      "quantity": 52,
+      "rating": 4.9,
+      "ratingCount": 11,
+      "sold": 55,
+      "isActive": true,
+      "searchKeywords": [
+        "beige",
+        "black",
+        "dresses",
+        "knit bodycon dress",
+        "فساتين",
+        "فستان تريكو"
+      ],
+      "order": 49,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    },
+    {
+      "id": "dress-10",
+      "title": "Cotton Tiered Dress",
+      "titleAr": "فستان قطن بطبقات",
+      "description": "فستان قطن بطبقات واسعة وكم قصير، خفيف للصيف والمشاوير.",
+      "categoryId": "dresses",
+      "categoryName": "Dresses",
+      "categoryNameAr": "فساتين",
+      "price": 87900,
+      "oldPrice": null,
+      "imageCover": "https://images.pexels.com/photos/18738678/pexels-photo-18738678.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "images": [
+        "https://images.pexels.com/photos/18738678/pexels-photo-18738678.jpeg?auto=compress&cs=tinysrgb&w=900",
+        "https://images.pexels.com/photos/19184120/pexels-photo-19184120.jpeg?auto=compress&cs=tinysrgb&w=900"
+      ],
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L"
+      ],
+      "colors": [
+        "white",
+        "yellow"
+      ],
+      "variantKeys": [
+        "L|white",
+        "L|yellow",
+        "M|white",
+        "M|yellow",
+        "S|white",
+        "S|yellow",
+        "XS|white",
+        "XS|yellow"
+      ],
+      "variants": [
+        {
+          "sku": "dress-10-XS-white",
+          "size": "XS",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 1
+        },
+        {
+          "sku": "dress-10-XS-yellow",
+          "size": "XS",
+          "color": "yellow",
+          "colorHex": "#e8d06a",
+          "stock": 1
+        },
+        {
+          "sku": "dress-10-S-white",
+          "size": "S",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 11
+        },
+        {
+          "sku": "dress-10-S-yellow",
+          "size": "S",
+          "color": "yellow",
+          "colorHex": "#e8d06a",
+          "stock": 5
+        },
+        {
+          "sku": "dress-10-M-white",
+          "size": "M",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 3
+        },
+        {
+          "sku": "dress-10-M-yellow",
+          "size": "M",
+          "color": "yellow",
+          "colorHex": "#e8d06a",
+          "stock": 1
+        },
+        {
+          "sku": "dress-10-L-white",
+          "size": "L",
+          "color": "white",
+          "colorHex": "#f4f2ee",
+          "stock": 1
+        },
+        {
+          "sku": "dress-10-L-yellow",
+          "size": "L",
+          "color": "yellow",
+          "colorHex": "#e8d06a",
+          "stock": 4
+        }
+      ],
+      "quantity": 27,
+      "rating": 4,
+      "ratingCount": 38,
+      "sold": 62,
+      "isActive": true,
+      "searchKeywords": [
+        "cotton tiered dress",
+        "dresses",
+        "white",
+        "yellow",
+        "فساتين",
+        "فستان قطن بطبقات"
+      ],
+      "order": 50,
+      "createdAt": "2026-12-01T10:00:00.000Z"
+    }
+  ]
+}

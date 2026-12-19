@@ -16,6 +16,7 @@ import 'package:injectable/injectable.dart' as _i526;
 import 'package:nova_store/core/di/register_module.dart' as _i413;
 import 'package:nova_store/core/network/auth_queued_interceptor.dart' as _i62;
 import 'package:nova_store/core/network/dio_client.dart' as _i669;
+import 'package:nova_store/core/network/session_expiry_notifier.dart' as _i697;
 import 'package:nova_store/core/services/app_service.dart' as _i593;
 import 'package:nova_store/features/auth/data/data_source/auth_local_data_source.dart'
     as _i1056;
@@ -26,8 +27,8 @@ import 'package:nova_store/features/auth/domain/usecase/login_use_case.dart'
     as _i816;
 import 'package:nova_store/features/auth/domain/usecase/register_use_case.dart'
     as _i126;
-import 'package:nova_store/features/auth/presentation/manager/Auth_cubit.dart'
-    as _i1024;
+import 'package:nova_store/features/auth/presentation/manager/auth_cubit.dart'
+    as _i426;
 import 'package:nova_store/features/cart/data/data_source/cart_remote_data_source.dart'
     as _i963;
 import 'package:nova_store/features/cart/data/data_source/cart_remote_data_source_imp.dart'
@@ -103,6 +104,10 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i689.SearchProductsUseCase>(
       () => _i689.SearchProductsUseCase(),
     );
+    gh.lazySingleton<_i697.SessionExpiryNotifier>(
+      () => _i697.SessionExpiryNotifier(),
+      dispose: (i) => i.dispose(),
+    );
     gh.lazySingleton<_i62.TokenReader>(() => _i62.SecureStorageTokenReader());
     gh.factory<_i882.SearchCubit>(
       () => _i882.SearchCubit(gh<_i689.SearchProductsUseCase>()),
@@ -111,7 +116,10 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i1056.AuthLocalDataSourceImpl(),
     );
     gh.lazySingleton<_i62.AuthQueuedInterceptor>(
-      () => _i62.AuthQueuedInterceptor(gh<_i62.TokenReader>()),
+      () => _i62.AuthQueuedInterceptor(
+        gh<_i62.TokenReader>(),
+        gh<_i697.SessionExpiryNotifier>(),
+      ),
     );
     gh.lazySingleton<_i669.DioClient>(
       () => _i669.DioClient(gh<_i62.AuthQueuedInterceptor>()),
@@ -211,8 +219,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i1030.HomeCubit>(
       () => _i1030.HomeCubit(gh<_i580.GetProductsUseCase>()),
     );
-    gh.factory<_i1024.AuthCubit>(
-      () => _i1024.AuthCubit(
+    gh.factory<_i426.AuthCubit>(
+      () => _i426.AuthCubit(
         gh<_i816.LoginUseCase>(),
         gh<_i126.RegisterUseCase>(),
       ),

@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/constants/app_assets.dart';
 import 'package:nova_store/core/routes/route_name.dart';
-import 'package:nova_store/features/auth/presentation/manager/Auth_cubit.dart';
+import 'package:nova_store/features/auth/presentation/manager/auth_cubit.dart';
 import 'package:nova_store/features/auth/presentation/manager/auth_state.dart';
 import 'package:nova_store/features/auth/presentation/widgets/auth_button_widget.dart';
 import 'package:nova_store/features/auth/presentation/widgets/custom_text_field.dart';
