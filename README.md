@@ -1,3 +1,10 @@
+<img width="387" height="867" alt="Screenshot 2026-12-19 214921" src="https://github.com/user-attachments/assets/b9593b66-8768-4c89-b9d3-d532bd710a9d" />
+<img width="391" height="871" alt="Screenshot 2026-12-19 214930" src="https://github.com/user-attachments/assets/a3543c12-7e1c-4717-8bc3-acde4e05bd0b" />
+<img width="387" height="867" alt="Screenshot 2026-12-19 214944" src="https://github.com/user-attachments/assets/4c0e27cf-0a61-40e7-b673-8439b07c0758" />
+<img width="390" height="871" alt="Screenshot 2026-12-19 214957" src="https://github.com/user-attachments/assets/befb2f60-b408-405d-8e2d-35464f3ca612" />
+<img width="387" height="870" alt="Screenshot 2026-12-19 215012" src="https://github.com/user-attachments/assets/810bee21-e9cd-4c89-9dec-e9a43de80d8b" />
+<img width="390" height="870" alt="Screenshot 2026-12-19 215026" src="https://github.com/user-attachments/assets/9c99619b-72cd-487d-ae2b-60a7a5905a00" />
+<img width="385" height="872" alt="Screenshot 2026-12-19 214909" src="https://github.com/user-attachments/assets/a829bc16-aedc-46e6-acf9-a6532d537d8a" />
 <div align="center">
 
   <img src="assets/images/nova_logo_banner.png" alt="Nova Store Banner" width="100%" />
