@@ -1,10 +1,11 @@
 class RegisterRequestEntity {
-  String name;
-  String email;
-  String password;
-  String rePassword;
-  int phone;
-  RegisterRequestEntity({
+  final String name;
+  final String email;
+  final String password;
+  final String rePassword;
+  final String phone;
+
+  const RegisterRequestEntity({
     required this.name,
     required this.email,
     required this.password,

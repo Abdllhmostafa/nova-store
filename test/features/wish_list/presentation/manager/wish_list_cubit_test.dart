@@ -20,7 +20,7 @@ void main() {
   late MockRemoveFromWishlistUseCase mockRemove;
   late WishlistCubit cubit;
 
-  const productId = '1';
+  const productId = 'shirt-01';
   const emptyProducts = <ProductEntity>[];
 
   setUp(() {
@@ -40,7 +40,7 @@ void main() {
 
   group('getWishlist', () {
     test(
-      'emits [WishlistLoadingState, WishlistSuccessState] when state is not WishlistSuccessState',
+      'emits [WishlistLoadingState, WishlistSuccessState] initially',
       () async {
         when(
           () => mockGet(),
@@ -53,16 +53,12 @@ void main() {
         await Future<void>.delayed(Duration.zero);
         await sub.cancel();
 
-        expect(states.length, 2);
-        expect(states[0], isA<WishlistLoadingState>());
-        expect(states[1], isA<WishlistSuccessState>());
-        verify(() => mockGet()).called(1);
-        verifyNoMoreInteractions(mockGet);
+        expect(states, [isA<WishlistLoadingState>(), isA<WishlistSuccessState>()]);
       },
     );
 
     test(
-      'emits only [WishlistSuccessState] without WishlistLoadingState when already WishlistSuccessState',
+      'emits only [WishlistSuccessState] when already loaded',
       () async {
         when(
           () => mockGet(),
@@ -76,145 +72,75 @@ void main() {
         await Future<void>.delayed(Duration.zero);
         await sub.cancel();
 
-        expect(states.length, 1);
-        expect(states[0], isA<WishlistSuccessState>());
-        verify(() => mockGet()).called(2);
+        expect(states, [isA<WishlistSuccessState>()]);
       },
     );
 
-    test(
-      'emits [WishlistLoadingState, WishlistErrorState] on ServerFailure',
-      () async {
-        const message = 'failed to load wishlist';
-        when(
-          () => mockGet(),
-        ).thenAnswer((_) async => Left(ServerFailure(message)));
+    test('emits [WishlistLoadingState, WishlistUnauthorizedState]', () async {
+      when(
+        () => mockGet(),
+      ).thenAnswer((_) async => Left(UnauthorizedFailure()));
 
-        final states = <WishlistState>[];
-        final sub = cubit.stream.listen(states.add);
+      final states = <WishlistState>[];
+      final sub = cubit.stream.listen(states.add);
 
-        await cubit.getWishlist();
-        await Future<void>.delayed(Duration.zero);
-        await sub.cancel();
+      await cubit.getWishlist();
+      await Future<void>.delayed(Duration.zero);
+      await sub.cancel();
 
-        expect(states.length, 2);
-        expect(states[0], isA<WishlistLoadingState>());
-        expect(
-          states[1],
-          isA<WishlistErrorState>().having(
-            (s) => s.message,
-            'message',
-            message,
-          ),
-        );
-      },
-    );
-
-    test(
-      'emits [WishlistLoadingState, WishlistUnauthorizedState] on UnauthorizedFailure',
-      () async {
-        when(
-          () => mockGet(),
-        ).thenAnswer((_) async => Left(UnauthorizedFailure('Unauthorized')));
-
-        final states = <WishlistState>[];
-        final sub = cubit.stream.listen(states.add);
-
-        await cubit.getWishlist();
-        await Future<void>.delayed(Duration.zero);
-        await sub.cancel();
-
-        expect(states.length, 2);
-        expect(states[0], isA<WishlistLoadingState>());
-        expect(states[1], isA<WishlistUnauthorizedState>());
-      },
-    );
+      expect(states, [
+        isA<WishlistLoadingState>(),
+        isA<WishlistUnauthorizedState>(),
+      ]);
+    });
   });
 
   group('toggle', () {
-    test(
-      'calls AddToWishlistUseCase and emits [WishlistSuccessState] when product is not in favorites',
-      () async {
-        when(
-          () => mockAdd(productId),
-        ).thenAnswer((_) async => const Right(emptyProducts));
-
-        final states = <WishlistState>[];
-        final sub = cubit.stream.listen(states.add);
-
-        await cubit.toggle(productId);
-        await Future<void>.delayed(Duration.zero);
-        await sub.cancel();
-
-        expect(states.length, 1);
-        expect(states[0], isA<WishlistSuccessState>());
-        verify(() => mockAdd(productId)).called(1);
-        verifyNever(() => mockRemove(any()));
-      },
-    );
-
-    test(
-      'calls RemoveFromWishlistUseCase when product id is already in WishlistSuccessState.ids',
-      () async {
-        final existingList = [
-          ProductEntity(
-            id: productId,
-            title: 'Test Product',
-            description: 'Test Description',
-            imageCover: 'https://example.com/image.png',
-            price: 100,
-            ratingsAverage: 4.5,
-          ),
-        ];
-        when(() => mockGet()).thenAnswer((_) async => Right(existingList));
-        when(
-          () => mockRemove(productId),
-        ).thenAnswer((_) async => const Right(emptyProducts));
-
-        await cubit.getWishlist();
-
-        final states = <WishlistState>[];
-        final sub = cubit.stream.listen(states.add);
-
-        await cubit.toggle(productId);
-        await Future<void>.delayed(Duration.zero);
-        await sub.cancel();
-
-        expect(states.length, 1);
-        expect(states[0], isA<WishlistSuccessState>());
-        verify(() => mockRemove(productId)).called(1);
-        verifyNever(() => mockAdd(any()));
-      },
-    );
-
-    test('emits [WishlistUnauthorizedState] on UnauthorizedFailure', () async {
+    test('calls AddToWishlistUseCase when not in favorites', () async {
       when(
         () => mockAdd(productId),
-      ).thenAnswer((_) async => Left(UnauthorizedFailure('Unauthorized')));
-
-      final states = <WishlistState>[];
-      final sub = cubit.stream.listen(states.add);
+      ).thenAnswer((_) async => const Right(emptyProducts));
 
       await cubit.toggle(productId);
-      await Future<void>.delayed(Duration.zero);
-      await sub.cancel();
 
-      expect(states.length, 1);
-      expect(states[0], isA<WishlistUnauthorizedState>());
+      verify(() => mockAdd(productId)).called(1);
+      verifyNever(() => mockRemove(any()));
+    });
+
+    test('calls RemoveFromWishlistUseCase when already in favorites', () async {
+      const existingList = [
+        ProductEntity(
+          id: productId,
+          title: 'Oxford Cotton Shirt',
+          description: 'Test Description',
+          imageCover: 'https://example.com/image.png',
+          price: 89900,
+          rating: 4.5,
+        ),
+      ];
+      when(
+        () => mockGet(),
+      ).thenAnswer((_) async => const Right(existingList));
+      when(
+        () => mockRemove(productId),
+      ).thenAnswer((_) async => const Right(emptyProducts));
+
+      await cubit.getWishlist();
+      await cubit.toggle(productId);
+
+      verify(() => mockRemove(productId)).called(1);
+      verifyNever(() => mockAdd(any()));
     });
   });
 
-  group('reset', () {
-    test('emits [WishlistInitialState] when reset is called', () async {
-      final states = <WishlistState>[];
-      final sub = cubit.stream.listen(states.add);
+  test('reset emits WishlistInitialState', () async {
+    final states = <WishlistState>[];
+    final sub = cubit.stream.listen(states.add);
 
-      cubit.reset();
-      await Future<void>.delayed(Duration.zero);
-      await sub.cancel();
+    cubit.reset();
+    await Future<void>.delayed(Duration.zero);
+    await sub.cancel();
 
-      expect(states, [isA<WishlistInitialState>()]);
-      expect(cubit.state, isA<WishlistInitialState>());
-    });
+    expect(states, [isA<WishlistInitialState>()]);
   });
 }

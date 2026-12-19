@@ -1,0 +1,16 @@
+# Add this under the existing `flutter:` block in pubspec.yaml.
+# Keep `uses-material-design: true` and the assets/images/ entry you already have.
+flutter:
+  uses-material-design: true
+
+  fonts:
+    - family: NovaSans
+      fonts:
+        - asset: assets/fonts/IBMPlexSansArabic-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSansArabic-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSansArabic-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSansArabic-Bold.ttf
+          weight: 700

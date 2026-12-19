@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/routes/route_name.dart';
+import 'package:nova_store/core/utils/price_formatter.dart';
 import 'package:nova_store/features/cart/domain/entity/cart_item_entity.dart';
 import 'package:nova_store/features/cart/presentation/manager/cart_cubit.dart';
 import 'package:nova_store/features/cart/presentation/manager/cart_state.dart';
@@ -45,7 +46,7 @@ class _CartScreenState extends State<CartScreen> {
         builder: (context, state) {
           if (state is CartUnauthorizedState) {
             return _Message(
-              text: 'sign in first',
+              text: 'Please sign in first',
               buttonLabel: 'Sign In',
               onPressed: () async {
                 await Navigator.pushNamed(context, RouteName.login);
@@ -65,7 +66,7 @@ class _CartScreenState extends State<CartScreen> {
             if (cart.isEmpty) {
               return Center(
                 child: Text(
-                  'empty cart',
+                  'Your cart is empty',
                   style: TextStyle(
                     fontSize: 16.sp,
                     fontWeight: FontWeight.bold,
@@ -103,9 +104,15 @@ class _CartItemTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<CartCubit>();
+    final variantLabel = [
+      if (item.size.isNotEmpty) 'Size: ${item.size}',
+      if (item.color.isNotEmpty) 'Color: ${item.color}',
+    ].join('  •  ');
+
     return Container(
       padding: EdgeInsets.all(8.r),
       decoration: BoxDecoration(
+        color: Colors.white,
         border: Border.all(color: Colors.grey.shade200),
         borderRadius: BorderRadius.circular(12.r),
       ),
@@ -121,7 +128,7 @@ class _CartItemTile extends StatelessWidget {
               errorBuilder: (_, __, ___) => SizedBox(
                 width: 80.r,
                 height: 80.r,
-                child: Icon(Icons.image_not_supported_outlined),
+                child: const Icon(Icons.image_not_supported_outlined),
               ),
             ),
           ),
@@ -139,9 +146,16 @@ class _CartItemTile extends StatelessWidget {
                     fontSize: 14.sp,
                   ),
                 ),
+                if (variantLabel.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    variantLabel,
+                    style: TextStyle(color: Colors.grey.shade700, fontSize: 12.sp),
+                  ),
+                ],
                 const SizedBox(height: 4),
                 Text(
-                  '${item.price} EGP',
+                  PriceFormatter.egp(item.unitPrice),
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
                 Row(
@@ -149,10 +163,8 @@ class _CartItemTile extends StatelessWidget {
                     IconButton(
                       visualDensity: VisualDensity.compact,
                       icon: const Icon(Icons.remove_circle_outline),
-                      onPressed: () => cubit.updateQuantity(
-                        item.productId,
-                        item.quantity - 1,
-                      ),
+                      onPressed: () =>
+                          cubit.updateQuantity(item.sku, item.quantity - 1),
                     ),
                     Text(
                       '${item.quantity}',
@@ -161,10 +173,8 @@ class _CartItemTile extends StatelessWidget {
                     IconButton(
                       visualDensity: VisualDensity.compact,
                       icon: const Icon(Icons.add_circle_outline),
-                      onPressed: () => cubit.updateQuantity(
-                        item.productId,
-                        item.quantity + 1,
-                      ),
+                      onPressed: () =>
+                          cubit.updateQuantity(item.sku, item.quantity + 1),
                     ),
                   ],
                 ),
@@ -173,7 +183,7 @@ class _CartItemTile extends StatelessWidget {
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline, color: Colors.red),
-            onPressed: () => cubit.removeItem(item.productId),
+            onPressed: () => cubit.removeItem(item.sku),
           ),
         ],
       ),
@@ -182,7 +192,7 @@ class _CartItemTile extends StatelessWidget {
 }
 
 class _TotalBar extends StatelessWidget {
-  final num total;
+  final int total;
   const _TotalBar({required this.total});
 
   @override
@@ -198,7 +208,7 @@ class _TotalBar extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                'Total: $total EGP',
+                'Total: ${PriceFormatter.egp(total)}',
                 style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold),
               ),
             ),
@@ -207,9 +217,9 @@ class _TotalBar extends StatelessWidget {
                 backgroundColor: Colors.black,
                 foregroundColor: Colors.white,
               ),
-              onPressed: () => ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(const SnackBar(content: Text('Checkout قريباً'))),
+              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Checkout coming soon')),
+              ),
               child: const Text('Checkout'),
             ),
           ],

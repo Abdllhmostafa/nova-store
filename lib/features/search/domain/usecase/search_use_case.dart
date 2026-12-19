@@ -12,8 +12,14 @@ class SearchProductsUseCase {
     if (words.isEmpty) return [];
 
     return products.where((p) {
-      final haystack = '${p.title} ${p.categoryName ?? ''} ${p.brandName ?? ''}'
-          .toLowerCase();
+      final haystack = [
+        p.title,
+        p.titleAr,
+        p.categoryName,
+        p.categoryNameAr,
+        ...p.colors,
+        ...p.searchKeywords,
+      ].join(' ').toLowerCase();
       return words.every(haystack.contains);
     }).toList();
   }

@@ -1,11 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/constants/app_assets.dart';
-import 'package:nova_store/core/helper/secure_storage_helper.dart';
+import 'package:nova_store/core/di/injection.dart';
 import 'package:nova_store/core/routes/route_name.dart';
-import 'package:nova_store/features/auth/data/data_source/auth_local_data_source.dart';
-import 'package:nova_store/features/cart/presentation/manager/cart_cubit.dart';
+import 'package:nova_store/features/auth/domain/repos/auth_repo.dart';
+import 'package:nova_store/features/auth/presentation/manager/auth_cubit.dart';
 import 'package:nova_store/features/layout/presentation/manager/categories_cubit.dart';
 import 'package:nova_store/features/layout/presentation/manager/categories_state.dart';
 import 'package:nova_store/features/layout/presentation/manager/home_cubit.dart';
@@ -13,7 +15,6 @@ import 'package:nova_store/features/layout/presentation/widgets/home_appliances_
 import 'package:nova_store/features/layout/presentation/widgets/home_banner_slider.dart';
 import 'package:nova_store/features/layout/presentation/widgets/home_categories_section.dart';
 import 'package:nova_store/features/layout/presentation/widgets/home_search_bar.dart';
-import 'package:nova_store/features/wish_list/presentation/manager/wish_list_cubit.dart';
 import 'package:nova_store/features/layout/presentation/widgets/nova_loading_widget.dart';
 
 class LayoutScreen extends StatefulWidget {
@@ -25,28 +26,29 @@ class LayoutScreen extends StatefulWidget {
 
 class _LayoutScreenState extends State<LayoutScreen> {
   bool isLoggedIn = false;
+  StreamSubscription<bool>? _authSubscription;
 
   @override
   void initState() {
     super.initState();
-    checkLoginStatus();
-    // Fetch categories and products on screen initialization
-    context.read<CategoriesCubit>().getCategories();
-    context.read<HomeCubit>().getProducts();
-  }
-
-  Future<void> checkLoginStatus() async {
-    final token = await SecureStorageHelper.getData(key: StorageKeys.token);
-    if (!mounted) return;
-    setState(() => isLoggedIn = token != null && token.isNotEmpty);
-  }
-
-  Future<void> logout() async {
-    await SecureStorageHelper.clearAll();
-    if (!mounted) return;
-    setState(() {
-      isLoggedIn = false;
+    final authRepo = getIt<AuthRepo>();
+    isLoggedIn = authRepo.isLoggedIn;
+    _authSubscription = authRepo.authStateChanges.listen((signedIn) {
+      if (!mounted) return;
+      setState(() => isLoggedIn = signedIn);
     });
+  }
+
+  @override
+  void dispose() {
+    _authSubscription?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _logout() async {
+    await context.read<AuthCubit>().logout();
+    if (!mounted) return;
+    Navigator.pop(context);
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text('Logged out successfully'),
@@ -82,7 +84,6 @@ class _LayoutScreenState extends State<LayoutScreen> {
                 ),
               ),
             ),
-
             _drawerItem(
               icon: Icons.home_filled,
               title: 'Home',
@@ -91,8 +92,6 @@ class _LayoutScreenState extends State<LayoutScreen> {
                 Navigator.pop(context);
               },
             ),
-
-            // Categories (مقفولة، بتفتح بالسهم)
             Theme(
               data: Theme.of(
                 context,
@@ -135,7 +134,7 @@ class _LayoutScreenState extends State<LayoutScreen> {
                               leading: ClipRRect(
                                 borderRadius: BorderRadius.circular(20.r),
                                 child: Image.network(
-                                  category.image,
+                                  category.imageUrl,
                                   width: 35.r,
                                   height: 35.r,
                                   fit: BoxFit.cover,
@@ -162,7 +161,7 @@ class _LayoutScreenState extends State<LayoutScreen> {
                                 ),
                               ),
                               onTap: () {
-                                Navigator.pop(context); // يقفل الـ drawer
+                                Navigator.pop(context);
                                 Navigator.pushNamed(
                                   context,
                                   RouteName.productsScreen,
@@ -194,7 +193,6 @@ class _LayoutScreenState extends State<LayoutScreen> {
                 ],
               ),
             ),
-
             _drawerItem(
               icon: Icons.favorite_border_rounded,
               title: 'Wishlist',
@@ -207,38 +205,29 @@ class _LayoutScreenState extends State<LayoutScreen> {
               icon: Icons.shopping_cart_outlined,
               title: 'Cart',
               onTap: () {
-                Navigator.pop(context); // يقفل الـ drawer
+                Navigator.pop(context);
                 Navigator.pushNamed(context, RouteName.cart);
               },
             ),
             _drawerItem(
               icon: Icons.person_outline_rounded,
               title: 'Profile',
-              onTap: () async {
+              onTap: () {
                 Navigator.pop(context);
-                await Navigator.pushNamed(context, RouteName.profile);
-                checkLoginStatus(); // لو عمل Sign Out من جوه الـ Profile
+                Navigator.pushNamed(context, RouteName.profile);
               },
             ),
-
             const Divider(color: Colors.grey, thickness: 0.5),
-
             _drawerItem(
               icon: isLoggedIn ? Icons.logout_rounded : Icons.login_rounded,
               title: isLoggedIn ? 'Sign Out' : 'Sign In',
               color: isLoggedIn ? Colors.red : Colors.white,
-              onTap: () async {
+              onTap: () {
                 if (isLoggedIn) {
-                  await logout();
-                  if (context.mounted) {
-                    context.read<CartCubit>().reset();
-                    context.read<WishlistCubit>().reset();
-
-                    Navigator.pop(context);
-                  }
+                  _logout();
                 } else {
-                  await Navigator.pushNamed(context, RouteName.login);
-                  checkLoginStatus();
+                  Navigator.pop(context);
+                  Navigator.pushNamed(context, RouteName.login);
                 }
               },
             ),
@@ -252,23 +241,12 @@ class _LayoutScreenState extends State<LayoutScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(height: 8.h),
-
                 HomeSearchBar(
                   onTap: () => Navigator.pushNamed(context, RouteName.search),
-                  onCartTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Shopping Cart'),
-                        duration: Duration(seconds: 1),
-                      ),
-                    );
-                  },
                 ),
                 SizedBox(height: 16.h),
-
                 const HomeBannerSlider(),
                 SizedBox(height: 24.h),
-
                 HomeCategoriesSection(
                   onViewAllTap: () {
                     Scaffold.of(scaffoldContext).openDrawer();
@@ -285,7 +263,6 @@ class _LayoutScreenState extends State<LayoutScreen> {
                   },
                 ),
                 SizedBox(height: 24.h),
-
                 const HomeAppliancesSection(),
                 SizedBox(height: 28.h),
               ],
@@ -307,7 +284,11 @@ Widget _drawerItem({
     leading: Icon(icon, size: 26.r, color: color),
     title: Text(
       title,
-      style: TextStyle(color: color, fontSize: 18.sp, fontWeight: FontWeight.bold),
+      style: TextStyle(
+        color: color,
+        fontSize: 18.sp,
+        fontWeight: FontWeight.bold,
+      ),
     ),
     onTap: onTap,
   );

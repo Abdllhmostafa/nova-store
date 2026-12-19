@@ -1,54 +1,53 @@
 import 'package:nova_store/features/cart/domain/entity/cart_item_entity.dart';
 
 class CartItemModel extends CartItemEntity {
-  CartItemModel({
+  const CartItemModel({
+    required super.sku,
     required super.productId,
     required super.title,
+    super.titleAr = '',
     required super.imageCover,
-    required super.price,
+    required super.size,
+    required super.color,
+    super.colorHex = '#CCCCCC',
+    required super.unitPrice,
     required super.quantity,
   });
 
-  factory CartItemModel.fromJson(Map<String, dynamic> json) {
-    final product = json['product'];
-    final Map p = product is Map ? product : const {};
+  factory CartItemModel.fromMap(String sku, Map<String, dynamic> map) {
     return CartItemModel(
-      productId:
-          (product is Map ? (product['_id'] ?? product['id']) : product)
-              ?.toString() ??
-          '',
-      title: p['title'] ?? '',
-      imageCover: p['imageCover'] ?? '',
-      price: json['price'] ?? 0,
-      quantity: json['count'] ?? 1,
+      sku: (map['sku'] as String?) ?? sku,
+      productId: (map['productId'] as String?) ?? '',
+      title: (map['title'] as String?) ?? '',
+      titleAr: (map['titleAr'] as String?) ?? '',
+      imageCover: (map['imageCover'] as String?) ?? '',
+      size: (map['size'] as String?) ?? '',
+      color: (map['color'] as String?) ?? '',
+      colorHex: (map['colorHex'] as String?) ?? '#CCCCCC',
+      unitPrice: (map['unitPrice'] as num?)?.toInt() ?? 0,
+      quantity: (map['quantity'] as num?)?.toInt() ?? 1,
     );
   }
+
+  static Map<String, dynamic> toMap(CartItemEntity item) => {
+    'sku': item.sku,
+    'productId': item.productId,
+    'title': item.title,
+    'titleAr': item.titleAr,
+    'imageCover': item.imageCover,
+    'size': item.size,
+    'color': item.color,
+    'colorHex': item.colorHex,
+    'unitPrice': item.unitPrice,
+    'quantity': item.quantity,
+  };
 }
 
 class CartModel extends CartEntity {
   const CartModel({super.items, super.totalPrice});
 
-  factory CartModel.fromJson(Map<String, dynamic> json) {
-    final list = json['products'] as List? ?? [];
-    return CartModel(
-      items: list
-          .map((e) => CartItemModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      totalPrice: json['totalCartPrice'] ?? 0,
-    );
-  }
-}
-
-class CartResponseModel {
-  final CartModel cart;
-  CartResponseModel({required this.cart});
-
-  factory CartResponseModel.fromJson(Map<String, dynamic> json) {
-    final data = json['data'];
-    return CartResponseModel(
-      cart: data is Map<String, dynamic>
-          ? CartModel.fromJson(data)
-          : const CartModel(),
-    );
+  factory CartModel.fromItems(List<CartItemModel> items) {
+    final total = items.fold<int>(0, (sum, i) => sum + i.lineTotal);
+    return CartModel(items: items, totalPrice: total);
   }
 }

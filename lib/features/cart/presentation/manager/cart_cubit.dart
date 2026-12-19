@@ -27,20 +27,21 @@ class CartCubit extends Cubit<CartState> {
     _handle(await _getCart());
   }
 
-  Future<void> addToCart(String productId) async =>
-      _handle(await _addToCart(productId), message: 'Added to cart');
+  Future<void> addToCart(CartItemEntity item, {int? maxStock}) async => _handle(
+    await _addToCart(item, maxStock: maxStock),
+    message: 'Added to cart',
+  );
 
-  Future<void> updateQuantity(String productId, int count) async {
-    if (count < 1) return removeItem(productId);
-    _handle(await _updateItem(productId, count));
+  Future<void> updateQuantity(String sku, int count) async {
+    if (count < 1) return removeItem(sku);
+    _handle(await _updateItem(sku, count));
   }
 
-  Future<void> removeItem(String productId) async =>
-      _handle(await _removeItem(productId));
+  Future<void> removeItem(String sku) async =>
+      _handle(await _removeItem(sku));
 
   Future<void> clear() async => _handle(await _clearCart());
 
-  /// نادي عليها عند الـ logout
   void reset() => emit(CartInitialState());
 
   void _handle(Either<Failure, CartEntity> result, {String? message}) {

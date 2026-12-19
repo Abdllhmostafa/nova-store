@@ -15,24 +15,26 @@ class GetCartUseCase {
 class AddToCartUseCase {
   final CartRepo _repo;
   AddToCartUseCase(this._repo);
-  Future<Either<Failure, CartEntity>> call(String productId) =>
-      _repo.addToCart(productId);
+  Future<Either<Failure, CartEntity>> call(
+    CartItemEntity item, {
+    int? maxStock,
+  }) => _repo.addToCart(item, maxStock: maxStock);
 }
 
 @injectable
 class UpdateCartItemUseCase {
   final CartRepo _repo;
   UpdateCartItemUseCase(this._repo);
-  Future<Either<Failure, CartEntity>> call(String productId, int count) =>
-      _repo.updateQuantity(productId, count);
+  Future<Either<Failure, CartEntity>> call(String sku, int count) =>
+      _repo.updateQuantity(sku, count);
 }
 
 @injectable
 class RemoveCartItemUseCase {
   final CartRepo _repo;
   RemoveCartItemUseCase(this._repo);
-  Future<Either<Failure, CartEntity>> call(String productId) =>
-      _repo.removeItem(productId);
+  Future<Either<Failure, CartEntity>> call(String sku) =>
+      _repo.removeItem(sku);
 }
 
 @injectable

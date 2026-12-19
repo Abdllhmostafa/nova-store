@@ -43,3 +43,11 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firebase / secrets / local tooling
+*service-account*.json
+*firebase-adminsdk*.json
+.env
+nova_catalog/node_modules/
+nova_catalog/package-lock.json
+test_err.txt
