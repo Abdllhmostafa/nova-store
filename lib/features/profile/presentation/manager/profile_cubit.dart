@@ -18,6 +18,7 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   Future<void> load() async {
     final saved = await _getProfile();
+    if (isClosed) return;
     if (saved == null) {
       emit(ProfileUnauthorizedState());
       return;
@@ -33,6 +34,7 @@ class ProfileCubit extends Cubit<ProfileState> {
   }) async {
     emit(ProfileSavingState());
     final result = await _updateProfile(name: name, email: email, phone: phone);
+    if (isClosed) return;
     result.fold(
       ifLeft: (f) => emit(
         f is UnauthorizedFailure
@@ -55,8 +57,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       currentPassword: currentPassword,
       newPassword: newPassword,
     );
-    // رسالة السيرفر بتتعرض زي ما هي حتى لو 401، عشان غلط الباسورد
-    // الحالي ميبانش كأن الجلسة خلصت
+    if (isClosed) return;
     result.fold(
       ifLeft: (f) => emit(ProfileErrorState(f.message)),
       ifRight: (_) =>

@@ -73,7 +73,7 @@ class _SearchScreenState extends State<SearchScreen> {
           }
           return Center(
             child: Text(
-              'search by name , category or brand',
+              'search by name, category or color',
               style: TextStyle(fontSize: 15.sp),
             ),
           );

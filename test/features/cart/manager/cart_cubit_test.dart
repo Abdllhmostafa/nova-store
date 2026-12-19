@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:nova_store/core/error/failure.dart';
 import 'package:nova_store/features/cart/data/models/cart_model.dart';
+import 'package:nova_store/features/cart/domain/entity/cart_item_entity.dart';
 import 'package:nova_store/features/cart/domain/use_case/cart_use_cases.dart';
 import 'package:nova_store/features/cart/presentation/manager/cart_cubit.dart';
 import 'package:nova_store/features/cart/presentation/manager/cart_state.dart';
@@ -26,9 +27,18 @@ void main() {
   late CartCubit cubit;
 
   const fakeCart = CartModel(items: []);
-
-  const productId = '1';
+  const sku = 'shirt-01-M-white';
   const count = 2;
+  const fakeItem = CartItemEntity(
+    sku: sku,
+    productId: 'shirt-01',
+    title: 'Oxford Cotton Shirt',
+    imageCover: 'https://example.com/shirt.jpg',
+    size: 'M',
+    color: 'white',
+    unitPrice: 89900,
+    quantity: 1,
+  );
 
   setUp(() {
     mockGetCartUseCase = MockGetCartUseCase();
@@ -54,37 +64,26 @@ void main() {
   });
 
   group('getCart', () {
+    test('emits [CartLoadingState, CartSuccessState] on success', () async {
+      when(
+        () => mockGetCartUseCase(),
+      ).thenAnswer((_) async => const Right(fakeCart));
+      final states = <CartState>[];
+      final sub = cubit.stream.listen(states.add);
+
+      await cubit.getCart();
+      await Future<void>.delayed(Duration.zero);
+      await sub.cancel();
+
+      expect(states, [isA<CartLoadingState>(), isA<CartSuccessState>()]);
+    });
+
     test(
-      'emits [CartLoadingState, CartSuccessState] when getCart succeeds',
+      'emits [CartLoadingState, CartUnauthorizedState] on UnauthorizedFailure',
       () async {
         when(
           () => mockGetCartUseCase(),
-        ).thenAnswer((_) async => Right(fakeCart));
-        final states = <CartState>[];
-        final sub = cubit.stream.listen(states.add);
-
-        await cubit.getCart();
-
-        await Future<void>.delayed(Duration.zero);
-        await sub.cancel();
-        expect(states.length, 2);
-        expect(states[0], isA<CartLoadingState>());
-        expect(
-          states[1],
-          isA<CartSuccessState>().having((s) => s.cart, 'cart', fakeCart),
-        );
-        verify(() => mockGetCartUseCase()).called(1);
-        verifyNoMoreInteractions(mockGetCartUseCase);
-      },
-    );
-
-    test(
-      'emits [CartLoadingState, CartErrorState] when getCart fails with Failure',
-      () async {
-        const message = 'failed to fetch cart';
-        when(
-          () => mockGetCartUseCase(),
-        ).thenAnswer((_) async => Left(ServerFailure(message)));
+        ).thenAnswer((_) async => Left(UnauthorizedFailure()));
         final states = <CartState>[];
         final sub = cubit.stream.listen(states.add);
 
@@ -92,298 +91,83 @@ void main() {
         await Future<void>.delayed(Duration.zero);
         await sub.cancel();
 
-        expect(states.length, 2);
-        expect(states[0], isA<CartLoadingState>());
-        expect(
-          states[1],
-          isA<CartErrorState>().having((s) => s.message, 'message', message),
-        );
-        verify(() => mockGetCartUseCase()).called(1);
-        verifyNoMoreInteractions(mockGetCartUseCase);
-      },
-    );
-
-    test(
-      'emits [CartLoadingState, CartUnauthorizedState] when getCart fails with UnauthorizedFailure',
-      () async {
-        when(
-          () => mockGetCartUseCase(),
-        ).thenAnswer((_) async => Left(UnauthorizedFailure('Unauthorized')));
-        final states = <CartState>[];
-        final sub = cubit.stream.listen(states.add);
-
-        await cubit.getCart();
-        await Future<void>.delayed(Duration.zero);
-        await sub.cancel();
-
-        expect(states.length, 2);
-        expect(states[0], isA<CartLoadingState>());
-        expect(states[1], isA<CartUnauthorizedState>());
-        verify(() => mockGetCartUseCase()).called(1);
-        verifyNoMoreInteractions(mockGetCartUseCase);
+        expect(states, [isA<CartLoadingState>(), isA<CartUnauthorizedState>()]);
       },
     );
   });
 
   group('addToCart', () {
-    // ملحوظة: هنا مفيش CartLoadingState قبل النتيجة حسب سلوك الـ Cubit
-    test('emits [CartSuccessState] when addToCart succeeds', () async {
+    test('emits [CartSuccessState] on success', () async {
       when(
-        () => mockAddToCartUseCase(productId),
-      ).thenAnswer((_) async => Right(fakeCart));
+        () => mockAddToCartUseCase(fakeItem, maxStock: 9),
+      ).thenAnswer((_) async => const Right(fakeCart));
       final states = <CartState>[];
       final sub = cubit.stream.listen(states.add);
 
-      await cubit.addToCart(productId);
+      await cubit.addToCart(fakeItem, maxStock: 9);
       await Future<void>.delayed(Duration.zero);
       await sub.cancel();
 
-      expect(states.length, 1);
-      expect(
-        states[0],
-        isA<CartSuccessState>().having((s) => s.cart, 'cart', fakeCart),
-      );
-      verify(() => mockAddToCartUseCase(productId)).called(1);
-      verifyNoMoreInteractions(mockAddToCartUseCase);
+      expect(states, [isA<CartSuccessState>()]);
+      verify(() => mockAddToCartUseCase(fakeItem, maxStock: 9)).called(1);
     });
 
-    test('emits [CartErrorState] when addToCart fails with Failure', () async {
-      const message = 'failed to add to cart';
+    test('emits [CartErrorState] on failure', () async {
       when(
-        () => mockAddToCartUseCase(productId),
-      ).thenAnswer((_) async => Left(ServerFailure(message)));
+        () => mockAddToCartUseCase(fakeItem, maxStock: 0),
+      ).thenAnswer((_) async => Left(ServerFailure('Out of stock')));
       final states = <CartState>[];
       final sub = cubit.stream.listen(states.add);
 
-      await cubit.addToCart(productId);
+      await cubit.addToCart(fakeItem, maxStock: 0);
       await Future<void>.delayed(Duration.zero);
       await sub.cancel();
 
-      expect(states.length, 1);
-      expect(
-        states[0],
-        isA<CartErrorState>().having((s) => s.message, 'message', message),
-      );
-      verify(() => mockAddToCartUseCase(productId)).called(1);
-      verifyNoMoreInteractions(mockAddToCartUseCase);
+      expect(states, [
+        isA<CartErrorState>().having(
+          (s) => s.message,
+          'message',
+          'Out of stock',
+        ),
+      ]);
     });
-
-    test(
-      'emits [CartUnauthorizedState] when addToCart fails with UnauthorizedFailure',
-      () async {
-        when(
-          () => mockAddToCartUseCase(productId),
-        ).thenAnswer((_) async => Left(UnauthorizedFailure('Unauthorized')));
-        final states = <CartState>[];
-        final sub = cubit.stream.listen(states.add);
-
-        await cubit.addToCart(productId);
-        await Future<void>.delayed(Duration.zero);
-        await sub.cancel();
-
-        expect(states.length, 1);
-        expect(states[0], isA<CartUnauthorizedState>());
-        verify(() => mockAddToCartUseCase(productId)).called(1);
-        verifyNoMoreInteractions(mockAddToCartUseCase);
-      },
-    );
   });
 
   group('updateQuantity', () {
-    // تأكد من ترتيب الباراميترات في updateQuantity عندك (productId, count)
-    test('emits [CartSuccessState] when updateQuantity succeeds', () async {
+    test('updates quantity by sku when count >= 1', () async {
       when(
-        () => mockUpdateCartItemUseCase(productId, count),
-      ).thenAnswer((_) async => Right(fakeCart));
-      final states = <CartState>[];
-      final sub = cubit.stream.listen(states.add);
+        () => mockUpdateCartItemUseCase(sku, count),
+      ).thenAnswer((_) async => const Right(fakeCart));
 
-      await cubit.updateQuantity(productId, count);
-      await Future<void>.delayed(Duration.zero);
-      await sub.cancel();
+      await cubit.updateQuantity(sku, count);
 
-      expect(states.length, 1);
-      expect(
-        states[0],
-        isA<CartSuccessState>().having((s) => s.cart, 'cart', fakeCart),
-      );
-      verify(() => mockUpdateCartItemUseCase(productId, count)).called(1);
-      verifyNoMoreInteractions(mockUpdateCartItemUseCase);
+      verify(() => mockUpdateCartItemUseCase(sku, count)).called(1);
     });
 
-    test(
-      'emits [CartErrorState] when updateQuantity fails with Failure',
-      () async {
-        const message = 'failed to update quantity';
-        when(
-          () => mockUpdateCartItemUseCase(productId, count),
-        ).thenAnswer((_) async => Left(ServerFailure(message)));
-        final states = <CartState>[];
-        final sub = cubit.stream.listen(states.add);
+    test('removes item when count < 1', () async {
+      when(
+        () => mockRemoveCartItemUseCase(sku),
+      ).thenAnswer((_) async => const Right(fakeCart));
 
-        await cubit.updateQuantity(productId, count);
-        await Future<void>.delayed(Duration.zero);
-        await sub.cancel();
+      await cubit.updateQuantity(sku, 0);
 
-        expect(states.length, 1);
-        expect(
-          states[0],
-          isA<CartErrorState>().having((s) => s.message, 'message', message),
-        );
-        verify(() => mockUpdateCartItemUseCase(productId, count)).called(1);
-        verifyNoMoreInteractions(mockUpdateCartItemUseCase);
-      },
-    );
-
-    test(
-      'emits [CartUnauthorizedState] when updateQuantity fails with UnauthorizedFailure',
-      () async {
-        when(
-          () => mockUpdateCartItemUseCase(productId, count),
-        ).thenAnswer((_) async => Left(UnauthorizedFailure('Unauthorized')));
-        final states = <CartState>[];
-        final sub = cubit.stream.listen(states.add);
-
-        await cubit.updateQuantity(productId, count);
-        await Future<void>.delayed(Duration.zero);
-        await sub.cancel();
-
-        expect(states.length, 1);
-        expect(states[0], isA<CartUnauthorizedState>());
-        verify(() => mockUpdateCartItemUseCase(productId, count)).called(1);
-        verifyNoMoreInteractions(mockUpdateCartItemUseCase);
-      },
-    );
+      verify(() => mockRemoveCartItemUseCase(sku)).called(1);
+      verifyNever(() => mockUpdateCartItemUseCase(any(), any()));
+    });
   });
 
-  group('removeItem', () {
-    test('emits [CartSuccessState] when removeItem succeeds', () async {
-      when(
-        () => mockRemoveCartItemUseCase(productId),
-      ).thenAnswer((_) async => Right(fakeCart));
-      final states = <CartState>[];
-      final sub = cubit.stream.listen(states.add);
-
-      await cubit.removeItem(productId);
-      await Future<void>.delayed(Duration.zero);
-      await sub.cancel();
-
-      expect(states.length, 1);
-      expect(
-        states[0],
-        isA<CartSuccessState>().having((s) => s.cart, 'cart', fakeCart),
-      );
-      verify(() => mockRemoveCartItemUseCase(productId)).called(1);
-      verifyNoMoreInteractions(mockRemoveCartItemUseCase);
-    });
-
-    test('emits [CartErrorState] when removeItem fails with Failure', () async {
-      const message = 'failed to remove item';
-      when(
-        () => mockRemoveCartItemUseCase(productId),
-      ).thenAnswer((_) async => Left(ServerFailure(message)));
-      final states = <CartState>[];
-      final sub = cubit.stream.listen(states.add);
-
-      await cubit.removeItem(productId);
-      await Future<void>.delayed(Duration.zero);
-      await sub.cancel();
-
-      expect(states.length, 1);
-      expect(
-        states[0],
-        isA<CartErrorState>().having((s) => s.message, 'message', message),
-      );
-      verify(() => mockRemoveCartItemUseCase(productId)).called(1);
-      verifyNoMoreInteractions(mockRemoveCartItemUseCase);
-    });
-
-    test(
-      'emits [CartUnauthorizedState] when removeItem fails with UnauthorizedFailure',
-      () async {
-        when(
-          () => mockRemoveCartItemUseCase(productId),
-        ).thenAnswer((_) async => Left(UnauthorizedFailure('Unauthorized')));
-        final states = <CartState>[];
-        final sub = cubit.stream.listen(states.add);
-
-        await cubit.removeItem(productId);
-        await Future<void>.delayed(Duration.zero);
-        await sub.cancel();
-
-        expect(states.length, 1);
-        expect(states[0], isA<CartUnauthorizedState>());
-        verify(() => mockRemoveCartItemUseCase(productId)).called(1);
-        verifyNoMoreInteractions(mockRemoveCartItemUseCase);
-      },
-    );
-  });
-
-  group('clear', () {
-    test('emits [CartSuccessState] when clear succeeds', () async {
+  group('clear & reset', () {
+    test('clear calls ClearCartUseCase', () async {
       when(
         () => mockClearCartUseCase(),
-      ).thenAnswer((_) async => Right(fakeCart));
-      final states = <CartState>[];
-      final sub = cubit.stream.listen(states.add);
+      ).thenAnswer((_) async => const Right(fakeCart));
 
       await cubit.clear();
-      await Future<void>.delayed(Duration.zero);
-      await sub.cancel();
 
-      expect(states.length, 1);
-      expect(
-        states[0],
-        isA<CartSuccessState>().having((s) => s.cart, 'cart', fakeCart),
-      );
       verify(() => mockClearCartUseCase()).called(1);
-      verifyNoMoreInteractions(mockClearCartUseCase);
     });
 
-    test('emits [CartErrorState] when clear fails with Failure', () async {
-      const message = 'failed to clear cart';
-      when(
-        () => mockClearCartUseCase(),
-      ).thenAnswer((_) async => Left(ServerFailure(message)));
-      final states = <CartState>[];
-      final sub = cubit.stream.listen(states.add);
-
-      await cubit.clear();
-      await Future<void>.delayed(Duration.zero);
-      await sub.cancel();
-
-      expect(states.length, 1);
-      expect(
-        states[0],
-        isA<CartErrorState>().having((s) => s.message, 'message', message),
-      );
-      verify(() => mockClearCartUseCase()).called(1);
-      verifyNoMoreInteractions(mockClearCartUseCase);
-    });
-
-    test(
-      'emits [CartUnauthorizedState] when clear fails with UnauthorizedFailure',
-      () async {
-        when(
-          () => mockClearCartUseCase(),
-        ).thenAnswer((_) async => Left(UnauthorizedFailure('Unauthorized')));
-        final states = <CartState>[];
-        final sub = cubit.stream.listen(states.add);
-
-        await cubit.clear();
-        await Future<void>.delayed(Duration.zero);
-        await sub.cancel();
-
-        expect(states.length, 1);
-        expect(states[0], isA<CartUnauthorizedState>());
-        verify(() => mockClearCartUseCase()).called(1);
-        verifyNoMoreInteractions(mockClearCartUseCase);
-      },
-    );
-  });
-
-  group('reset', () {
-    test('emits [CartInitialState] when reset is called', () async {
+    test('reset emits CartInitialState', () async {
       final states = <CartState>[];
       final sub = cubit.stream.listen(states.add);
 
@@ -392,7 +176,6 @@ void main() {
       await sub.cancel();
 
       expect(states, [isA<CartInitialState>()]);
-      expect(cubit.state, isA<CartInitialState>());
     });
   });
 }

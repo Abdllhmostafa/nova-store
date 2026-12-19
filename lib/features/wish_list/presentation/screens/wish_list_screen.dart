@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/routes/route_name.dart';
-import 'package:nova_store/features/cart/presentation/manager/cart_cubit.dart';
-import 'package:nova_store/features/cart/presentation/manager/cart_state.dart';
+import 'package:nova_store/core/utils/price_formatter.dart';
 import 'package:nova_store/features/layout/domain/entity/products_entity.dart';
 import 'package:nova_store/features/wish_list/presentation/manager/wish_list_cubit.dart';
 import 'package:nova_store/features/wish_list/presentation/manager/wish_list_state.dart';
@@ -25,78 +24,57 @@ class _WishlistScreenState extends State<WishlistScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<CartCubit, CartState>(
-      listener: (context, state) {
-        if (ModalRoute.of(context)?.isCurrent != true) return;
-        final messenger = ScaffoldMessenger.of(context);
-        if (state is CartSuccessState && state.message != null) {
-          messenger.hideCurrentSnackBar();
-          messenger.showSnackBar(
-            SnackBar(
-              content: Text(state.message!),
-              backgroundColor: Colors.green,
-              duration: const Duration(seconds: 2),
-            ),
-          );
-        } else if (state is CartErrorState) {
-          messenger.showSnackBar(
-            SnackBar(content: Text(state.message), backgroundColor: Colors.red),
-          );
-        }
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.black,
-          foregroundColor: Colors.white,
-          title: const Text('My Wishlist'),
-          centerTitle: true,
-        ),
-        body: BlocBuilder<WishlistCubit, WishlistState>(
-          builder: (context, state) {
-            if (state is WishlistUnauthorizedState) {
-              return _Message(
-                text: 'sign in first',
-                label: 'Sign In',
-                onPressed: () async {
-                  await Navigator.pushNamed(context, RouteName.login);
-                  if (context.mounted) {
-                    context.read<WishlistCubit>().getWishlist();
-                  }
-                },
-              );
-            }
-            if (state is WishlistErrorState) {
-              return _Message(
-                text: state.message,
-                label: 'Retry',
-                onPressed: () => context.read<WishlistCubit>().getWishlist(),
-              );
-            }
-            if (state is WishlistSuccessState) {
-              if (state.products.isEmpty) {
-                return Center(
-                  child: Text(
-                    'empty wish list',
-                    style: TextStyle(
-                      fontSize: 16.sp,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                );
-              }
-              return ListView.separated(
-                padding: EdgeInsets.all(16.r),
-                itemCount: state.products.length,
-                separatorBuilder: (_, __) => SizedBox(height: 12.h),
-                itemBuilder: (_, i) =>
-                    _WishlistTile(product: state.products[i]),
-              );
-            }
-            return const Center(
-              child: CircularProgressIndicator(color: Colors.black),
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        title: const Text('My Wishlist'),
+        centerTitle: true,
+      ),
+      body: BlocBuilder<WishlistCubit, WishlistState>(
+        builder: (context, state) {
+          if (state is WishlistUnauthorizedState) {
+            return _Message(
+              text: 'Please sign in first',
+              label: 'Sign In',
+              onPressed: () async {
+                await Navigator.pushNamed(context, RouteName.login);
+                if (context.mounted) {
+                  context.read<WishlistCubit>().getWishlist();
+                }
+              },
             );
-          },
-        ),
+          }
+          if (state is WishlistErrorState) {
+            return _Message(
+              text: state.message,
+              label: 'Retry',
+              onPressed: () => context.read<WishlistCubit>().getWishlist(),
+            );
+          }
+          if (state is WishlistSuccessState) {
+            if (state.products.isEmpty) {
+              return Center(
+                child: Text(
+                  'Your wishlist is empty',
+                  style: TextStyle(
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              );
+            }
+            return ListView.separated(
+              padding: EdgeInsets.all(16.r),
+              itemCount: state.products.length,
+              separatorBuilder: (_, __) => SizedBox(height: 12.h),
+              itemBuilder: (_, i) => _WishlistTile(product: state.products[i]),
+            );
+          }
+          return const Center(
+            child: CircularProgressIndicator(color: Colors.black),
+          );
+        },
       ),
     );
   }
@@ -118,6 +96,7 @@ class _WishlistTile extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(8.r),
         decoration: BoxDecoration(
+          color: Colors.white,
           border: Border.all(color: Colors.grey.shade200),
           borderRadius: BorderRadius.circular(12.r),
         ),
@@ -131,7 +110,7 @@ class _WishlistTile extends StatelessWidget {
                 color: Colors.grey.shade100,
                 child: Image.network(
                   product.imageCover,
-                  fit: BoxFit.contain,
+                  fit: BoxFit.cover,
                   errorBuilder: (_, __, ___) =>
                       const Icon(Icons.image_not_supported_outlined),
                 ),
@@ -153,7 +132,7 @@ class _WishlistTile extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    '${product.priceAfterDiscount ?? product.price} EGP',
+                    PriceFormatter.egp(product.price),
                     style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                   TextButton.icon(
@@ -162,12 +141,16 @@ class _WishlistTile extends StatelessWidget {
                       padding: EdgeInsets.zero,
                       visualDensity: VisualDensity.compact,
                     ),
-                    icon: const Icon(Icons.add_shopping_cart, size: 18),
+                    icon: const Icon(Icons.straighten, size: 18),
                     label: Text(
-                      product.quantity > 0 ? 'Add to Cart' : 'Out of stock',
+                      product.inStock ? 'Choose Size & Color' : 'Out of stock',
                     ),
-                    onPressed: product.quantity > 0
-                        ? () => context.read<CartCubit>().addToCart(product.id)
+                    onPressed: product.inStock
+                        ? () => Navigator.pushNamed(
+                            context,
+                            RouteName.productDetails,
+                            arguments: product,
+                          )
                         : null,
                   ),
                 ],

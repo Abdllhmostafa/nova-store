@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:nova_store/core/utils/price_formatter.dart';
 import 'package:nova_store/features/layout/domain/entity/products_entity.dart';
 import 'package:nova_store/features/layout/presentation/widgets/nova_loading_widget.dart';
 
@@ -22,7 +23,7 @@ class ProductsGrid extends StatelessWidget {
       itemCount: products.length,
       itemBuilder: (context, index) {
         final product = products[index];
-        final hasDiscount = product.priceAfterDiscount != null;
+        final hasDiscount = product.hasDiscount;
         return InkWell(
           onTap: () => onProductTap?.call(product),
           borderRadius: BorderRadius.circular(12.r),
@@ -42,32 +43,60 @@ class ProductsGrid extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // الصورة بتاخد المساحة الباقية وتظهر كاملة
                 Expanded(
                   child: ClipRRect(
                     borderRadius: BorderRadius.vertical(
                       top: Radius.circular(12.r),
                     ),
-                    child: Container(
-                      width: double.infinity,
-                      color: Colors.grey.shade100,
-                      padding: EdgeInsets.all(6.r),
-                      child: Image.network(
-                        product.imageCover,
-                        fit: BoxFit.contain,
-                        loadingBuilder: (context, child, loadingProgress) {
-                          if (loadingProgress == null) return child;
-                          return Center(
-                            child: NovaLoadingWidget(
-                              height: 18.h,
-                              useBadge: true,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Container(
+                          color: Colors.grey.shade100,
+                          child: Image.network(
+                            product.imageCover,
+                            fit: BoxFit.cover,
+                            loadingBuilder: (context, child, loadingProgress) {
+                              if (loadingProgress == null) return child;
+                              return Center(
+                                child: NovaLoadingWidget(
+                                  height: 18.h,
+                                  useBadge: true,
+                                ),
+                              );
+                            },
+                            errorBuilder: (_, __, ___) => const Center(
+                              child: Icon(
+                                Icons.error_outline,
+                                color: Colors.red,
+                              ),
                             ),
-                          );
-                        },
-                        errorBuilder: (_, __, ___) => const Center(
-                          child: Icon(Icons.error_outline, color: Colors.red),
+                          ),
                         ),
-                      ),
+                        if (!product.inStock)
+                          Positioned(
+                            top: 8.h,
+                            left: 8.w,
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 8.w,
+                                vertical: 4.h,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.red.shade700,
+                                borderRadius: BorderRadius.circular(6.r),
+                              ),
+                              child: Text(
+                                'Out of stock',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 10.sp,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ),
@@ -89,7 +118,7 @@ class ProductsGrid extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            '${product.priceAfterDiscount ?? product.price} EGP',
+                            PriceFormatter.egp(product.price),
                             style: TextStyle(
                               fontWeight: FontWeight.w700,
                               fontSize: 13.sp,
@@ -98,7 +127,7 @@ class ProductsGrid extends StatelessWidget {
                           if (hasDiscount) ...[
                             SizedBox(width: 6.w),
                             Text(
-                              '${product.price}',
+                              PriceFormatter.egpValue(product.oldPrice!),
                               style: TextStyle(
                                 color: Colors.grey,
                                 fontSize: 11.sp,
