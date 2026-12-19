@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/features/layout/domain/entity/categories_entity.dart';
 import 'package:nova_store/features/layout/presentation/manager/categories_cubit.dart';
 import 'package:nova_store/features/layout/presentation/manager/categories_state.dart';
@@ -16,71 +16,18 @@ class HomeCategoriesSection extends StatelessWidget {
     this.onCategoryTap,
   });
 
-  // Fallback static categories matching the design screenshot
-  static final List<CategoryEntity> _staticCategories = [
-    CategoryEntity(
-      id: '1',
-      name: "Women's\nfashion",
-      image:
-          'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&q=80',
-    ),
-    CategoryEntity(
-      id: '2',
-      name: "Beauty",
-      image:
-          'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=300&q=80',
-    ),
-    CategoryEntity(
-      id: '3',
-      name: "men's\nfashion",
-      image:
-          'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=300&q=80',
-    ),
-    CategoryEntity(
-      id: '4',
-      name: "Headphones",
-      image:
-          'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80',
-    ),
-    CategoryEntity(
-      id: '5',
-      name: "Laptops &\nElectronics",
-      image:
-          'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&q=80',
-    ),
-    CategoryEntity(
-      id: '6',
-      name: "Skincare",
-      image:
-          'https://images.unsplash.com/photo-1556228720-195a672e8a03?w=300&q=80',
-    ),
-    CategoryEntity(
-      id: '7',
-      name: "Baby &\nToys",
-      image:
-          'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=300&q=80',
-    ),
-    CategoryEntity(
-      id: '8',
-      name: "Camera",
-      image:
-          'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=300&q=80',
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Section Header: "Categories" + "view all"
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Categories",
+                'Categories',
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 18.sp,
@@ -90,7 +37,7 @@ class HomeCategoriesSection extends StatelessWidget {
               GestureDetector(
                 onTap: onViewAllTap ?? () {},
                 child: Text(
-                  "view all",
+                  'view all',
                   style: TextStyle(
                     color: Colors.black,
                     fontSize: 13.sp,
@@ -102,21 +49,29 @@ class HomeCategoriesSection extends StatelessWidget {
           ),
         ),
         SizedBox(height: 14.h),
-
-        // Categories Grid (2 Rows Scrolling Horizontally)
         SizedBox(
-          height: 245.h,
+          height: 120.h,
           child: BlocBuilder<CategoriesCubit, CategoriesState>(
             builder: (context, state) {
               if (state is CategoriesLoadingState) {
-                return _buildLoadingGrid();
+                return _buildLoadingList();
               } else if (state is CategoriesSuccessState &&
                   state.categories.isNotEmpty) {
-                return _buildCategoryGrid(state.categories);
-              } else {
-                // Fallback to static categories if offline or empty
-                return _buildCategoryGrid(_staticCategories);
+                return _buildCategoryList(state.categories);
+              } else if (state is CategoriesErrorState) {
+                return Center(
+                  child: TextButton.icon(
+                    onPressed: () =>
+                        context.read<CategoriesCubit>().getCategories(),
+                    icon: const Icon(Icons.refresh, color: Colors.black),
+                    label: Text(
+                      'Retry loading categories',
+                      style: TextStyle(color: Colors.black, fontSize: 13.sp),
+                    ),
+                  ),
+                );
               }
+              return const Center(child: Text('No categories available'));
             },
           ),
         ),
@@ -124,36 +79,19 @@ class HomeCategoriesSection extends StatelessWidget {
     );
   }
 
-  Widget _buildCategoryGrid(List<CategoryEntity> categories) {
-    return GridView.builder(
+  Widget _buildCategoryList(List<CategoryEntity> categories) {
+    return ListView.separated(
       scrollDirection: Axis.horizontal,
-      padding: EdgeInsets.symmetric(horizontal: 12.w),
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
       itemCount: categories.length,
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisSpacing: 14.h,
-        crossAxisSpacing: 40.w,
-        childAspectRatio: 0.82,
-      ),
+      separatorBuilder: (_, __) => SizedBox(width: 16.w),
       itemBuilder: (context, index) {
         final category = categories[index];
         return GestureDetector(
-          onTap: () {
-            if (onCategoryTap != null) {
-              onCategoryTap!(category);
-            } else {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('Selected category: ${category.name}'),
-                  duration: const Duration(seconds: 1),
-                ),
-              );
-            }
-          },
+          onTap: () => onCategoryTap?.call(category),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // Circular Image
               Container(
                 width: 72.r,
                 height: 72.r,
@@ -170,7 +108,7 @@ class HomeCategoriesSection extends StatelessWidget {
                 ),
                 child: ClipOval(
                   child: Image.network(
-                    category.image,
+                    category.imageUrl,
                     width: 72.r,
                     height: 72.r,
                     fit: BoxFit.cover,
@@ -183,7 +121,7 @@ class HomeCategoriesSection extends StatelessWidget {
                     errorBuilder: (context, error, stackTrace) => Container(
                       color: Colors.grey.shade200,
                       child: Icon(
-                        Icons.category,
+                        Icons.checkroom,
                         color: Colors.black,
                         size: 32.sp,
                       ),
@@ -192,7 +130,6 @@ class HomeCategoriesSection extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 6.h),
-              // Category Name
               SizedBox(
                 width: 80.w,
                 child: Text(
@@ -215,23 +152,18 @@ class HomeCategoriesSection extends StatelessWidget {
     );
   }
 
-  Widget _buildLoadingGrid() {
-    return GridView.builder(
+  Widget _buildLoadingList() {
+    return ListView.separated(
       scrollDirection: Axis.horizontal,
       padding: EdgeInsets.symmetric(horizontal: 16.w),
-      itemCount: 8,
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisSpacing: 14.h,
-        crossAxisSpacing: 12.w,
-        childAspectRatio: 0.82,
-      ),
+      itemCount: 5,
+      separatorBuilder: (_, __) => SizedBox(width: 16.w),
       itemBuilder: (context, index) {
         return Column(
           children: [
             Container(
-              width: 72,
-              height: 72,
+              width: 72.r,
+              height: 72.r,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Colors.grey.shade200,

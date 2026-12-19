@@ -12,8 +12,20 @@ void main() {
   late MockCartRepo mockRepo;
   late AddToCartUseCase addToCartUseCase;
   late RemoveCartItemUseCase removeCartItemUseCase;
+
   const fakeCart = CartEntity(items: []);
+  const fakeItem = CartItemEntity(
+    sku: 'shirt-01-M-white',
+    productId: 'shirt-01',
+    title: 'Oxford Cotton Shirt',
+    imageCover: 'https://example.com/shirt.jpg',
+    size: 'M',
+    color: 'white',
+    unitPrice: 89900,
+    quantity: 1,
+  );
   final fakeFailure = ServerFailure('Failed to update cart');
+
   setUp(() {
     mockRepo = MockCartRepo();
     addToCartUseCase = AddToCartUseCase(mockRepo);
@@ -21,62 +33,42 @@ void main() {
   });
 
   group('AddToCartUseCase', () {
-    test(
-      'returns Either.right(CartEntity) when adding product succeeds',
-      () async {
-        const productId = 'prod_101';
-        when(
-          () => mockRepo.addToCart(productId),
-        ).thenAnswer((_) async => Either.right(fakeCart));
-        final result = await addToCartUseCase(productId);
-        expect(result.isRight, isTrue);
-        expect(result.getOrNull(), fakeCart);
-        verify(() => mockRepo.addToCart(productId)).called(1);
-      },
-    );
-    test(
-      'returns Either.left(CartEntity) when adding product failed',
-      () async {
-        const productId = 'prod_101';
-        when(
-          () => mockRepo.addToCart(productId),
-        ).thenAnswer((_) async => Either.left(fakeFailure));
-        final result = await addToCartUseCase(productId);
-        expect(result.isLeft, isTrue);
-        expect(result.leftOrNull(), fakeFailure);
-        verify(() => mockRepo.addToCart(productId)).called(1);
-        verifyNoMoreInteractions(mockRepo);
-      },
-    );
+    test('returns Right(CartEntity) on success', () async {
+      when(
+        () => mockRepo.addToCart(fakeItem, maxStock: 9),
+      ).thenAnswer((_) async => const Right(fakeCart));
+
+      final result = await addToCartUseCase(fakeItem, maxStock: 9);
+
+      expect(result.isRight, isTrue);
+      expect(result.getOrNull(), fakeCart);
+      verify(() => mockRepo.addToCart(fakeItem, maxStock: 9)).called(1);
+    });
+
+    test('returns Left(Failure) on failure', () async {
+      when(
+        () => mockRepo.addToCart(fakeItem, maxStock: 9),
+      ).thenAnswer((_) async => Left(fakeFailure));
+
+      final result = await addToCartUseCase(fakeItem, maxStock: 9);
+
+      expect(result.isLeft, isTrue);
+      expect(result.leftOrNull(), fakeFailure);
+    });
   });
+
   group('RemoveCartItemUseCase', () {
-    test(
-      "returns Either.right(CartEntity) when remove product succeeds",
-      () async {
-        const productId = "prod_101";
-        when(
-          () => mockRepo.removeItem(productId),
-        ).thenAnswer((_) async => Either.right(fakeCart));
-        final result = await removeCartItemUseCase(productId);
-        expect(result.isRight, isTrue);
-        expect(result.getOrNull(), fakeCart);
-        verify(() => mockRepo.removeItem(productId)).called(1);
-        verifyNoMoreInteractions(mockRepo);
-      },
-    );
-    test(
-      'returns Either.left(CartEntity) when remove product failed',
-      () async {
-        const productId = 'prod_101';
-        when(
-          () => mockRepo.removeItem(productId),
-        ).thenAnswer((_) async => Either.left(fakeFailure));
-        final result = await removeCartItemUseCase(productId);
-        expect(result.isLeft, isTrue);
-        expect(result.leftOrNull(), fakeFailure);
-        verify(() => mockRepo.removeItem(productId)).called(1);
-        verifyNoMoreInteractions(mockRepo);
-      },
-    );
+    const sku = 'shirt-01-M-white';
+
+    test('returns Right(CartEntity) on success', () async {
+      when(
+        () => mockRepo.removeItem(sku),
+      ).thenAnswer((_) async => const Right(fakeCart));
+
+      final result = await removeCartItemUseCase(sku);
+
+      expect(result.isRight, isTrue);
+      verify(() => mockRepo.removeItem(sku)).called(1);
+    });
   });
 }

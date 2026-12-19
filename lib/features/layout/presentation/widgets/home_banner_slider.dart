@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:nova_store/core/routes/route_name.dart';
 import 'package:nova_store/features/layout/presentation/widgets/nova_loading_widget.dart';
 
 class HomeBannerSlider extends StatefulWidget {
@@ -15,30 +16,36 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
   int _currentIndex = 0;
   Timer? _timer;
 
-  final List _banners = [
+  final List<Map<String, dynamic>> _banners = const [
+    {
+      'title': 'NEW\nSHIRTS',
+      'subtitle': 'Crisp Oxford & Linen\nEveryday Essentials',
+      'buttonText': 'Shop Now',
+      'categoryId': 'shirts',
+      'categoryName': 'Shirts',
+      'imageUrl':
+          'https://images.pexels.com/photos/8483487/pexels-photo-8483487.jpeg?auto=compress&cs=tinysrgb&w=900',
+      'backgroundColor': Color(0xFFF9D634),
+    },
     {
       'title': 'UP TO\n25% OFF',
-      'subtitle': 'For all Headphones\n& AirPods',
-      'buttonText': 'Shop Now',
+      'subtitle': 'Outerwear & Jackets\nBuilt for the Season',
+      'buttonText': 'Explore',
+      'categoryId': 'outerwear',
+      'categoryName': 'Outerwear',
       'imageUrl':
-          'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80',
-      'backgroundColor': const Color(0xFFF9D634),
+          'https://images.pexels.com/photos/5418892/pexels-photo-5418892.jpeg?auto=compress&cs=tinysrgb&w=900',
+      'backgroundColor': Color(0xFFFFE082),
     },
     {
-      'title': 'UP TO\n30% OFF',
-      'subtitle': 'For all Laptops\n& Electronics',
+      'title': 'FRESH\nDRESSES',
+      'subtitle': 'Effortless Fits in\nNew Seasonal Colors',
       'buttonText': 'Shop Now',
+      'categoryId': 'dresses',
+      'categoryName': 'Dresses',
       'imageUrl':
-          'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&q=80',
-      'backgroundColor': const Color(0xFFFFE082),
-    },
-    {
-      'title': 'HOT DEALS\n40% OFF',
-      'subtitle': 'Special Offers on\nHome Appliances',
-      'buttonText': 'Shop Now',
-      'imageUrl':
-          'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800&q=80',
-      'backgroundColor': const Color(0xFFFFD54F),
+          'https://images.pexels.com/photos/7219679/pexels-photo-7219679.jpeg?auto=compress&cs=tinysrgb&w=900',
+      'backgroundColor': Color(0xFFFFD54F),
     },
   ];
 
@@ -92,7 +99,6 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
                     color: banner['backgroundColor'] as Color,
                     child: Stack(
                       children: [
-                        // Right-side Product Image
                         Positioned(
                           right: -10,
                           top: 0,
@@ -113,22 +119,20 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
                             errorBuilder: (context, error, stackTrace) =>
                                 Center(
                                   child: Icon(
-                                    Icons.headphones,
+                                    Icons.checkroom,
                                     size: 90.sp,
                                     color: Colors.black,
                                   ),
                                 ),
                           ),
                         ),
-                        // Left-side Text & CTA Button
                         Padding(
-                          padding: EdgeInsets.only(
-                            left: 18.0.w,
-                            right: 12.0.w,
-                            top: 12.0.h,
-                            bottom: 12.0.h,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 18.w,
+                            vertical: 12.h,
                           ),
-                          child: Center(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
                             child: SingleChildScrollView(
                               physics: const NeverScrollableScrollPhysics(),
                               child: Column(
@@ -156,7 +160,16 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
                                   ),
                                   SizedBox(height: 8.h),
                                   ElevatedButton(
-                                    onPressed: () {},
+                                    onPressed: () => Navigator.pushNamed(
+                                      context,
+                                      RouteName.productsScreen,
+                                      arguments: {
+                                        'categoryId':
+                                            banner['categoryId'] as String,
+                                        'categoryName':
+                                            banner['categoryName'] as String,
+                                      },
+                                    ),
                                     style: ElevatedButton.styleFrom(
                                       backgroundColor: Colors.black,
                                       foregroundColor: Colors.white,
@@ -193,7 +206,6 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
                 );
               },
             ),
-            // Pagination Dots Indicator at bottom center
             Positioned(
               bottom: 10.h,
               left: 0,
@@ -205,7 +217,7 @@ class _HomeBannerSliderState extends State<HomeBannerSlider> {
                   (index) => AnimatedContainer(
                     duration: const Duration(milliseconds: 300),
                     margin: EdgeInsets.symmetric(horizontal: 4.w),
-                    width: _currentIndex == index ? 8 : 8,
+                    width: 8,
                     height: 8,
                     decoration: BoxDecoration(
                       color: _currentIndex == index

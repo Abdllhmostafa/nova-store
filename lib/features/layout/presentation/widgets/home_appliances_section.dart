@@ -1,73 +1,33 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/routes/route_name.dart';
+import 'package:nova_store/core/utils/price_formatter.dart';
 import 'package:nova_store/features/layout/domain/entity/products_entity.dart';
 import 'package:nova_store/features/layout/presentation/manager/home_cubit.dart';
 import 'package:nova_store/features/layout/presentation/manager/home_state.dart';
-import 'package:nova_store/features/wish_list/presentation/widgets/wish_list_button.dart';
 import 'package:nova_store/features/layout/presentation/widgets/nova_loading_widget.dart';
+import 'package:nova_store/features/wish_list/presentation/widgets/wish_list_button.dart';
 
-class HomeAppliancesSection extends StatefulWidget {
+class HomeAppliancesSection extends StatelessWidget {
   const HomeAppliancesSection({super.key});
-
-  @override
-  State<HomeAppliancesSection> createState() => _HomeAppliancesSectionState();
-}
-
-class _HomeAppliancesSectionState extends State<HomeAppliancesSection> {
-  final Set<String> _favoriteProductIds = {};
-
-  final List<Map<String, dynamic>> _fallbackAppliances = [
-    {
-      'id': 'appliance_1',
-      'title': 'Front Load Washing Machine',
-      'imageUrl':
-          'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600&q=80',
-      'price': 12500,
-    },
-    {
-      'id': 'appliance_2',
-      'title': 'Stainless Steel Gas Cooktop',
-      'imageUrl':
-          'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600&q=80',
-      'price': 8900,
-    },
-    {
-      'id': 'appliance_3',
-      'title': 'Steam Iron with Nonstick Soleplate',
-      'imageUrl':
-          'https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=600&q=80',
-      'price': 950,
-    },
-    {
-      'id': 'appliance_4',
-      'title': 'Smart Microwave Oven',
-      'imageUrl':
-          'https://images.unsplash.com/photo-1585659722983-3a675dabf23d?w=600&q=80',
-      'price': 4200,
-    },
-  ];
 
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<HomeCubit, HomeState>(
       builder: (context, state) {
-        List<ProductEntity> products = [];
-        bool isLoading = state is HomeLoadingState;
-
-        if (state is HomeSuccessState) {
-          products = state.products;
-        }
+        final isLoading = state is HomeLoadingState;
+        final products = state is HomeSuccessState
+            ? state.products
+            : const <ProductEntity>[];
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Section Header: "Home Appliance"
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
               child: Text(
-                "Home Appliance",
+                'Featured Styles',
                 style: TextStyle(
                   color: Colors.black,
                   fontSize: 18.sp,
@@ -76,15 +36,17 @@ class _HomeAppliancesSectionState extends State<HomeAppliancesSection> {
               ),
             ),
             SizedBox(height: 14.h),
-
-            // Horizontal List of Product Cards
             SizedBox(
-              height: 175.h,
+              height: 185.h,
               child: isLoading
                   ? _buildLoadingList()
                   : products.isNotEmpty
-                  ? _buildProductsList(products)
-                  : _buildFallbackList(),
+                  ? _buildProductsList(context, products)
+                  : state is HomeErrorState
+                  ? _buildErrorState(context, state.message)
+                  : const Center(
+                      child: Text('No products available right now'),
+                    ),
             ),
           ],
         );
@@ -92,7 +54,38 @@ class _HomeAppliancesSectionState extends State<HomeAppliancesSection> {
     );
   }
 
-  Widget _buildProductsList(List<ProductEntity> products) {
+  Widget _buildErrorState(BuildContext context, String message) {
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 24.w),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              message,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+              textAlign: TextAlign.center,
+            ),
+            SizedBox(height: 8.h),
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.black,
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () => context.read<HomeCubit>().getProducts(),
+              child: const Text('Retry'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProductsList(
+    BuildContext context,
+    List<ProductEntity> products,
+  ) {
     return ListView.separated(
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       scrollDirection: Axis.horizontal,
@@ -124,7 +117,6 @@ class _HomeAppliancesSectionState extends State<HomeAppliancesSection> {
               ),
               child: Stack(
                 children: [
-                  // Product Cover Image
                   Positioned.fill(
                     child: Image.network(
                       product.imageCover,
@@ -145,8 +137,6 @@ class _HomeAppliancesSectionState extends State<HomeAppliancesSection> {
                       ),
                     ),
                   ),
-
-                  // Gradient Overlay for Title and Price Readability
                   Positioned(
                     left: 0,
                     right: 0,
@@ -181,20 +171,33 @@ class _HomeAppliancesSectionState extends State<HomeAppliancesSection> {
                             ),
                           ),
                           SizedBox(height: 2.h),
-                          Text(
-                            "${product.price} EGP",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 11.sp,
-                              fontWeight: FontWeight.w600,
-                            ),
+                          Row(
+                            children: [
+                              Text(
+                                PriceFormatter.egp(product.price),
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 11.sp,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              if (product.hasDiscount) ...[
+                                SizedBox(width: 4.w),
+                                Text(
+                                  PriceFormatter.egpValue(product.oldPrice!),
+                                  style: TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 10.sp,
+                                    decoration: TextDecoration.lineThrough,
+                                  ),
+                                ),
+                              ],
+                            ],
                           ),
                         ],
                       ),
                     ),
                   ),
-
-                  // Favorite Heart Button in Top Right
                   Positioned(
                     top: 8,
                     right: 8,
@@ -216,96 +219,6 @@ class _HomeAppliancesSectionState extends State<HomeAppliancesSection> {
                   ),
                 ],
               ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildFallbackList() {
-    return ListView.separated(
-      padding: EdgeInsets.symmetric(horizontal: 16.w),
-      scrollDirection: Axis.horizontal,
-      itemCount: _fallbackAppliances.length,
-      separatorBuilder: (context, index) => SizedBox(width: 14.w),
-      itemBuilder: (context, index) {
-        final item = _fallbackAppliances[index];
-        final id = item['id'] as String;
-        final bool isFav = _favoriteProductIds.contains(id);
-
-        return ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: Container(
-            width: 155.w,
-            decoration: BoxDecoration(
-              color: Colors.grey.shade100,
-              borderRadius: BorderRadius.circular(16.r),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.04),
-                  blurRadius: 8,
-                  offset: const Offset(0, 3),
-                ),
-              ],
-            ),
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: Image.network(
-                    item['imageUrl'] as String,
-                    fit: BoxFit.cover,
-                    loadingBuilder: (context, child, loadingProgress) {
-                      if (loadingProgress == null) return child;
-                      return const Center(
-                        child: NovaLoadingWidget(height: 16, useBadge: true),
-                      );
-                    },
-                    errorBuilder: (context, error, stackTrace) => Container(
-                      color: Colors.grey.shade200,
-                      child: const Icon(
-                        Icons.kitchen,
-                        color: Colors.black,
-                        size: 48,
-                      ),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  top: 8,
-                  right: 8,
-                  child: GestureDetector(
-                    onTap: () {
-                      setState(() {
-                        if (isFav) {
-                          _favoriteProductIds.remove(id);
-                        } else {
-                          _favoriteProductIds.add(id);
-                        }
-                      });
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.9),
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.12),
-                            blurRadius: 4,
-                            offset: const Offset(0, 1),
-                          ),
-                        ],
-                      ),
-                      child: Icon(
-                        isFav ? Icons.favorite : Icons.favorite_border_rounded,
-                        size: 18,
-                        color: isFav ? Colors.red : Colors.black,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
             ),
           ),
         );

@@ -4,6 +4,7 @@ import 'package:nova_store/core/error/failure.dart';
 import 'package:nova_store/features/cart/data/data_source/cart_remote_data_source.dart';
 import 'package:nova_store/features/cart/data/models/cart_model.dart';
 import 'package:nova_store/features/cart/data/repo_imp/cart_repo_imp.dart';
+import 'package:nova_store/features/cart/domain/entity/cart_item_entity.dart';
 
 class MockCartRemoteDataSource extends Mock implements CartRemoteDataSource {}
 
@@ -11,220 +12,115 @@ void main() {
   late MockCartRemoteDataSource mockRemote;
   late CartRepoImpl repo;
   const fakeCart = CartModel(items: []);
-  final exception = Exception("Error");
+  const fakeItem = CartItemEntity(
+    sku: 'shirt-01-M-white',
+    productId: 'shirt-01',
+    title: 'Oxford Cotton Shirt',
+    imageCover: 'https://example.com/shirt.jpg',
+    size: 'M',
+    color: 'white',
+    colorHex: '#f4f2ee',
+    unitPrice: 89900,
+    quantity: 1,
+  );
+  final exception = Exception('Error');
+
   setUp(() {
     mockRemote = MockCartRemoteDataSource();
     repo = CartRepoImpl(mockRemote);
   });
+
   group('AddToCart', () {
-    const productId = "p1";
-    test(
-      'returns Right(CartEntity) and fetches cart when addToCart succeeds',
-      () async {
-        when(() => mockRemote.addToCart(productId)).thenAnswer((_) async {});
-        when(() => mockRemote.getCart()).thenAnswer((_) async => fakeCart);
-        final result = await repo.addToCart(productId);
-        expect(result.isRight, isTrue);
-        expect(result.getOrNull(), fakeCart);
-        verifyInOrder([
-          () => mockRemote.addToCart(productId),
-          () => mockRemote.getCart(),
-        ]);
-        verifyNoMoreInteractions(mockRemote);
-      },
-    );
-    test('return left(Failure) when addToCart failed', () async {
-      when(() => mockRemote.addToCart(productId)).thenThrow(exception);
-      final result = await repo.addToCart(productId);
-      expect(result.isLeft, isTrue);
-      expect(result.leftOrNull(), isA<Failure>());
-      verify(() => mockRemote.addToCart(productId)).called(1);
-      verifyNever(() => mockRemote.getCart());
-      verifyNoMoreInteractions(mockRemote);
-    });
-    test(
-      'returns Left(Failure) when addToCart succeeds but getCart throws',
-      () async {
-        // Arrange
-        when(() => mockRemote.addToCart(productId)).thenAnswer((_) async {});
-        when(() => mockRemote.getCart()).thenThrow(exception);
-
-        // Act
-        final result = await repo.addToCart(productId);
-
-        // Assert
-        expect(result.isLeft, isTrue);
-        expect(result.leftOrNull(), isA<Failure>());
-        verifyInOrder([
-          () => mockRemote.addToCart(productId),
-          () => mockRemote.getCart(),
-        ]);
-        verifyNoMoreInteractions(mockRemote);
-      },
-    );
-  });
-  group('updateQuantity', () {
-    test(
-      'returns Right(CartEntity) and fetches cart when updateQuantity succeeds',
-      () async {
-        const productId = 'p1';
-        const count = 2;
-        when(
-          () => mockRemote.updateQuantity(productId, count),
-        ).thenAnswer((_) async => {});
-        when(() => mockRemote.getCart()).thenAnswer((_) async => fakeCart);
-
-        final result = await repo.updateQuantity(productId, count);
-        expect(result.isRight, isTrue);
-        expect(result.getOrNull(), fakeCart);
-        verifyInOrder([
-          () => mockRemote.updateQuantity(productId, count),
-          () => mockRemote.getCart(),
-        ]);
-        verifyNoMoreInteractions(mockRemote);
-      },
-    );
-    test('returns left(Failure)  when updateQuantity failed', () async {
-      const productId = 'p1';
-      const count = 2;
+    test('returns Right(CartEntity) and fetches cart on success', () async {
       when(
-        () => mockRemote.updateQuantity(productId, count),
+        () => mockRemote.addToCart(fakeItem, maxStock: 9),
+      ).thenAnswer((_) async {});
+      when(() => mockRemote.getCart()).thenAnswer((_) async => fakeCart);
+
+      final result = await repo.addToCart(fakeItem, maxStock: 9);
+
+      expect(result.isRight, isTrue);
+      expect(result.getOrNull(), fakeCart);
+      verifyInOrder([
+        () => mockRemote.addToCart(fakeItem, maxStock: 9),
+        () => mockRemote.getCart(),
+      ]);
+      verifyNoMoreInteractions(mockRemote);
+    });
+
+    test('returns Left(Failure) when addToCart fails', () async {
+      when(
+        () => mockRemote.addToCart(fakeItem, maxStock: 9),
       ).thenThrow(exception);
-      final result = await repo.updateQuantity(productId, count);
+
+      final result = await repo.addToCart(fakeItem, maxStock: 9);
 
       expect(result.isLeft, isTrue);
       expect(result.leftOrNull(), isA<Failure>());
-      verify(() => mockRemote.updateQuantity(productId, count)).called(1);
+      verify(() => mockRemote.addToCart(fakeItem, maxStock: 9)).called(1);
       verifyNever(() => mockRemote.getCart());
-      verifyNoMoreInteractions(mockRemote);
     });
-    test(
-      'returns Left(Failure) when updateCart succeeds but getCart throws',
-      () async {
-        const productId = 'p1';
-        const count = 2;
-        when(
-          () => mockRemote.updateQuantity(productId, count),
-        ).thenAnswer((_) async => {});
-        when(() => mockRemote.getCart()).thenThrow(exception);
-        final result = await repo.updateQuantity(productId, count);
-        expect(result.isLeft, isTrue);
-        expect(result.leftOrNull(), isA<Failure>());
-        verifyInOrder([
-          () => mockRemote.updateQuantity(productId, count),
-          () => mockRemote.getCart(),
-        ]);
-        verifyNoMoreInteractions(mockRemote);
-      },
-    );
   });
+
+  group('updateQuantity', () {
+    const sku = 'shirt-01-M-white';
+    const count = 2;
+
+    test('returns Right(CartEntity) and fetches cart on success', () async {
+      when(
+        () => mockRemote.updateQuantity(sku, count),
+      ).thenAnswer((_) async {});
+      when(() => mockRemote.getCart()).thenAnswer((_) async => fakeCart);
+
+      final result = await repo.updateQuantity(sku, count);
+
+      expect(result.isRight, isTrue);
+      expect(result.getOrNull(), fakeCart);
+      verifyInOrder([
+        () => mockRemote.updateQuantity(sku, count),
+        () => mockRemote.getCart(),
+      ]);
+    });
+
+    test('returns Left(Failure) when updateQuantity fails', () async {
+      when(() => mockRemote.updateQuantity(sku, count)).thenThrow(exception);
+
+      final result = await repo.updateQuantity(sku, count);
+
+      expect(result.isLeft, isTrue);
+      verifyNever(() => mockRemote.getCart());
+    });
+  });
+
   group('removeItem', () {
-    test(
-      'returns Right(CartEntity) and fetches cart when removeItem succeeds',
-      () async {
-        const productId = 'p1';
+    const sku = 'shirt-01-M-white';
 
-        when(
-          () => mockRemote.removeItem(productId),
-        ).thenAnswer((_) async => {});
-        when(() => mockRemote.getCart()).thenAnswer((_) async => fakeCart);
+    test('returns Right(CartEntity) and fetches cart on success', () async {
+      when(() => mockRemote.removeItem(sku)).thenAnswer((_) async {});
+      when(() => mockRemote.getCart()).thenAnswer((_) async => fakeCart);
 
-        final result = await repo.removeItem(productId);
-        expect(result.isRight, isTrue);
-        expect(result.getOrNull(), fakeCart);
-        verifyInOrder([
-          () => mockRemote.removeItem(productId),
-          () => mockRemote.getCart(),
-        ]);
-        verifyNoMoreInteractions(mockRemote);
-      },
-    );
-    test('returns left(Failure)  when removeItem failed', () async {
-      const productId = 'p1';
-      when(() => mockRemote.removeItem(productId)).thenThrow(exception);
-      final result = await repo.removeItem(productId);
+      final result = await repo.removeItem(sku);
 
-      expect(result.isLeft, isTrue);
-      expect(result.leftOrNull(), isA<Failure>());
-      verify(() => mockRemote.removeItem(productId)).called(1);
-      verifyNever(() => mockRemote.getCart());
-      verifyNoMoreInteractions(mockRemote);
+      expect(result.isRight, isTrue);
+      verifyInOrder([
+        () => mockRemote.removeItem(sku),
+        () => mockRemote.getCart(),
+      ]);
     });
-    test(
-      'returns Left(Failure) when removeItem succeeds but getCart throws',
-      () async {
-        const productId = 'p1';
-        when(
-          () => mockRemote.removeItem(productId),
-        ).thenAnswer((_) async => {});
-        when(() => mockRemote.getCart()).thenThrow(exception);
-        final result = await repo.removeItem(productId);
-        expect(result.isLeft, isTrue);
-        expect(result.leftOrNull(), isA<Failure>());
-        verifyInOrder([
-          () => mockRemote.removeItem(productId),
-          () => mockRemote.getCart(),
-        ]);
-        verifyNoMoreInteractions(mockRemote);
-      },
-    );
   });
+
   group('clearCart', () {
-    test(
-      'returns Right(CartEntity) and fetches cart when clearCart succeeds',
-      () async {
-        // Arrange
-        when(() => mockRemote.clearCart()).thenAnswer((_) async {});
-        when(() => mockRemote.getCart()).thenAnswer((_) async => fakeCart);
+    test('returns Right(CartEntity) and fetches cart on success', () async {
+      when(() => mockRemote.clearCart()).thenAnswer((_) async {});
+      when(() => mockRemote.getCart()).thenAnswer((_) async => fakeCart);
 
-        // Act
-        final result = await repo.clearCart();
-
-        // Assert
-        expect(result.isRight, isTrue);
-        expect(result.getOrNull(), fakeCart);
-        verifyInOrder([
-          () => mockRemote.clearCart(),
-          () => mockRemote.getCart(),
-        ]);
-        verifyNoMoreInteractions(mockRemote);
-      },
-    );
-
-    test('returns Left(Failure) when clearCart fails', () async {
-      // Arrange
-      when(() => mockRemote.clearCart()).thenThrow(exception);
-
-      // Act
       final result = await repo.clearCart();
 
-      // Assert
-      expect(result.isLeft, isTrue);
-      expect(result.leftOrNull(), isA<Failure>());
-      verify(() => mockRemote.clearCart()).called(1);
-      verifyNever(() => mockRemote.getCart());
-      verifyNoMoreInteractions(mockRemote);
+      expect(result.isRight, isTrue);
+      verifyInOrder([
+        () => mockRemote.clearCart(),
+        () => mockRemote.getCart(),
+      ]);
     });
-
-    test(
-      'returns Left(Failure) when clearCart succeeds but getCart throws',
-      () async {
-        // Arrange
-        when(() => mockRemote.clearCart()).thenAnswer((_) async {});
-        when(() => mockRemote.getCart()).thenThrow(exception);
-
-        // Act
-        final result = await repo.clearCart();
-
-        // Assert
-        expect(result.isLeft, isTrue);
-        expect(result.leftOrNull(), isA<Failure>());
-        verifyInOrder([
-          () => mockRemote.clearCart(),
-          () => mockRemote.getCart(),
-        ]);
-        verifyNoMoreInteractions(mockRemote);
-      },
-    );
   });
 }

@@ -8,12 +8,63 @@ import 'package:nova_store/features/auth/presentation/manager/auth_state.dart';
 import 'package:nova_store/features/auth/presentation/widgets/auth_button_widget.dart';
 import 'package:nova_store/features/auth/presentation/widgets/custom_text_field.dart';
 
-class LoginScreen extends StatelessWidget {
-  LoginScreen({super.key});
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
 
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  void _showForgotPasswordDialog() {
+    final resetEmailController = TextEditingController(
+      text: _emailController.text.trim(),
+    );
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Reset Password'),
+        content: TextField(
+          controller: resetEmailController,
+          keyboardType: TextInputType.emailAddress,
+          decoration: const InputDecoration(
+            labelText: 'Email',
+            hintText: 'Enter your registered email',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.black,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () {
+              final email = resetEmailController.text.trim();
+              if (email.isEmpty || !email.contains('@')) return;
+              Navigator.pop(dialogContext);
+              context.read<AuthCubit>().sendPasswordReset(email);
+            },
+            child: const Text('Send Link'),
+          ),
+        ],
+      ),
+    ).whenComplete(resetEmailController.dispose);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +83,7 @@ class LoginScreen extends StatelessWidget {
         child: Center(
           child: SingleChildScrollView(
             child: Form(
-              key: formKey,
+              key: _formKey,
               child: BlocConsumer<AuthCubit, AuthState>(
                 listener: (context, state) {
                   if (state is SuccessState) {
@@ -42,7 +93,18 @@ class LoginScreen extends StatelessWidget {
                         backgroundColor: Colors.green,
                       ),
                     );
-                    Navigator.pop(context);
+                    if (Navigator.canPop(context)) {
+                      Navigator.pop(context);
+                    } else {
+                      Navigator.pushReplacementNamed(context, RouteName.layout);
+                    }
+                  } else if (state is PasswordResetSentState) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text(state.message),
+                        backgroundColor: Colors.green,
+                      ),
+                    );
                   } else if (state is ErrorState) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
@@ -57,19 +119,18 @@ class LoginScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       SizedBox(height: 16.h),
-
-                      // 1. Email Validation (Regex Check)
                       CustomTextField(
                         label: 'Email',
                         hint: 'Enter your email',
                         controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
                             return 'Please enter your email';
                           }
-                          bool emailValid = RegExp(
-                            r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
-                          ).hasMatch(value);
+                          final emailValid = RegExp(
+                            r"^[\w.+-]+@[\w-]+(\.[\w-]+)+$",
+                          ).hasMatch(value.trim());
                           if (!emailValid) {
                             return 'Please enter a valid email address';
                           }
@@ -77,8 +138,6 @@ class LoginScreen extends StatelessWidget {
                         },
                       ),
                       SizedBox(height: 12.h),
-
-                      // 2. Password Validation
                       CustomTextField(
                         isPassword: true,
                         label: 'Password',
@@ -94,27 +153,31 @@ class LoginScreen extends StatelessWidget {
                           return null;
                         },
                       ),
-
-                      SizedBox(height: 16.h),
-
-                      // زرار الدخول أو مؤشر التحميل
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: TextButton(
+                          onPressed: _showForgotPasswordDialog,
+                          child: const Text(
+                            'Forgot password?',
+                            style: TextStyle(color: Colors.black87),
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: 8.h),
                       state is LoadingState
                           ? const CircularProgressIndicator(color: Colors.black)
                           : AuthButtonWidget(
                               text: 'Login',
                               onPressed: () {
-                                if (formKey.currentState!.validate()) {
-                                  BlocProvider.of<AuthCubit>(context).login(
+                                if (_formKey.currentState!.validate()) {
+                                  context.read<AuthCubit>().login(
                                     _emailController.text.trim(),
-                                    _passwordController.text.trim(),
+                                    _passwordController.text,
                                   );
                                 }
                               },
                             ),
-
                       SizedBox(height: 12.h),
-
-                      // زرار الانتقال لصفحة التسجيل
                       InkWell(
                         onTap: () {
                           Navigator.pushNamed(context, RouteName.register);

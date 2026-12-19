@@ -19,7 +19,6 @@ class CartRepoImpl implements CartRepo {
     }
   }
 
-  // بننفذ التعديل وبعدين نجيب السلة من السيرفر، فالـ UI دايماً شايف الحالة الحقيقية
   Future<Either<Failure, CartEntity>> _mutate(
     Future<void> Function() action,
   ) async {
@@ -35,18 +34,18 @@ class CartRepoImpl implements CartRepo {
   Future<Either<Failure, CartEntity>> getCart() => _fetch();
 
   @override
-  Future<Either<Failure, CartEntity>> addToCart(String productId) =>
-      _mutate(() => _remote.addToCart(productId));
+  Future<Either<Failure, CartEntity>> addToCart(
+    CartItemEntity item, {
+    int? maxStock,
+  }) => _mutate(() => _remote.addToCart(item, maxStock: maxStock));
 
   @override
-  Future<Either<Failure, CartEntity>> updateQuantity(
-    String productId,
-    int count,
-  ) => _mutate(() => _remote.updateQuantity(productId, count));
+  Future<Either<Failure, CartEntity>> updateQuantity(String sku, int count) =>
+      _mutate(() => _remote.updateQuantity(sku, count));
 
   @override
-  Future<Either<Failure, CartEntity>> removeItem(String productId) =>
-      _mutate(() => _remote.removeItem(productId));
+  Future<Either<Failure, CartEntity>> removeItem(String sku) =>
+      _mutate(() => _remote.removeItem(sku));
 
   @override
   Future<Either<Failure, CartEntity>> clearCart() =>

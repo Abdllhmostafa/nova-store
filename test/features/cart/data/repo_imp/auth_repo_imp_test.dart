@@ -1,192 +1,125 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:nova_store/core/error/failure.dart';
-import 'package:nova_store/core/services/app_service.dart';
 import 'package:nova_store/features/auth/data/data_source/auth_local_data_source.dart';
-import 'package:nova_store/features/auth/data/models/login_models/login_request_model.dart';
-import 'package:nova_store/features/auth/data/models/login_models/login_response_model.dart';
-import 'package:nova_store/features/auth/data/models/register_model/register_request_model.dart';
-import 'package:nova_store/features/auth/data/models/register_model/register_response_model.dart';
+import 'package:nova_store/features/auth/data/data_source/auth_remote_data_source.dart';
 import 'package:nova_store/features/auth/data/repos_imp/auth_repo_imp.dart';
 import 'package:nova_store/features/auth/domain/entity/register_request_entity.dart';
 import 'package:nova_store/features/auth/domain/entity/user_entity.dart';
 
-class MockAppService extends Mock implements AppService {}
+class MockAuthRemoteDataSource extends Mock implements AuthRemoteDataSource {}
 
 class MockAuthLocalDataSource extends Mock implements AuthLocalDataSource {}
 
-class FakeLoginRequestModel extends Fake implements LoginRequestModel {}
-
-class FakeRegisterRequestModel extends Fake implements RegisterRequestModel {}
+class FakeRegisterRequestEntity extends Fake implements RegisterRequestEntity {}
 
 class FakeUserEntity extends Fake implements UserEntity {}
 
 void main() {
-  late MockAppService mockApiService;
-  late MockAuthLocalDataSource mockLocalDataSource;
+  late MockAuthRemoteDataSource mockRemote;
+  late MockAuthLocalDataSource mockLocal;
   late AuthRepoImpl repo;
 
   setUpAll(() {
-    registerFallbackValue(FakeLoginRequestModel());
-    registerFallbackValue(FakeRegisterRequestModel());
+    registerFallbackValue(FakeRegisterRequestEntity());
     registerFallbackValue(FakeUserEntity());
   });
 
   setUp(() {
-    mockApiService = MockAppService();
-    mockLocalDataSource = MockAuthLocalDataSource();
-    repo = AuthRepoImpl(mockApiService, mockLocalDataSource);
+    mockRemote = MockAuthRemoteDataSource();
+    mockLocal = MockAuthLocalDataSource();
+    repo = AuthRepoImpl(mockRemote, mockLocal);
 
-    when(() => mockLocalDataSource.saveToken(any())).thenAnswer((_) async {});
-    when(() => mockLocalDataSource.saveUser(any())).thenAnswer((_) async {});
+    when(() => mockLocal.saveUser(any())).thenAnswer((_) async {});
+    when(() => mockLocal.clearUser()).thenAnswer((_) async {});
   });
 
+  const tUser = UserEntity(
+    uid: 'uid_1',
+    name: 'Abdullah',
+    email: 'abdullah@example.com',
+    phone: '01000000000',
+    role: 'user',
+  );
+
   group('login', () {
-    const email = 'abdullah@example.com';
-    const password = 'Password123!';
-    const token = 'sample_jwt_token';
+    test('saves user locally and returns Right(UserEntity) on success', () async {
+      when(
+        () => mockRemote.login(
+          email: 'abdullah@example.com',
+          password: 'Password123!',
+        ),
+      ).thenAnswer((_) async => tUser);
 
-    test(
-      'saves token and user and returns Right(UserEntity) when login succeeds with token',
-      () async {
-        final fakeResponse = LoginResponseModel(
-          token: token,
-          user: null, // لو عندك UserModel، مرّره هنا لاختبار name و role
-        );
+      final result = await repo.login(
+        email: 'abdullah@example.com',
+        password: 'Password123!',
+      );
 
-        when(
-          () => mockApiService.login(any()),
-        ).thenAnswer((_) async => fakeResponse);
+      expect(result.isRight, isTrue);
+      expect(result.getOrNull(), tUser);
+      verify(() => mockLocal.saveUser(tUser)).called(1);
+    });
 
-        final result = await repo.login(email: email, password: password);
+    test('returns Left(Failure) when remote throws', () async {
+      when(
+        () => mockRemote.login(
+          email: 'abdullah@example.com',
+          password: 'Password123!',
+        ),
+      ).thenThrow(Exception('boom'));
 
-        expect(result.isRight, isTrue);
-        result.fold(
-          ifLeft: (_) => fail('Expected Right(UserEntity), got Left'),
-          ifRight: (user) {
-            expect(user.email, email);
-            expect(user.password, '');
-          },
-        );
+      final result = await repo.login(
+        email: 'abdullah@example.com',
+        password: 'Password123!',
+      );
 
-        verify(() => mockApiService.login(any())).called(1);
-        verify(() => mockLocalDataSource.saveToken(token)).called(1);
-        verify(() => mockLocalDataSource.saveUser(any())).called(1);
-      },
-    );
-
-    test(
-      'returns Left(ServerFailure) and does not save token/user when token is null or empty',
-      () async {
-        final fakeResponse = LoginResponseModel(token: '');
-
-        when(
-          () => mockApiService.login(any()),
-        ).thenAnswer((_) async => fakeResponse);
-
-        final result = await repo.login(email: email, password: password);
-
-        expect(result.isLeft, isTrue);
-        result.fold(
-          ifLeft: (failure) {
-            expect(failure, isA<ServerFailure>());
-            expect(failure.message, 'Login failed, please try again');
-          },
-          ifRight: (_) => fail('Expected Left(ServerFailure), got Right'),
-        );
-
-        verify(() => mockApiService.login(any())).called(1);
-        verifyNever(() => mockLocalDataSource.saveToken(any()));
-        verifyNever(() => mockLocalDataSource.saveUser(any()));
-      },
-    );
-
-    test(
-      'returns Left(Failure) handled by ErrorHandler when api throws an exception',
-      () async {
-        when(
-          () => mockApiService.login(any()),
-        ).thenThrow(Exception('Network error'));
-
-        final result = await repo.login(email: email, password: password);
-
-        expect(result.isLeft, isTrue);
-        result.fold(
-          ifLeft: (failure) => expect(failure, isA<Failure>()),
-          ifRight: (_) => fail('Expected Left(Failure), got Right'),
-        );
-
-        verifyNever(() => mockLocalDataSource.saveToken(any()));
-        verifyNever(() => mockLocalDataSource.saveUser(any()));
-      },
-    );
+      expect(result.isLeft, isTrue);
+      expect(result.leftOrNull(), isA<Failure>());
+      verifyNever(() => mockLocal.saveUser(any()));
+    });
   });
 
   group('register', () {
-    final registerEntity = RegisterRequestEntity(
+    const request = RegisterRequestEntity(
       name: 'Abdullah',
       email: 'abdullah@example.com',
       password: 'Password123!',
       rePassword: 'Password123!',
-      phone: 01000000000,
+      phone: '01000000000',
     );
 
-    test(
-      'saves token (when present) and user and returns Right(UserEntity) on success',
-      () async {
-        final fakeResponse = RegisterResponseModel(token: 'register_token_123');
+    test('saves user locally and returns Right(UserEntity) on success', () async {
+      when(() => mockRemote.register(request)).thenAnswer((_) async => tUser);
 
-        when(
-          () => mockApiService.register(any()),
-        ).thenAnswer((_) async => fakeResponse);
+      final result = await repo.register(request);
 
-        final result = await repo.register(registerEntity);
+      expect(result.isRight, isTrue);
+      expect(result.getOrNull(), tUser);
+      verify(() => mockLocal.saveUser(tUser)).called(1);
+    });
 
-        expect(result.isRight, isTrue);
-        result.fold(
-          ifLeft: (_) => fail('Expected Right(UserEntity), got Left'),
-          ifRight: (user) {
-            expect(user.name, 'Abdullah');
-            expect(user.email, 'abdullah@example.com');
-            expect(user.password, '');
-          },
-        );
+    test('returns Left(Failure) when remote throws', () async {
+      when(() => mockRemote.register(request)).thenThrow(Exception('failed'));
 
-        verify(() => mockApiService.register(any())).called(1);
-        verify(
-          () => mockLocalDataSource.saveToken('register_token_123'),
-        ).called(1);
-        verify(() => mockLocalDataSource.saveUser(any())).called(1);
-      },
-    );
-
-    test(
-      'does not call saveToken when token is null, still saves user and returns Right',
-      () async {
-        final fakeResponse = RegisterResponseModel(token: null);
-
-        when(
-          () => mockApiService.register(any()),
-        ).thenAnswer((_) async => fakeResponse);
-
-        final result = await repo.register(registerEntity);
-
-        expect(result.isRight, isTrue);
-        verifyNever(() => mockLocalDataSource.saveToken(any()));
-        verify(() => mockLocalDataSource.saveUser(any())).called(1);
-      },
-    );
-
-    test('returns Left(Failure) when register throws an exception', () async {
-      when(
-        () => mockApiService.register(any()),
-      ).thenThrow(Exception('Registration failed'));
-
-      final result = await repo.register(registerEntity);
+      final result = await repo.register(request);
 
       expect(result.isLeft, isTrue);
-      verifyNever(() => mockLocalDataSource.saveToken(any()));
-      verifyNever(() => mockLocalDataSource.saveUser(any()));
+      verifyNever(() => mockLocal.saveUser(any()));
+    });
+  });
+
+  group('logout', () {
+    test('signs out remotely and clears local user cache', () async {
+      when(() => mockRemote.logout()).thenAnswer((_) async {});
+
+      final result = await repo.logout();
+
+      expect(result.isRight, isTrue);
+      verifyInOrder([
+        () => mockRemote.logout(),
+        () => mockLocal.clearUser(),
+      ]);
     });
   });
 }
