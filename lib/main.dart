@@ -1,10 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/di/injection.dart';
+import 'package:nova_store/core/network/session_expiry_notifier.dart';
 import 'package:nova_store/core/routes/app_routers.dart';
 import 'package:nova_store/core/routes/route_name.dart';
-import 'package:nova_store/features/auth/presentation/manager/Auth_cubit.dart';
+import 'package:nova_store/features/auth/presentation/manager/auth_cubit.dart';
 import 'package:nova_store/features/cart/presentation/manager/cart_cubit.dart';
 import 'package:nova_store/features/layout/presentation/manager/categories_cubit.dart';
 import 'package:nova_store/features/layout/presentation/manager/home_cubit.dart';
@@ -16,13 +19,53 @@ void main() {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final appRouters = AppRouters();
+  State<MyApp> createState() => _MyAppState();
+}
 
+class _MyAppState extends State<MyApp> {
+  final AppRouters _appRouters = AppRouters();
+  StreamSubscription<void>? _sessionExpiredSubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    _sessionExpiredSubscription = getIt<SessionExpiryNotifier>()
+        .onSessionExpired
+        .listen((_) {
+          _handleSessionExpired();
+        });
+  }
+
+  void _handleSessionExpired() {
+    final navigator = AppRouters.navigatorKey.currentState;
+    final context = AppRouters.navigatorKey.currentContext;
+    if (navigator == null) return;
+
+    if (context != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Session expired. Please sign in again — your cart is saved.',
+          ),
+        ),
+      );
+    }
+
+    navigator.pushNamedAndRemoveUntil(RouteName.login, (route) => false);
+  }
+
+  @override
+  void dispose() {
+    _sessionExpiredSubscription?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => getIt<AuthCubit>()),
@@ -39,6 +82,7 @@ class MyApp extends StatelessWidget {
         splitScreenMode: true,
         builder: (context, child) {
           return MaterialApp(
+            navigatorKey: AppRouters.navigatorKey,
             theme: ThemeData(
               scaffoldBackgroundColor: const Color(0xffc6c7c7),
               appBarTheme: AppBarTheme(
@@ -55,7 +99,7 @@ class MyApp extends StatelessWidget {
             ),
             debugShowCheckedModeBanner: false,
             initialRoute: RouteName.layout,
-            onGenerateRoute: appRouters.generateRoute,
+            onGenerateRoute: _appRouters.generateRoute,
           );
         },
       ),
