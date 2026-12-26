@@ -6,6 +6,7 @@ import 'package:nova_store/core/constants/app_assets.dart';
 import 'package:nova_store/core/di/injection.dart';
 import 'package:nova_store/core/routes/route_name.dart';
 import 'package:nova_store/core/theme/theme.dart';
+import 'package:nova_store/core/widgets/nova_logo.dart';
 import 'package:nova_store/features/auth/domain/repos/auth_repo.dart';
 import 'package:nova_store/features/auth/presentation/manager/auth_cubit.dart';
 import 'package:nova_store/features/layout/presentation/manager/categories_cubit.dart';
@@ -64,21 +65,7 @@ class _LayoutScreenState extends State<LayoutScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Hero(
-          tag: 'nova_wordmark',
-          createRectTween: (begin, end) => RectTween(begin: begin, end: end),
-          child: SizedBox(
-            height: 24,
-            width: 24 * (745 / 95),
-            child: Image.asset(
-              AppAssets.novaLogoBannerTransparent,
-              fit: BoxFit.contain,
-              color: scheme.onSurface,
-              gaplessPlayback: true,
-              filterQuality: FilterQuality.high,
-            ),
-          ),
-        ),
+        title: const NovaLogo(height: NovaLogo.headerHeight),
         centerTitle: true,
         actions: [
           IconButton(

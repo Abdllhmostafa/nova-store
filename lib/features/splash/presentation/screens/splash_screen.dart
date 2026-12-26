@@ -1,68 +1,88 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:nova_store/core/constants/app_assets.dart';
 import 'package:nova_store/core/routes/route_name.dart';
-import 'package:nova_store/core/theme/theme.dart';
+import 'package:nova_store/core/widgets/nova_logo.dart';
+import 'package:nova_store/features/layout/presentation/manager/categories_cubit.dart';
+import 'package:nova_store/features/layout/presentation/manager/categories_state.dart';
+import 'package:nova_store/features/layout/presentation/manager/home_cubit.dart';
+import 'package:nova_store/features/layout/presentation/manager/home_state.dart';
 import 'package:nova_store/features/layout/presentation/screens/layout_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
-  static const String wordmarkHeroTag = 'nova_wordmark';
-  static const double wordmarkAspectRatio = 745 / 95;
-  static const double _splashWordmarkHeight = 36;
-  static const Duration _transitionDuration = Duration(milliseconds: 600);
+  static const Duration holdDuration = Duration(milliseconds: 1000);
+  static const Duration transitionDuration = Duration(milliseconds: 2200);
+  static const double indicatorSize = 22;
+  static const double indicatorBottomPadding = 48;
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late final Animation<double> _fadeAnimation;
-  late final Animation<double> _scaleAnimation;
+class _SplashScreenState extends State<SplashScreen> {
   Timer? _timer;
+  bool _holdDone = false;
   bool _navigated = false;
+  late final bool _startedReady;
+
+  bool _isReady(CategoriesState categories, HomeState home) {
+    final categoriesSettled =
+        categories is CategoriesSuccessState ||
+        categories is CategoriesErrorState;
+    final homeSettled = home is HomeSuccessState || home is HomeErrorState;
+    return categoriesSettled && homeSettled;
+  }
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 900),
+    // Touch both cubits immediately so lazy providers start loading on frame 0.
+    final categoriesState = context.read<CategoriesCubit>().state;
+    final homeState = context.read<HomeCubit>().state;
+    _startedReady = _isReady(categoriesState, homeState);
+
+    _timer = Timer(SplashScreen.holdDuration, () {
+      _holdDone = true;
+      _tryNavigate();
+    });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    precacheImage(
+      const AssetImage(AppAssets.novaLogoBannerTransparent),
+      context,
     );
+  }
 
-    _fadeAnimation = CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOut,
-    );
+  void _tryNavigate() {
+    if (!mounted || _navigated || !_holdDone) return;
+    final categoriesState = context.read<CategoriesCubit>().state;
+    final homeState = context.read<HomeCubit>().state;
+    if (!_isReady(categoriesState, homeState)) return;
 
-    _scaleAnimation = Tween<double>(begin: 0.94, end: 1.0).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
-    );
-
-    _controller.forward();
-
-    _timer = Timer(const Duration(milliseconds: 1400), _goToHome);
+    setState(() => _navigated = true);
+    _goToHome();
   }
 
   void _goToHome() {
-    if (!mounted || _navigated) return;
-    _navigated = true;
-
     Navigator.of(context).pushReplacement(
       PageRouteBuilder<void>(
         settings: const RouteSettings(name: RouteName.layout),
-        transitionDuration: SplashScreen._transitionDuration,
-        reverseTransitionDuration: SplashScreen._transitionDuration,
+        transitionDuration: SplashScreen.transitionDuration,
+        reverseTransitionDuration: SplashScreen.transitionDuration,
         pageBuilder: (context, animation, secondaryAnimation) =>
             const LayoutScreen(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           final curved = CurvedAnimation(
             parent: animation,
-            curve: Curves.easeInOutCubic,
+            curve: NovaLogo.heroCurve,
           );
           return FadeTransition(opacity: curved, child: child);
         },
@@ -73,62 +93,53 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void dispose() {
     _timer?.cancel();
-    _controller.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    const width =
-        SplashScreen._splashWordmarkHeight * SplashScreen.wordmarkAspectRatio;
+    final showIndicator = !_navigated && !_startedReady;
+    final theme = Theme.of(context);
 
-    return Scaffold(
-      backgroundColor: AppColors.white,
-      body: Center(
-        child: FadeTransition(
-          opacity: _fadeAnimation,
-          child: ScaleTransition(
-            scale: _scaleAnimation,
-            child: Hero(
-              tag: SplashScreen.wordmarkHeroTag,
-              createRectTween: (begin, end) =>
-                  RectTween(begin: begin, end: end),
-              flightShuttleBuilder: (
-                flightContext,
-                animation,
-                flightDirection,
-                fromHeroContext,
-                toHeroContext,
-              ) {
-                final targetColor =
-                    Theme.of(toHeroContext).colorScheme.onSurface;
-                return AnimatedBuilder(
-                  animation: animation,
-                  builder: (context, _) {
-                    final t = Curves.easeInOutCubic.transform(animation.value);
-                    return Image.asset(
-                      AppAssets.novaLogoBannerTransparent,
-                      fit: BoxFit.contain,
-                      color: Color.lerp(AppColors.ink, targetColor, t),
-                      gaplessPlayback: true,
-                      filterQuality: FilterQuality.high,
-                    );
-                  },
-                );
-              },
-              child: SizedBox(
-                width: width,
-                height: SplashScreen._splashWordmarkHeight,
-                child: Image.asset(
-                  AppAssets.novaLogoBannerTransparent,
-                  fit: BoxFit.contain,
-                  color: AppColors.ink,
-                  gaplessPlayback: true,
-                  filterQuality: FilterQuality.high,
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<CategoriesCubit, CategoriesState>(
+          listener: (_, _) => _tryNavigate(),
+        ),
+        BlocListener<HomeCubit, HomeState>(listener: (_, _) => _tryNavigate()),
+      ],
+      child: Scaffold(
+        backgroundColor: theme.colorScheme.surface,
+        body: Stack(
+          alignment: Alignment.center,
+          children: [
+            const Center(child: NovaLogo(height: NovaLogo.splashHeight)),
+            SizedBox(height: 100.h),
+            if (showIndicator)
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                      bottom: SplashScreen.indicatorBottomPadding,
+                    ),
+                    child: Center(
+                      child: SizedBox(
+                        width: SplashScreen.indicatorSize,
+                        height: SplashScreen.indicatorSize,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
+          ],
         ),
       ),
     );
