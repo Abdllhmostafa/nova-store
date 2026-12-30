@@ -41,10 +41,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
   void _confirmOrder() {
     if (!_formKey.currentState!.validate()) return;
+    final cartState = context.read<CartCubit>().state;
+    final expectedTotal = cartState is CartSuccessState
+        ? cartState.cart.totalPrice
+        : null;
+    if (expectedTotal == null) return;
     FocusScope.of(context).unfocus();
     context.read<CheckoutCubit>().placeOrder(
       deliveryAddress: _addressController.text.trim(),
       phone: _phoneController.text.trim(),
+      expectedTotal: expectedTotal,
     );
   }
 
@@ -66,10 +72,23 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               arguments: checkoutState.result,
             );
           } else if (checkoutState is CheckoutErrorState) {
+            context.read<CartCubit>().getCart();
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(checkoutState.message),
+                content: Text(
+                  checkoutState.isNetworkError
+                      ? 'We could not confirm your order. Check My Orders before trying again.'
+                      : checkoutState.message,
+                ),
                 backgroundColor: scheme.error,
+                action: checkoutState.isNetworkError
+                    ? SnackBarAction(
+                        label: 'My Orders',
+                        textColor: scheme.onError,
+                        onPressed: () =>
+                            Navigator.pushNamed(context, RouteName.orders),
+                      )
+                    : null,
               ),
             );
           } else if (checkoutState is CheckoutUnauthorizedState) {

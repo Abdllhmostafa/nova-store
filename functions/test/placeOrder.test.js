@@ -115,6 +115,7 @@ const VALID_INPUT = {
   deliveryAddress: '12 Tahrir Square, Cairo',
   phone: '01012345678',
   paymentMethod: 'cod',
+  requestId: 'req_test_0001',
 };
 
 const FAKE_TIMESTAMP = { _sentinel: 'serverTimestamp' };
@@ -252,7 +253,7 @@ describe('placeOrder Cloud Function', () => {
 
     const result = await executePlaceOrder({
       auth: { uid: 'alice' },
-      data: VALID_INPUT,
+      data: { ...VALID_INPUT, expectedTotal: 310000 },
       db,
       serverTimestamp: () => FAKE_TIMESTAMP,
     });
@@ -262,7 +263,7 @@ describe('placeOrder Cloud Function', () => {
 
     // Server total uses NEW product price: 2 * 95000 + 1 * 120000 = 310000.
     assert.equal(result.total, 310000);
-    assert.equal(result.orderId, 'order-1');
+    assert.equal(result.orderId, VALID_INPUT.requestId);
 
     // Exactly one order written with exact required fields.
     const orderKeys = [...db.store.keys()].filter((k) => k.startsWith('orders/'));
@@ -354,6 +355,129 @@ describe('placeOrder Cloud Function', () => {
     assert.equal(jacket.quantity, 0);
     assert.equal(jacket.sold, 2);
     assert.equal(Number.isNaN(jacket.sold), false);
+  });
+
+  it('returns the existing order on retry with same requestId even after cart is empty', async () => {
+    const db = createMockDb({
+      'products/shirt-01': {
+        title: 'Oxford Cotton Shirt',
+        price: 89900,
+        isActive: true,
+        quantity: 5,
+        sold: 0,
+        variants: [{ sku: 'shirt-01-M-white', size: 'M', color: 'white', stock: 5 }],
+      },
+      'users/alice/cart/shirt-01-M-white': {
+        sku: 'shirt-01-M-white',
+        productId: 'shirt-01',
+        unitPrice: 89900,
+        quantity: 2,
+      },
+    });
+
+    const first = await executePlaceOrder({
+      auth: { uid: 'alice' },
+      data: { ...VALID_INPUT, requestId: 'req_retry_0001' },
+      db,
+      serverTimestamp: () => FAKE_TIMESTAMP,
+    });
+    const second = await executePlaceOrder({
+      auth: { uid: 'alice' },
+      data: { ...VALID_INPUT, requestId: 'req_retry_0001' },
+      db,
+      serverTimestamp: () => FAKE_TIMESTAMP,
+    });
+
+    assert.equal(first.orderId, 'req_retry_0001');
+    assert.equal(second.orderId, 'req_retry_0001');
+    assert.equal(second.total, first.total);
+    assert.equal(second.duplicate, true);
+    assert.equal(
+      [...db.store.keys()].filter((k) => k.startsWith('orders/')).length,
+      1,
+    );
+    assert.equal(db.store.get('products/shirt-01').variants[0].stock, 3);
+    assert.equal(db.store.get('products/shirt-01').quantity, 3);
+    assert.equal(db.store.get('products/shirt-01').sold, 2);
+  });
+
+  it('rejects when expectedTotal does not match server total without writing anything', async () => {
+    const db = createMockDb({
+      'products/shirt-01': {
+        title: 'Oxford Cotton Shirt',
+        price: 95000,
+        isActive: true,
+        quantity: 5,
+        sold: 0,
+        variants: [{ sku: 'shirt-01-M-white', size: 'M', color: 'white', stock: 5 }],
+      },
+      'users/alice/cart/shirt-01-M-white': {
+        sku: 'shirt-01-M-white',
+        productId: 'shirt-01',
+        unitPrice: 89900,
+        quantity: 2,
+      },
+    });
+
+    await assert.rejects(
+      () =>
+        executePlaceOrder({
+          auth: { uid: 'alice' },
+          data: {
+            ...VALID_INPUT,
+            requestId: 'req_price_0001',
+            expectedTotal: 179800,
+          },
+          db,
+        }),
+      (err) => {
+        assert.equal(err.code, 'failed-precondition');
+        assert.equal(err.details.code, ERROR_CODES.PRICE_CHANGED);
+        assert.equal(err.details.previousTotal, 179800);
+        assert.equal(err.details.total, 190000);
+        return true;
+      },
+    );
+
+    assert.equal(
+      [...db.store.keys()].filter((k) => k.startsWith('orders/')).length,
+      0,
+    );
+    assert.equal(db.store.get('products/shirt-01').variants[0].stock, 5);
+    assert.ok(db.store.has('users/alice/cart/shirt-01-M-white'));
+  });
+
+  it('succeeds when expectedTotal matches server total', async () => {
+    const db = createMockDb({
+      'products/shirt-01': {
+        title: 'Oxford Cotton Shirt',
+        price: 89900,
+        isActive: true,
+        quantity: 5,
+        sold: 0,
+        variants: [{ sku: 'shirt-01-M-white', size: 'M', color: 'white', stock: 5 }],
+      },
+      'users/alice/cart/shirt-01-M-white': {
+        sku: 'shirt-01-M-white',
+        productId: 'shirt-01',
+        unitPrice: 89900,
+        quantity: 2,
+      },
+    });
+
+    const result = await executePlaceOrder({
+      auth: { uid: 'alice' },
+      data: {
+        ...VALID_INPUT,
+        requestId: 'req_match_0001',
+        expectedTotal: 179800,
+      },
+      db,
+      serverTimestamp: () => FAKE_TIMESTAMP,
+    });
+
+    assert.equal(result.orderId, 'req_match_0001');
+    assert.equal(result.total, 179800);
   });
 
   it('rejects missing or inactive products', async () => {

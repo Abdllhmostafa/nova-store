@@ -13,7 +13,8 @@ class CheckoutSuccessState extends CheckoutState {
 
 class CheckoutErrorState extends CheckoutState {
   final String message;
-  CheckoutErrorState(this.message);
+  final bool isNetworkError;
+  CheckoutErrorState(this.message, {this.isNetworkError = false});
 }
 
 class CheckoutUnauthorizedState extends CheckoutState {}

@@ -43,6 +43,7 @@ void main() {
     await cubit.placeOrder(
       deliveryAddress: ' 12 Tahrir Square ',
       phone: ' 01012345678 ',
+      expectedTotal: 89900,
     );
     await Future<void>.delayed(Duration.zero);
     await sub.cancel();
@@ -56,6 +57,39 @@ void main() {
     expect(captured?.deliveryAddress, '12 Tahrir Square');
     expect(captured?.phone, '01012345678');
     expect(captured?.paymentMethod, 'cod');
+    expect(captured?.expectedTotal, 89900);
+    expect(captured?.requestId, matches(RegExp(r'^[A-Za-z0-9_-]{8,64}$')));
+  });
+
+  test('reuses the same requestId across retry calls on the same cubit', () async {
+    final ids = <String>[];
+    when(() => mockPlaceOrder(any())).thenAnswer((inv) async {
+      final req = inv.positionalArguments.first as PlaceOrderRequest;
+      ids.add(req.requestId);
+      return Left(NetworkFailure());
+    });
+
+    await cubit.placeOrder(
+      deliveryAddress: '12 Tahrir Square',
+      phone: '01012345678',
+      expectedTotal: 89900,
+    );
+    await cubit.placeOrder(
+      deliveryAddress: '12 Tahrir Square',
+      phone: '01012345678',
+      expectedTotal: 89900,
+    );
+
+    expect(ids.length, 2);
+    expect(ids[0], ids[1]);
+    expect(
+      cubit.state,
+      isA<CheckoutErrorState>().having(
+        (s) => s.isNetworkError,
+        'isNetworkError',
+        isTrue,
+      ),
+    );
   });
 
   test('emits CheckoutUnauthorizedState on UnauthorizedFailure', () async {
@@ -68,6 +102,7 @@ void main() {
     await cubit.placeOrder(
       deliveryAddress: '12 Tahrir Square',
       phone: '01012345678',
+      expectedTotal: 89900,
     );
     await Future<void>.delayed(Duration.zero);
     await sub.cancel();
@@ -88,6 +123,7 @@ void main() {
     await cubit.placeOrder(
       deliveryAddress: '12 Tahrir Square',
       phone: '01012345678',
+      expectedTotal: 89900,
     );
     await Future<void>.delayed(Duration.zero);
     await sub.cancel();

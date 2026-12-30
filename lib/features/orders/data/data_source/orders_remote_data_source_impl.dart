@@ -26,11 +26,13 @@ class OrdersRemoteDataSourceImpl implements OrdersRemoteDataSource {
     _requireUser();
 
     final callable = _functions.httpsCallable('placeOrder');
-    // Hard constraint: the callable body carries strictly these three keys.
+    // Never send `total` to charge; only `expectedTotal` (stale-price guard) and `requestId`.
     final response = await callable.call<Map<String, dynamic>>({
       'deliveryAddress': request.deliveryAddress.trim(),
       'phone': request.phone.trim(),
       'paymentMethod': 'cod',
+      'expectedTotal': request.expectedTotal,
+      'requestId': request.requestId,
     });
 
     final data = response.data;

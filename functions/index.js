@@ -8,6 +8,8 @@ const ALLOWED_REQUEST_KEYS = new Set([
   'deliveryAddress',
   'phone',
   'paymentMethod',
+  'expectedTotal',
+  'requestId',
 ]);
 
 const ERROR_CODES = Object.freeze({
@@ -19,6 +21,7 @@ const ERROR_CODES = Object.freeze({
   VARIANT_UNAVAILABLE: 'VARIANT_UNAVAILABLE',
   INVALID_PRICE: 'INVALID_PRICE',
   INSUFFICIENT_STOCK: 'INSUFFICIENT_STOCK',
+  PRICE_CHANGED: 'PRICE_CHANGED',
 });
 
 /**
@@ -72,7 +75,35 @@ function validatePlaceOrderInput(data) {
     );
   }
 
-  return { deliveryAddress, phone, paymentMethod: 'cod' };
+  const expectedTotal = data.expectedTotal;
+  if (
+    expectedTotal !== undefined &&
+    (!Number.isSafeInteger(expectedTotal) || expectedTotal < 0)
+  ) {
+    throw new HttpsError(
+      'invalid-argument',
+      'expectedTotal must be a non-negative integer.',
+      { code: ERROR_CODES.INVALID_ARGUMENT, field: 'expectedTotal' },
+    );
+  }
+
+  const requestId =
+    typeof data.requestId === 'string' ? data.requestId.trim() : '';
+  if (!/^[A-Za-z0-9_-]{8,64}$/.test(requestId)) {
+    throw new HttpsError(
+      'invalid-argument',
+      'A requestId of 8 to 64 characters is required.',
+      { code: ERROR_CODES.INVALID_ARGUMENT, field: 'requestId' },
+    );
+  }
+
+  return {
+    deliveryAddress,
+    phone,
+    paymentMethod: 'cod',
+    expectedTotal,
+    requestId,
+  };
 }
 
 /**
@@ -93,9 +124,20 @@ async function executePlaceOrder({
     });
   }
 
-  const { deliveryAddress, phone, paymentMethod } = validatePlaceOrderInput(data);
+  const { deliveryAddress, phone, paymentMethod, expectedTotal, requestId } =
+    validatePlaceOrderInput(data);
 
   return db.runTransaction(async (tx) => {
+    const orderRef = db.collection('orders').doc(requestId);
+
+    // Idempotency: a retry after a lost response must return the original order,
+    // not create a second one, and must not fail on the now-empty cart.
+    const existingOrder = await tx.get(orderRef);
+    if (existingOrder.exists) {
+      const existing = existingOrder.data();
+      return { orderId: orderRef.id, total: existing.total, duplicate: true };
+    }
+
     const cartRef = db.collection('users').doc(uid).collection('cart');
     const cartSnap = await tx.get(cartRef);
 
@@ -228,6 +270,18 @@ async function executePlaceOrder({
       );
     }
 
+    if (Number.isSafeInteger(expectedTotal) && expectedTotal !== total) {
+      throw new HttpsError(
+        'failed-precondition',
+        'Prices changed since you added these items.',
+        {
+          code: ERROR_CODES.PRICE_CHANGED,
+          previousTotal: expectedTotal,
+          total,
+        },
+      );
+    }
+
     // Prepare updated variants arrays with decremented stock.
     const updatedProducts = new Map();
     for (const productId of productIds) {
@@ -255,7 +309,6 @@ async function executePlaceOrder({
     }
 
     // Write the order, decrement stock, update product counters, and clear the cart atomically.
-    const orderRef = db.collection('orders').doc();
     tx.set(orderRef, {
       userId: uid,
       items,

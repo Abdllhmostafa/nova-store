@@ -59,10 +59,18 @@ class PlaceOrderRequest {
   final String phone;
   final String paymentMethod;
 
+  /// Client-displayed total in integer piasters used only to detect stale prices.
+  final int expectedTotal;
+
+  /// Client-generated idempotency key reused across retries of the same attempt.
+  final String requestId;
+
   const PlaceOrderRequest({
     required this.deliveryAddress,
     required this.phone,
     this.paymentMethod = 'cod',
+    required this.expectedTotal,
+    required this.requestId,
   });
 }
 

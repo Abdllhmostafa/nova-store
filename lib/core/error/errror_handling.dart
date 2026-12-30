@@ -51,6 +51,15 @@ class ErrorHandler {
           e.message ?? 'Insufficient stock for one or more items.',
         );
       }
+      if (detailCode == 'PRICE_CHANGED') {
+        final previous = details is Map ? details['previousTotal'] : null;
+        final current = details is Map ? details['total'] : null;
+        return ServerFailure(
+          'The price changed while you were checking out'
+          '${previous is int && current is int ? ' (was ${previous ~/ 100} EGP, now ${current ~/ 100} EGP)' : ''}.'
+          ' Please review your order before confirming.',
+        );
+      }
 
       switch (e.code) {
         case 'unauthenticated':

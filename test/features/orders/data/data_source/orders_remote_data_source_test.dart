@@ -53,6 +53,8 @@ void main() {
           const PlaceOrderRequest(
             deliveryAddress: '12 Tahrir Square',
             phone: '01012345678',
+            expectedTotal: 89900,
+            requestId: 'req_test_0001',
           ),
         ),
         throwsA(isA<UnauthorizedFailure>()),
@@ -61,7 +63,7 @@ void main() {
     });
 
     test(
-      'sends strictly deliveryAddress, phone, and paymentMethod (never total)',
+      'sends expectedTotal and requestId and never sends total',
       () async {
         Map<String, dynamic>? capturedBody;
 
@@ -76,7 +78,7 @@ void main() {
           return mockResult;
         });
         when(() => mockResult.data).thenReturn({
-          'orderId': 'order-abc',
+          'orderId': 'req_test_0001',
           'total': 179800,
         });
 
@@ -85,20 +87,30 @@ void main() {
             deliveryAddress: '  12 Tahrir Square, Cairo  ',
             phone: '  01012345678  ',
             paymentMethod: 'cod',
+            expectedTotal: 179800,
+            requestId: 'req_test_0001',
           ),
         );
 
         expect(capturedBody, isNotNull);
         expect(
           capturedBody!.keys.toSet(),
-          {'deliveryAddress', 'phone', 'paymentMethod'},
+          {
+            'deliveryAddress',
+            'phone',
+            'paymentMethod',
+            'expectedTotal',
+            'requestId',
+          },
         );
         expect(capturedBody!['deliveryAddress'], '12 Tahrir Square, Cairo');
         expect(capturedBody!['phone'], '01012345678');
         expect(capturedBody!['paymentMethod'], 'cod');
+        expect(capturedBody!['expectedTotal'], 179800);
+        expect(capturedBody!['requestId'], 'req_test_0001');
         expect(capturedBody!.containsKey('total'), isFalse);
 
-        expect(result.orderId, 'order-abc');
+        expect(result.orderId, 'req_test_0001');
         expect(result.total, 179800);
         expect(result.total, isA<int>());
       },
@@ -126,6 +138,25 @@ void main() {
       final failure = ErrorHandler.handle(err);
       expect(failure, isA<ServerFailure>());
       expect(failure.message, 'Only 1 left in stock.');
+    });
+
+    test('maps PRICE_CHANGED error with previous and current prices', () {
+      final err = FirebaseFunctionsException(
+        code: 'failed-precondition',
+        message: 'Prices changed since you added these items.',
+        details: {
+          'code': 'PRICE_CHANGED',
+          'previousTotal': 179800,
+          'total': 190000,
+        },
+      );
+      final failure = ErrorHandler.handle(err);
+      expect(failure, isA<ServerFailure>());
+      expect(
+        failure.message,
+        'The price changed while you were checking out '
+        '(was 1798 EGP, now 1900 EGP). Please review your order before confirming.',
+      );
     });
   });
 }
