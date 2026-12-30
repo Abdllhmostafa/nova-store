@@ -50,19 +50,24 @@ function validatePlaceOrderInput(data) {
 
   const deliveryAddress =
     typeof data.deliveryAddress === 'string' ? data.deliveryAddress.trim() : '';
-  if (!deliveryAddress) {
+  if (deliveryAddress.length < 5 || deliveryAddress.length > 500) {
     throw new HttpsError(
       'invalid-argument',
-      'Delivery address is required.',
+      'Delivery address must be 5 to 500 characters.',
       { code: ERROR_CODES.INVALID_ARGUMENT, field: 'deliveryAddress' },
     );
   }
 
   const phone = typeof data.phone === 'string' ? data.phone.trim() : '';
-  if (!phone) {
+  const phoneDigits = phone.replace(/\D/g, '');
+  if (
+    !/^\+?[\d\s-]{8,20}$/.test(phone) ||
+    phoneDigits.length < 8 ||
+    phoneDigits.length > 15
+  ) {
     throw new HttpsError(
       'invalid-argument',
-      'Phone number is required.',
+      'Enter a phone number a courier can call.',
       { code: ERROR_CODES.INVALID_ARGUMENT, field: 'phone' },
     );
   }
@@ -99,7 +104,7 @@ function validatePlaceOrderInput(data) {
 
   return {
     deliveryAddress,
-    phone,
+    phone: phoneDigits,
     paymentMethod: 'cod',
     expectedTotal,
     requestId,
@@ -194,7 +199,7 @@ async function executePlaceOrder({
       );
     }
 
-    const items = [];
+    const itemsByVariant = new Map();
     let total = 0;
 
     // Validate all lines and compute total from authoritative product prices.
@@ -217,7 +222,15 @@ async function executePlaceOrder({
         );
       }
 
-      const variants = Array.isArray(product.variants) ? product.variants : [];
+      if (!Array.isArray(product.variants) || product.variants.length === 0) {
+        throw new HttpsError(
+          'failed-precondition',
+          'This product is not available for ordering yet.',
+          { code: ERROR_CODES.PRODUCT_UNAVAILABLE, productId: line.productId },
+        );
+      }
+
+      const variants = product.variants;
       const variant = variants.find((v) => v && v.sku === line.sku);
       if (!variant) {
         throw new HttpsError(
@@ -249,18 +262,26 @@ async function executePlaceOrder({
         );
       }
 
-      items.push({
-        sku: line.sku,
-        productId: line.productId,
-        title: product.title || '',
-        size: variant.size || '',
-        color: variant.color || '',
-        imageCover: product.imageCover || '',
-        unitPrice,
-        quantity: line.quantity,
-      });
+      const itemKey = `${line.productId}::${line.sku}`;
+      const existingItem = itemsByVariant.get(itemKey);
+      if (existingItem) {
+        existingItem.quantity += line.quantity;
+      } else {
+        itemsByVariant.set(itemKey, {
+          sku: line.sku,
+          productId: line.productId,
+          title: product.title || '',
+          size: variant.size || '',
+          color: variant.color || '',
+          imageCover: product.imageCover || '',
+          unitPrice,
+          quantity: line.quantity,
+        });
+      }
       total += unitPrice * line.quantity;
     }
+
+    const items = [...itemsByVariant.values()];
 
     if (!Number.isSafeInteger(total) || total < 0) {
       throw new HttpsError(

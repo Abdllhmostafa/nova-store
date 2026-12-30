@@ -86,26 +86,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     final p = widget.product;
     final variant = _selectedVariant;
 
-    if (variant == null) {
-      context.read<CartCubit>().addToCart(
-        CartItemEntity(
-          sku: p.id,
-          productId: p.id,
-          title: p.title,
-          titleAr: p.titleAr,
-          imageCover: p.imageCover,
-          size: _selectedSize ?? '',
-          color: _selectedColor ?? '',
-          colorHex: '#CCCCCC',
-          unitPrice: p.price,
-          quantity: 1,
-        ),
-        maxStock: p.quantity,
-      );
-      return;
-    }
-
-    if (!variant.inStock) return;
+    if (variant == null || !variant.inStock) return;
 
     context.read<CartCubit>().addToCart(
       CartItemEntity(
@@ -134,8 +115,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     final images = p.images.isNotEmpty ? p.images : [p.imageCover];
     final variant = _selectedVariant;
     final hasVariants = p.variants.isNotEmpty;
-    final availableStock = hasVariants ? (variant?.stock ?? 0) : p.quantity;
-    final canAdd = availableStock > 0 && (!hasVariants || variant != null);
+    final availableStock = hasVariants ? (variant?.stock ?? 0) : 0;
+    final canAdd = hasVariants && variant != null && variant.inStock;
 
     return BlocListener<CartCubit, CartState>(
       listener: (context, state) {

@@ -480,6 +480,151 @@ describe('placeOrder Cloud Function', () => {
     assert.equal(result.total, 179800);
   });
 
+  it('rejects empty deliveryAddress', async () => {
+    const db = createMockDb();
+    await assert.rejects(
+      () =>
+        executePlaceOrder({
+          auth: { uid: 'alice' },
+          data: { ...VALID_INPUT, deliveryAddress: '   ' },
+          db,
+        }),
+      (err) => {
+        assert.equal(err.code, 'invalid-argument');
+        assert.equal(err.details.field, 'deliveryAddress');
+        return true;
+      },
+    );
+  });
+
+  it('rejects one-character deliveryAddress', async () => {
+    const db = createMockDb();
+    await assert.rejects(
+      () =>
+        executePlaceOrder({
+          auth: { uid: 'alice' },
+          data: { ...VALID_INPUT, deliveryAddress: 'a' },
+          db,
+        }),
+      (err) => {
+        assert.equal(err.code, 'invalid-argument');
+        assert.equal(err.details.field, 'deliveryAddress');
+        return true;
+      },
+    );
+  });
+
+  it('rejects non-numeric phone', async () => {
+    const db = createMockDb();
+    await assert.rejects(
+      () =>
+        executePlaceOrder({
+          auth: { uid: 'alice' },
+          data: { ...VALID_INPUT, phone: 'not-a-phone' },
+          db,
+        }),
+      (err) => {
+        assert.equal(err.code, 'invalid-argument');
+        assert.equal(err.details.field, 'phone');
+        return true;
+      },
+    );
+  });
+
+  it('rejects 16-digit phone', async () => {
+    const db = createMockDb();
+    await assert.rejects(
+      () =>
+        executePlaceOrder({
+          auth: { uid: 'alice' },
+          data: { ...VALID_INPUT, phone: '1234567890123456' },
+          db,
+        }),
+      (err) => {
+        assert.equal(err.code, 'invalid-argument');
+        assert.equal(err.details.field, 'phone');
+        return true;
+      },
+    );
+  });
+
+  it('merges duplicate cart lines for the same product and sku into one order item', async () => {
+    const db = createMockDb({
+      'products/shirt-01': {
+        title: 'Oxford Cotton Shirt',
+        price: 89900,
+        isActive: true,
+        quantity: 5,
+        sold: 0,
+        variants: [{ sku: 'shirt-01-M-white', size: 'M', color: 'white', stock: 5 }],
+      },
+      'users/alice/cart/line-a': {
+        sku: 'shirt-01-M-white',
+        productId: 'shirt-01',
+        unitPrice: 89900,
+        quantity: 2,
+      },
+      'users/alice/cart/line-b': {
+        sku: 'shirt-01-M-white',
+        productId: 'shirt-01',
+        unitPrice: 89900,
+        quantity: 2,
+      },
+    });
+
+    const result = await executePlaceOrder({
+      auth: { uid: 'alice' },
+      data: {
+        ...VALID_INPUT,
+        phone: '+20 101-234-5678',
+        requestId: 'req_merge_0001',
+      },
+      db,
+      serverTimestamp: () => FAKE_TIMESTAMP,
+    });
+
+    const order = db.store.get('orders/req_merge_0001');
+    assert.equal(order.phone, '201012345678');
+    assert.equal(order.items.length, 1);
+    assert.equal(order.items[0].quantity, 4);
+    assert.equal(result.total, 89900 * 4);
+    assert.equal(db.store.get('products/shirt-01').variants[0].stock, 1);
+    assert.equal(db.store.get('products/shirt-01').quantity, 1);
+    assert.equal(db.store.get('products/shirt-01').sold, 4);
+  });
+
+  it('rejects a product with no variants as not available for ordering yet', async () => {
+    const db = createMockDb({
+      'products/no-variant': {
+        title: 'Draft Product',
+        price: 50000,
+        isActive: true,
+        variants: [],
+      },
+      'users/alice/cart/no-variant': {
+        sku: 'no-variant',
+        productId: 'no-variant',
+        unitPrice: 50000,
+        quantity: 1,
+      },
+    });
+
+    await assert.rejects(
+      () =>
+        executePlaceOrder({
+          auth: { uid: 'alice' },
+          data: { ...VALID_INPUT, requestId: 'req_novar_0001' },
+          db,
+        }),
+      (err) => {
+        assert.equal(err.code, 'failed-precondition');
+        assert.equal(err.details.code, ERROR_CODES.PRODUCT_UNAVAILABLE);
+        assert.equal(err.message, 'This product is not available for ordering yet.');
+        return true;
+      },
+    );
+  });
+
   it('rejects missing or inactive products', async () => {
     const db = createMockDb({
       'users/alice/cart/ghost-sku': {
