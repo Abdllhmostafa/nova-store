@@ -1,0 +1,15 @@
+{
+  "name": "nova-store-rules-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firestore security-rules test suite for nova-store",
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore --project demo-nova-store \"node --test --test-concurrency=1 tests/*.test.js\"",
+    "test:proposed": "firebase emulators:exec --only firestore --project demo-nova-store \"node --test --test-concurrency=1 tests/*.test.js\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^3.0.4",
+    "firebase": "^10.14.1",
+    "firebase-tools": "^13.35.1"
+  }
+}
