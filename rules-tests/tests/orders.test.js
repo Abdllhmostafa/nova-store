@@ -25,6 +25,9 @@ describe('orders/{orderId}: ownership', () => {
     });
   });
 
+  // Expected failure by design: clients cannot create orders. The placeOrder
+  // callable creates them with the Admin SDK, which bypasses these rules.
+  // This test is the contract for the client-side create option we rejected.
   it('A creates an order with userId = A', async () => {
     const db = env.authenticatedContext(h.ALICE).firestore();
     await assertSucceeds(db.doc('orders/order-new').set(legitOrder(h.ALICE)));

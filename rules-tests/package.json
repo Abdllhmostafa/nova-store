@@ -4,6 +4,7 @@
   "private": true,
   "description": "Firestore security-rules test suite for nova-store",
   "scripts": {
+    "pretest": "node -e \"require('fs').copyFileSync('../firestore.rules', 'firestore.rules')\"",
     "test": "firebase emulators:exec --only firestore --project demo-nova-store \"node --test --test-concurrency=1 tests/*.test.js\"",
     "test:proposed": "firebase emulators:exec --only firestore --project demo-nova-store \"node --test --test-concurrency=1 tests/*.test.js\""
   },
