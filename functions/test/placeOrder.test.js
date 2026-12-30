@@ -219,6 +219,8 @@ describe('placeOrder Cloud Function', () => {
         title: 'Oxford Cotton Shirt',
         price: 95000, // updated in console after user added to cart
         isActive: true,
+        quantity: 8,
+        sold: 0,
         variants: [
           { sku: 'shirt-01-M-white', size: 'M', color: 'white', stock: 5 },
           { sku: 'shirt-01-L-white', size: 'L', color: 'white', stock: 3 },
@@ -228,6 +230,8 @@ describe('placeOrder Cloud Function', () => {
         title: 'Chino Trouser',
         price: 120000,
         isActive: true,
+        quantity: 4,
+        sold: 10,
         variants: [
           { sku: 'trouser-01-32-navy', size: '32', color: 'navy', stock: 4 },
         ],
@@ -308,13 +312,48 @@ describe('placeOrder Cloud Function', () => {
     // Stock decremented atomically; untouched variants remain intact.
     assert.equal(db.store.get('products/shirt-01').variants[0].stock, 3);
     assert.equal(db.store.get('products/shirt-01').variants[1].stock, 3);
+    assert.equal(db.store.get('products/shirt-01').quantity, 6);
+    assert.equal(db.store.get('products/shirt-01').sold, 2);
     assert.equal(db.store.get('products/trouser-01').variants[0].stock, 3);
+    assert.equal(db.store.get('products/trouser-01').quantity, 3);
+    assert.equal(db.store.get('products/trouser-01').sold, 11);
 
     // Cart is completely empty afterwards.
     const remainingCart = [...db.store.keys()].filter((k) =>
       k.startsWith('users/alice/cart/'),
     );
     assert.equal(remainingCart.length, 0);
+  });
+
+  it('initializes sold to ordered quantity when product has no sold field', async () => {
+    const db = createMockDb({
+      'products/jacket-01': {
+        title: 'Denim Jacket',
+        price: 150000,
+        isActive: true,
+        quantity: 2,
+        variants: [{ sku: 'jacket-01-L-blue', size: 'L', color: 'blue', stock: 2 }],
+      },
+      'users/alice/cart/jacket-01-L-blue': {
+        sku: 'jacket-01-L-blue',
+        productId: 'jacket-01',
+        unitPrice: 150000,
+        quantity: 2,
+      },
+    });
+
+    await executePlaceOrder({
+      auth: { uid: 'alice' },
+      data: VALID_INPUT,
+      db,
+      serverTimestamp: () => FAKE_TIMESTAMP,
+    });
+
+    const jacket = db.store.get('products/jacket-01');
+    assert.equal(jacket.variants[0].stock, 0);
+    assert.equal(jacket.quantity, 0);
+    assert.equal(jacket.sold, 2);
+    assert.equal(Number.isNaN(jacket.sold), false);
   });
 
   it('rejects missing or inactive products', async () => {

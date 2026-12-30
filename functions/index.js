@@ -232,7 +232,8 @@ async function executePlaceOrder({
     const updatedProducts = new Map();
     for (const productId of productIds) {
       const product = products.get(productId);
-      const nextVariants = product.variants.map((variant) => {
+      const variants = Array.isArray(product.variants) ? product.variants : [];
+      const nextVariants = variants.map((variant) => {
         if (!variant || typeof variant !== 'object') return variant;
         const dec = requestedByVariant.get(`${productId}::${variant.sku}`);
         if (!dec) return variant;
@@ -244,7 +245,16 @@ async function executePlaceOrder({
       updatedProducts.set(productId, nextVariants);
     }
 
-    // Write the order, decrement stock, and clear the cart atomically.
+    // Tally how many units of each product this order contains.
+    const soldByProduct = new Map();
+    for (const line of cartLines) {
+      soldByProduct.set(
+        line.productId,
+        (soldByProduct.get(line.productId) || 0) + line.quantity,
+      );
+    }
+
+    // Write the order, decrement stock, update product counters, and clear the cart atomically.
     const orderRef = db.collection('orders').doc();
     tx.set(orderRef, {
       userId: uid,
@@ -258,7 +268,18 @@ async function executePlaceOrder({
     });
 
     for (const [productId, nextVariants] of updatedProducts.entries()) {
-      tx.update(productRefs.get(productId), { variants: nextVariants });
+      const product = products.get(productId);
+      const nextQuantity = nextVariants.reduce(
+        (sum, v) => sum + (v && Number.isInteger(v.stock) ? v.stock : 0),
+        0,
+      );
+      tx.update(productRefs.get(productId), {
+        variants: nextVariants,
+        quantity: nextQuantity,
+        sold:
+          (Number.isInteger(product.sold) ? product.sold : 0) +
+          (soldByProduct.get(productId) || 0),
+      });
     }
 
     for (const line of cartLines) {
