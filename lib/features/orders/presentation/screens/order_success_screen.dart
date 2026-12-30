@@ -105,9 +105,11 @@ class OrderSuccessScreen extends StatelessWidget {
               ),
               const Spacer(),
               ElevatedButton(
-                onPressed: () => Navigator.pushReplacementNamed(
+                onPressed: () => Navigator.pushNamedAndRemoveUntil(
                   context,
                   RouteName.orders,
+                  (route) =>
+                      route.settings.name == RouteName.layout || route.isFirst,
                 ),
                 child: const Text('View My Orders'),
               ),

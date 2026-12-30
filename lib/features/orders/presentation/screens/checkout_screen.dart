@@ -318,6 +318,50 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
+                          if (checkoutState is CheckoutErrorState) ...[
+                            Container(
+                              padding: const EdgeInsets.all(AppSpacing.md),
+                              margin: const EdgeInsets.only(
+                                bottom: AppSpacing.md,
+                              ),
+                              decoration: BoxDecoration(
+                                color: scheme.error.withValues(alpha: 0.1),
+                                borderRadius: AppRadius.control,
+                                border: Border.all(
+                                  color: scheme.error.withValues(alpha: 0.4),
+                                ),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    checkoutState.isNetworkError
+                                        ? 'We could not confirm your order. Check My Orders before trying again.'
+                                        : checkoutState.message,
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: scheme.error,
+                                    ),
+                                  ),
+                                  const SizedBox(height: AppSpacing.xs),
+                                  Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: TextButton(
+                                      style: TextButton.styleFrom(
+                                        padding: EdgeInsets.zero,
+                                        minimumSize: Size.zero,
+                                        tapTargetSize:
+                                            MaterialTapTargetSize.shrinkWrap,
+                                        foregroundColor: scheme.error,
+                                      ),
+                                      onPressed: () =>
+                                          Navigator.pop(context),
+                                      child: const Text('Back to cart'),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [

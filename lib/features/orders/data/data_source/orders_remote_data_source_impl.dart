@@ -50,6 +50,8 @@ class OrdersRemoteDataSourceImpl implements OrdersRemoteDataSource {
         .collection('orders')
         .where('userId', isEqualTo: user.uid)
         .orderBy('createdAt', descending: true)
+        // TODO: paginate with startAfterDocument when orders exceed one page.
+        .limit(20)
         .get();
 
     return snapshot.docs

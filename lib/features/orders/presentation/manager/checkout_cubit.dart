@@ -20,6 +20,7 @@ class CheckoutCubit extends Cubit<CheckoutState> {
     required String phone,
     required int expectedTotal,
   }) async {
+    if (state is CheckoutLoadingState) return;
     emit(CheckoutLoadingState());
     final result = await _placeOrder(
       PlaceOrderRequest(

@@ -39,26 +39,31 @@ class OrdersScreen extends StatelessWidget {
 
           if (state is OrdersSuccessState) {
             if (state.orders.isEmpty) {
-              return Center(
-                child: Padding(
+              return RefreshIndicator(
+                onRefresh: () => context.read<OrdersCubit>().getOrders(),
+                child: ListView(
+                  physics: const AlwaysScrollableScrollPhysics(),
                   padding: AppSpacing.page,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.receipt_long_outlined,
-                        size: 56,
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                      const SizedBox(height: AppSpacing.md),
-                      Text(
-                        'No orders yet',
-                        style: theme.textTheme.titleMedium?.copyWith(
+                  children: [
+                    const SizedBox(height: 160),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.receipt_long_outlined,
+                          size: 56,
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
-                      ),
-                    ],
-                  ),
+                        const SizedBox(height: AppSpacing.md),
+                        Text(
+                          'No orders yet',
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               );
             }
@@ -88,7 +93,7 @@ class _OrderCard extends StatelessWidget {
   const _OrderCard({required this.order});
 
   String _formatDate(DateTime? date) {
-    if (date == null) return 'Pending timestamp';
+    if (date == null) return '';
     final local = date.toLocal();
     final y = local.year.toString().padLeft(4, '0');
     final m = local.month.toString().padLeft(2, '0');
@@ -112,12 +117,23 @@ class _OrderCard extends StatelessWidget {
     final scheme = theme.colorScheme;
     final colors = NovaColors.of(context);
 
-    final statusColor = order.status == 'pending'
-        ? colors.lowStock
-        : colors.inStock;
-    final displayId = order.id.length > 10
-        ? order.id.substring(0, 10)
-        : order.id;
+    final statusColor = switch (order.status) {
+      'pending' => colors.lowStock,
+      'confirmed' => colors.inStock,
+      'shipped' => colors.inStock,
+      'delivered' => colors.inStock,
+      'cancelled' => scheme.error,
+      'refunded' => scheme.error,
+      _ => scheme.onSurfaceVariant,
+    };
+    final displayId = order.id.length > 6
+        ? order.id.substring(order.id.length - 6).toUpperCase()
+        : order.id.toUpperCase();
+    final formattedDate = _formatDate(order.createdAt);
+    final metaLine = [
+      if (formattedDate.isNotEmpty) formattedDate,
+      _paymentLabel(order.paymentMethod),
+    ].join('  •  ');
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.lg),
@@ -157,10 +173,7 @@ class _OrderCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.xs),
-          Text(
-            '${_formatDate(order.createdAt)}  •  ${_paymentLabel(order.paymentMethod)}',
-            style: theme.textTheme.bodySmall,
-          ),
+          Text(metaLine, style: theme.textTheme.bodySmall),
           if (order.deliveryAddress.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.xs),
             Text(order.deliveryAddress, style: theme.textTheme.bodySmall),
