@@ -13,6 +13,9 @@ class RouteName {
   static const search = 'search';
   static const productDetails = 'productDetails';
   static const cart = 'cart';
+  static const checkout = 'checkout';
+  static const orderSuccess = 'orderSuccess';
+  static const orders = 'orders';
   static const wishlist = 'wishlist';
   static const profile = 'profile';
 }

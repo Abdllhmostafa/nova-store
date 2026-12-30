@@ -228,9 +228,8 @@ class _TotalBar extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             ElevatedButton(
-              onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Checkout coming soon')),
-              ),
+              onPressed: () =>
+                  Navigator.pushNamed(context, RouteName.checkout),
               child: const Text('Checkout'),
             ),
           ],

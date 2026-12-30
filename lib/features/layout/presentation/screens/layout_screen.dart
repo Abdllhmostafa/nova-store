@@ -218,6 +218,15 @@ class _LayoutScreenState extends State<LayoutScreen> {
               ),
               _drawerItem(
                 context: context,
+                icon: Icons.receipt_long_outlined,
+                title: 'My Orders',
+                onTap: () {
+                  Navigator.pop(context);
+                  Navigator.pushNamed(context, RouteName.orders);
+                },
+              ),
+              _drawerItem(
+                context: context,
                 icon: Icons.person_outline_rounded,
                 title: 'Profile',
                 onTap: () {

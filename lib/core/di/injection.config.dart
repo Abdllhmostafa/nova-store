@@ -11,6 +11,7 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:cloud_firestore/cloud_firestore.dart' as _i974;
+import 'package:cloud_functions/cloud_functions.dart' as _i809;
 import 'package:firebase_auth/firebase_auth.dart' as _i59;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
@@ -67,6 +68,20 @@ import 'package:nova_store/features/layout/presentation/manager/categories_cubit
     as _i795;
 import 'package:nova_store/features/layout/presentation/manager/home_cubit.dart'
     as _i1030;
+import 'package:nova_store/features/orders/data/data_source/orders_remote_data_source.dart'
+    as _i172;
+import 'package:nova_store/features/orders/data/data_source/orders_remote_data_source_impl.dart'
+    as _i940;
+import 'package:nova_store/features/orders/data/repo_impl/orders_repo_impl.dart'
+    as _i86;
+import 'package:nova_store/features/orders/domain/repo/orders_repo.dart'
+    as _i429;
+import 'package:nova_store/features/orders/domain/use_case/orders_use_cases.dart'
+    as _i280;
+import 'package:nova_store/features/orders/presentation/manager/checkout_cubit.dart'
+    as _i967;
+import 'package:nova_store/features/orders/presentation/manager/orders_cubit.dart'
+    as _i889;
 import 'package:nova_store/features/profile/data/data_source/profile_remote_data_source.dart'
     as _i516;
 import 'package:nova_store/features/profile/data/data_source/profile_remote_data_source_imp.dart'
@@ -109,6 +124,9 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i59.FirebaseAuth>(() => registerModule.firebaseAuth);
     gh.lazySingleton<_i974.FirebaseFirestore>(() => registerModule.firestore);
+    gh.lazySingleton<_i809.FirebaseFunctions>(
+      () => registerModule.firebaseFunctions,
+    );
     gh.lazySingleton<_i516.ProfileRemoteDataSource>(
       () => _i909.ProfileRemoteDataSourceImpl(
         gh<_i59.FirebaseAuth>(),
@@ -132,6 +150,13 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i1056.AuthLocalDataSource>(
       () => _i1056.AuthLocalDataSourceImpl(),
+    );
+    gh.lazySingleton<_i172.OrdersRemoteDataSource>(
+      () => _i940.OrdersRemoteDataSourceImpl(
+        gh<_i59.FirebaseAuth>(),
+        gh<_i974.FirebaseFirestore>(),
+        gh<_i809.FirebaseFunctions>(),
+      ),
     );
     gh.lazySingleton<_i255.CartRepo>(
       () => _i314.CartRepoImpl(gh<_i963.CartRemoteDataSource>()),
@@ -192,6 +217,9 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i784.ChangePasswordUseCase>(),
       ),
     );
+    gh.lazySingleton<_i429.OrdersRepo>(
+      () => _i86.OrdersRepoImpl(gh<_i172.OrdersRemoteDataSource>()),
+    );
     gh.lazySingleton<_i435.ProductsRepo>(
       () => _i313.ProductsRepoImpl(gh<_i389.ProductRemoteDataSource>()),
     );
@@ -221,17 +249,29 @@ extension GetItInjectableX on _i174.GetIt {
         categoryRemoteDataSource: gh<_i358.CategoryRemoteDataSource>(),
       ),
     );
+    gh.factory<_i280.PlaceOrderUseCase>(
+      () => _i280.PlaceOrderUseCase(gh<_i429.OrdersRepo>()),
+    );
+    gh.factory<_i280.GetOrdersUseCase>(
+      () => _i280.GetOrdersUseCase(gh<_i429.OrdersRepo>()),
+    );
     gh.factory<_i580.GetProductsUseCase>(
       () => _i580.GetProductsUseCase(gh<_i435.ProductsRepo>()),
     );
     gh.lazySingleton<_i607.WishlistRepo>(
       () => _i369.WishlistRepoImpl(gh<_i57.WishlistRemoteDataSource>()),
     );
+    gh.factory<_i889.OrdersCubit>(
+      () => _i889.OrdersCubit(gh<_i280.GetOrdersUseCase>()),
+    );
     gh.factory<_i229.CategoriesUseCase>(
       () => _i229.CategoriesUseCase(gh<_i329.CategoryRepo>()),
     );
     gh.factory<_i1030.HomeCubit>(
       () => _i1030.HomeCubit(gh<_i580.GetProductsUseCase>()),
+    );
+    gh.factory<_i967.CheckoutCubit>(
+      () => _i967.CheckoutCubit(gh<_i280.PlaceOrderUseCase>()),
     );
     gh.factory<_i426.AuthCubit>(
       () => _i426.AuthCubit(

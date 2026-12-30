@@ -213,6 +213,18 @@ class _ProfileViewBody extends StatelessWidget {
             child: Column(
               children: [
                 ListTile(
+                  leading: const Icon(Icons.receipt_long_outlined),
+                  title: const Text('My Orders'),
+                  subtitle: const Text('View your order history'),
+                  trailing: Icon(
+                    Icons.arrow_forward_ios,
+                    size: 14,
+                    color: scheme.onSurfaceVariant,
+                  ),
+                  onTap: () => Navigator.pushNamed(context, RouteName.orders),
+                ),
+                const Divider(),
+                ListTile(
                   leading: const Icon(Icons.edit_outlined),
                   title: const Text('Change Profile Data'),
                   subtitle: const Text('Update name, phone, or email'),

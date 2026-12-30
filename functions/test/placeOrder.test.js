@@ -1,0 +1,327 @@
+'use strict';
+
+const { describe, it } = require('node:test');
+const assert = require('node:assert/strict');
+const { _internal } = require('../index');
+const { ERROR_CODES, executePlaceOrder } = _internal;
+
+function createMockDb(initial = {}) {
+  const store = new Map();
+  for (const [path, data] of Object.entries(initial)) {
+    store.set(path, structuredClone(data));
+  }
+
+  let autoIdCounter = 0;
+  let transactionCount = 0;
+
+  function makeDocRef(path) {
+    return {
+      path,
+      id: path.split('/').pop(),
+    };
+  }
+
+  function makeCollectionRef(path) {
+    return {
+      path,
+      doc(id) {
+        const docId = id || `order-${++autoIdCounter}`;
+        return makeDocRef(`${path}/${docId}`);
+      },
+    };
+  }
+
+  const db = {
+    store,
+    getTransactionCount: () => transactionCount,
+    collection(name) {
+      const col = {
+        path: name,
+        doc(id) {
+          const docId = id || `order-${++autoIdCounter}`;
+          return {
+            ...makeDocRef(`${name}/${docId}`),
+            collection(subName) {
+              return makeCollectionRef(`${name}/${docId}/${subName}`);
+            },
+          };
+        },
+      };
+      return col;
+    },
+    async runTransaction(fn) {
+      transactionCount += 1;
+      const pendingOps = [];
+      let sawWrite = false;
+
+      const tx = {
+        async get(ref) {
+          assert.equal(
+            sawWrite,
+            false,
+            'Firestore transactions require all reads before writes',
+          );
+          if (ref.path.endsWith('/cart')) {
+            const prefix = `${ref.path}/`;
+            const docs = [];
+            for (const [key, value] of store.entries()) {
+              if (key.startsWith(prefix) && !key.slice(prefix.length).includes('/')) {
+                docs.push({
+                  id: key.slice(prefix.length),
+                  ref: makeDocRef(key),
+                  data: () => structuredClone(value),
+                });
+              }
+            }
+            return { empty: docs.length === 0, docs };
+          }
+
+          const value = store.get(ref.path);
+          return {
+            exists: value !== undefined,
+            id: ref.id,
+            ref,
+            data: () => (value === undefined ? undefined : structuredClone(value)),
+          };
+        },
+        set(ref, data) {
+          sawWrite = true;
+          pendingOps.push(() => store.set(ref.path, structuredClone(data)));
+        },
+        update(ref, partial) {
+          sawWrite = true;
+          pendingOps.push(() => {
+            const existing = store.get(ref.path);
+            assert.ok(existing, `Document ${ref.path} must exist for update`);
+            store.set(ref.path, { ...existing, ...structuredClone(partial) });
+          });
+        },
+        delete(ref) {
+          sawWrite = true;
+          pendingOps.push(() => store.delete(ref.path));
+        },
+      };
+
+      const result = await fn(tx);
+      for (const op of pendingOps) op();
+      return result;
+    },
+  };
+
+  return db;
+}
+
+const VALID_INPUT = {
+  deliveryAddress: '12 Tahrir Square, Cairo',
+  phone: '01012345678',
+  paymentMethod: 'cod',
+};
+
+const FAKE_TIMESTAMP = { _sentinel: 'serverTimestamp' };
+
+describe('placeOrder Cloud Function', () => {
+  it('rejects unauthenticated callers', async () => {
+    const db = createMockDb();
+    await assert.rejects(
+      () => executePlaceOrder({ auth: null, data: VALID_INPUT, db }),
+      (err) => {
+        assert.equal(err.code, 'unauthenticated');
+        assert.equal(err.details.code, ERROR_CODES.UNAUTHENTICATED);
+        return true;
+      },
+    );
+    assert.equal(db.getTransactionCount(), 0);
+  });
+
+  it('rejects extra fields such as total sent by client', async () => {
+    const db = createMockDb();
+    await assert.rejects(
+      () =>
+        executePlaceOrder({
+          auth: { uid: 'alice' },
+          data: { ...VALID_INPUT, total: 100 },
+          db,
+        }),
+      (err) => {
+        assert.equal(err.code, 'invalid-argument');
+        assert.deepEqual(err.details.unexpectedKeys, ['total']);
+        return true;
+      },
+    );
+  });
+
+  it('rejects non-COD payment methods', async () => {
+    const db = createMockDb();
+    await assert.rejects(
+      () =>
+        executePlaceOrder({
+          auth: { uid: 'alice' },
+          data: { ...VALID_INPUT, paymentMethod: 'card' },
+          db,
+        }),
+      (err) => {
+        assert.equal(err.code, 'invalid-argument');
+        assert.equal(err.details.field, 'paymentMethod');
+        return true;
+      },
+    );
+  });
+
+  it('rejects empty cart with EMPTY_CART error code', async () => {
+    const db = createMockDb();
+    await assert.rejects(
+      () => executePlaceOrder({ auth: { uid: 'alice' }, data: VALID_INPUT, db }),
+      (err) => {
+        assert.equal(err.code, 'failed-precondition');
+        assert.equal(err.details.code, ERROR_CODES.EMPTY_CART);
+        return true;
+      },
+    );
+  });
+
+  it('rejects insufficient stock with a distinct error code from empty cart', async () => {
+    const db = createMockDb({
+      'products/shirt-01': {
+        title: 'Oxford Cotton Shirt',
+        price: 89900,
+        isActive: true,
+        variants: [{ sku: 'shirt-01-M-white', stock: 1 }],
+      },
+      'users/alice/cart/shirt-01-M-white': {
+        sku: 'shirt-01-M-white',
+        productId: 'shirt-01',
+        unitPrice: 89900,
+        quantity: 2,
+      },
+    });
+
+    await assert.rejects(
+      () => executePlaceOrder({ auth: { uid: 'alice' }, data: VALID_INPUT, db }),
+      (err) => {
+        assert.equal(err.code, 'resource-exhausted');
+        assert.equal(err.details.code, ERROR_CODES.INSUFFICIENT_STOCK);
+        assert.notEqual(err.code, 'failed-precondition');
+        assert.notEqual(err.details.code, ERROR_CODES.EMPTY_CART);
+        assert.equal(err.details.available, 1);
+        assert.equal(err.details.requested, 2);
+        return true;
+      },
+    );
+
+    // Ensure cart and stock were untouched on failure.
+    assert.ok(db.store.has('users/alice/cart/shirt-01-M-white'));
+    assert.equal(db.store.get('products/shirt-01').variants[0].stock, 1);
+  });
+
+  it('creates one order atomically, uses updated server prices, decrements stock, and clears cart', async () => {
+    const db = createMockDb({
+      'products/shirt-01': {
+        title: 'Oxford Cotton Shirt',
+        price: 95000, // updated in console after user added to cart
+        isActive: true,
+        variants: [
+          { sku: 'shirt-01-M-white', size: 'M', color: 'white', stock: 5 },
+          { sku: 'shirt-01-L-white', size: 'L', color: 'white', stock: 3 },
+        ],
+      },
+      'products/trouser-01': {
+        title: 'Chino Trouser',
+        price: 120000,
+        isActive: true,
+        variants: [
+          { sku: 'trouser-01-32-navy', size: '32', color: 'navy', stock: 4 },
+        ],
+      },
+      'users/alice/cart/shirt-01-M-white': {
+        sku: 'shirt-01-M-white',
+        productId: 'shirt-01',
+        unitPrice: 89900, // stale cart copy!
+        quantity: 2,
+      },
+      'users/alice/cart/trouser-01-32-navy': {
+        sku: 'trouser-01-32-navy',
+        productId: 'trouser-01',
+        unitPrice: 120000,
+        quantity: 1,
+      },
+    });
+
+    const result = await executePlaceOrder({
+      auth: { uid: 'alice' },
+      data: VALID_INPUT,
+      db,
+      serverTimestamp: () => FAKE_TIMESTAMP,
+    });
+
+    // Single transaction used.
+    assert.equal(db.getTransactionCount(), 1);
+
+    // Server total uses NEW product price: 2 * 95000 + 1 * 120000 = 310000.
+    assert.equal(result.total, 310000);
+    assert.equal(result.orderId, 'order-1');
+
+    // Exactly one order written with exact required fields.
+    const orderKeys = [...db.store.keys()].filter((k) => k.startsWith('orders/'));
+    assert.equal(orderKeys.length, 1);
+
+    const order = db.store.get(orderKeys[0]);
+    assert.deepEqual(Object.keys(order).sort(), [
+      'createdAt',
+      'items',
+      'paymentMethod',
+      'status',
+      'total',
+      'userId',
+    ]);
+    assert.equal(order.userId, 'alice');
+    assert.equal(order.total, 310000);
+    assert.equal(order.status, 'pending');
+    assert.equal(order.paymentMethod, 'cod');
+    assert.deepEqual(order.createdAt, FAKE_TIMESTAMP);
+
+    // Each item carries only { sku, productId, unitPrice, quantity }.
+    assert.equal(order.items.length, 2);
+    for (const item of order.items) {
+      assert.deepEqual(Object.keys(item).sort(), [
+        'productId',
+        'quantity',
+        'sku',
+        'unitPrice',
+      ]);
+    }
+    const shirtItem = order.items.find((i) => i.sku === 'shirt-01-M-white');
+    assert.equal(shirtItem.unitPrice, 95000);
+    assert.equal(shirtItem.quantity, 2);
+
+    // Stock decremented atomically; untouched variants remain intact.
+    assert.equal(db.store.get('products/shirt-01').variants[0].stock, 3);
+    assert.equal(db.store.get('products/shirt-01').variants[1].stock, 3);
+    assert.equal(db.store.get('products/trouser-01').variants[0].stock, 3);
+
+    // Cart is completely empty afterwards.
+    const remainingCart = [...db.store.keys()].filter((k) =>
+      k.startsWith('users/alice/cart/'),
+    );
+    assert.equal(remainingCart.length, 0);
+  });
+
+  it('rejects missing or inactive products', async () => {
+    const db = createMockDb({
+      'users/alice/cart/ghost-sku': {
+        sku: 'ghost-sku',
+        productId: 'ghost-product',
+        unitPrice: 100,
+        quantity: 1,
+      },
+    });
+
+    await assert.rejects(
+      () => executePlaceOrder({ auth: { uid: 'alice' }, data: VALID_INPUT, db }),
+      (err) => {
+        assert.equal(err.code, 'failed-precondition');
+        assert.equal(err.details.code, ERROR_CODES.PRODUCT_UNAVAILABLE);
+        return true;
+      },
+    );
+  });
+});

@@ -50,4 +50,5 @@ app.*.map.json
 .env
 nova_catalog/node_modules/
 nova_catalog/package-lock.json
+functions/node_modules/
 test_err.txt

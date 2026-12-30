@@ -1,3 +1,4 @@
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:nova_store/core/error/failure.dart';
 
@@ -34,6 +35,44 @@ class ErrorHandler {
         default:
           return ServerFailure(
             e.message ?? 'Authentication failed, please try again',
+          );
+      }
+    }
+
+    if (e is FirebaseFunctionsException) {
+      final details = e.details;
+      final detailCode = details is Map ? details['code'] : null;
+
+      if (detailCode == 'EMPTY_CART') {
+        return ServerFailure(e.message ?? 'Your cart is empty.');
+      }
+      if (detailCode == 'INSUFFICIENT_STOCK') {
+        return ServerFailure(
+          e.message ?? 'Insufficient stock for one or more items.',
+        );
+      }
+
+      switch (e.code) {
+        case 'unauthenticated':
+          return UnauthorizedFailure();
+        case 'invalid-argument':
+          return ServerFailure(e.message ?? 'Please check your order details.');
+        case 'failed-precondition':
+          return ServerFailure(
+            e.message ?? 'Unable to place order with the current cart.',
+          );
+        case 'resource-exhausted':
+          return ServerFailure(
+            e.message ?? 'Insufficient stock for one or more items.',
+          );
+        case 'permission-denied':
+          return ServerFailure('You do not have permission to perform this action');
+        case 'unavailable':
+        case 'deadline-exceeded':
+          return NetworkFailure();
+        default:
+          return ServerFailure(
+            e.message ?? 'Something went wrong, please try again',
           );
       }
     }

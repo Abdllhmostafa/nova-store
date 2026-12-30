@@ -6,6 +6,12 @@ import 'package:nova_store/features/auth/presentation/manager/auth_cubit.dart';
 import 'package:nova_store/features/auth/presentation/screens/login_screen.dart';
 import 'package:nova_store/features/auth/presentation/screens/register_screen.dart';
 import 'package:nova_store/features/cart/presentation/screens/cart_screen.dart';
+import 'package:nova_store/features/orders/domain/entity/order_entity.dart';
+import 'package:nova_store/features/orders/presentation/manager/checkout_cubit.dart';
+import 'package:nova_store/features/orders/presentation/manager/orders_cubit.dart';
+import 'package:nova_store/features/orders/presentation/screens/checkout_screen.dart';
+import 'package:nova_store/features/orders/presentation/screens/order_success_screen.dart';
+import 'package:nova_store/features/orders/presentation/screens/orders_screen.dart';
 import 'package:nova_store/features/layout/domain/entity/products_entity.dart';
 import 'package:nova_store/features/layout/presentation/manager/home_cubit.dart';
 import 'package:nova_store/features/layout/presentation/screens/layout_screen.dart';
@@ -74,6 +80,25 @@ class AppRouters {
         );
       case RouteName.cart:
         return MaterialPageRoute(builder: (_) => const CartScreen());
+      case RouteName.checkout:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<CheckoutCubit>(),
+            child: const CheckoutScreen(),
+          ),
+        );
+      case RouteName.orderSuccess:
+        final result = settings.arguments as PlaceOrderResult;
+        return MaterialPageRoute(
+          builder: (_) => OrderSuccessScreen(result: result),
+        );
+      case RouteName.orders:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider(
+            create: (_) => getIt<OrdersCubit>()..getOrders(),
+            child: const OrdersScreen(),
+          ),
+        );
       case RouteName.wishlist:
         return MaterialPageRoute(builder: (_) => const WishlistScreen());
       case RouteName.profile:
