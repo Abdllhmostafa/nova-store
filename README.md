@@ -35,7 +35,8 @@
 - **Catalogue:** Browse categories and products from Cloud Firestore. Filter products by category.
 - **Product details:** View product images, price, description, size chips, and colour swatches. Each size/colour variant tracks its own stock.
 - **Search:** Search loaded products on device.
-- **Cart:** Add a variant to cart, update quantity, and remove items. Stored under `users/{uid}/cart` with one document per variant (`sku`). Checkout is not implemented; the button shows `Checkout coming soon`.
+- **Cart:** Add a variant to cart, update quantity, and remove items. Stored under `users/{uid}/cart` with one document per variant (`sku`). Checkout opens the single-screen cash-on-delivery checkout flow.
+- **Checkout & Orders:** Submit delivery address and phone (cash on delivery only) through the `placeOrder` callable Cloud Function (`functions/index.js`). Prices, stock, and totals are verified inside a single Firestore transaction, with stale-price protection (`expectedTotal`) and idempotent retries (`requestId`). View past orders newest-first in the orders screen.
 - **Wishlist:** Save and remove products under `users/{uid}/wishlist` with one document per product.
 - **Profile:** View profile info, edit name, email (via Firebase email verification), and phone, and change password after re-authentication.
 - **Theme:** Light and dark Material 3 themes following the system setting. Design tokens for colour, typography, spacing, and radius live in `lib/core/theme`.
@@ -48,7 +49,7 @@
 | --- | --- |
 | Framework | Flutter (Material 3) |
 | Language | Dart (`^3.12.2`) |
-| Backend | Firebase Auth (`firebase_auth`), Cloud Firestore (`cloud_firestore`), `firebase_core` |
+| Backend | Firebase Auth (`firebase_auth`), Cloud Firestore (`cloud_firestore`), Cloud Functions (`cloud_functions`, `functions/index.js`), `firebase_core` |
 | State management | `flutter_bloc` (Bloc and Cubit) |
 | Dependency injection | `get_it`, `injectable` |
 | Error handling | `Either<Failure, T>` from `dart_either` |
@@ -78,6 +79,7 @@ lib/
 │   ├── auth/             # Sign in, sign up, logout, password reset
 │   ├── cart/             # Cart CRUD backed by users/{uid}/cart
 │   ├── layout/           # Home, categories, products, product details
+│   ├── orders/           # Checkout flow, order confirmation, and order history
 │   ├── profile/          # View profile, edit profile, change password
 │   ├── search/           # Product search
 │   ├── splash/           # Launch screen and Hero transition
@@ -90,7 +92,9 @@ Other top-level items:
 
 - `firestore.rules` — Cloud Firestore security rules.
 - `firestore.indexes.json` — Composite Firestore indexes.
+- `functions/` — Callable Cloud Functions (`placeOrder`) and unit tests.
 - `nova_catalog/` — Sample catalogue data (`catalog.json`, `catalog.csv`, `categories.csv`) and `seed.mjs` to populate Firestore.
+- `rules-tests/` — Firestore emulator security-rules test suite synced from `firestore.rules`.
 - `test/` — 57 tests across 12 files using `mocktail`.
 
 ---
@@ -102,7 +106,7 @@ Other top-level items:
 - `users/{uid}` — User profile document (`name`, `email`, `phone`, `role`).
 - `users/{uid}/cart/{sku}` — Cart items, one document per variant.
 - `users/{uid}/wishlist/{productId}` — Wishlist items, one document per product.
-- `orders/{orderId}` — Defined in `firestore.rules`. Checkout is not implemented yet.
+- `orders/{orderId}` — Created exclusively by the `placeOrder` Cloud Function (`userId`, `items`, `total`, `status`, `paymentMethod`, `deliveryAddress`, `phone`, `createdAt`).
 
 ---
 
@@ -200,7 +204,7 @@ Rules are defined in `firestore.rules`:
 - **Users (`users/{uid}`):** Readable and writable only when `request.auth.uid == uid`. Deletes are denied. Users cannot assign or escalate `role` beyond `'user'` on create, and cannot change `role` on update.
 - **Cart (`users/{uid}/cart/{sku}`):** Readable and writable only by that `uid`.
 - **Wishlist (`users/{uid}/wishlist/{productId}`):** Readable and writable only by that `uid`.
-- **Orders (`orders/{orderId}`):** Present in rules for future checkout. Readable and creatable only when `userId == request.auth.uid`. Updates and deletes are denied.
+- **Orders (`orders/{orderId}`):** Readable only when `userId == request.auth.uid`. Client writes are completely denied (`allow write: if false;`); orders are created only by the `placeOrder` Cloud Function via the Admin SDK.
 
 ---
 

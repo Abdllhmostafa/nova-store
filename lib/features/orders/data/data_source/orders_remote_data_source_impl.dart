@@ -36,10 +36,16 @@ class OrdersRemoteDataSourceImpl implements OrdersRemoteDataSource {
     });
 
     final data = response.data;
-    final orderId = (data['orderId'] as String?) ?? '';
-    final total = (data['total'] as num?)?.toInt() ?? 0;
+    final rawOrderId = data['orderId'];
+    final rawTotal = data['total'];
+    if (rawOrderId is! String ||
+        rawOrderId.trim().isEmpty ||
+        rawTotal is! int ||
+        rawTotal <= 0) {
+      throw ServerFailure('Invalid order confirmation received from server.');
+    }
 
-    return PlaceOrderResult(orderId: orderId, total: total);
+    return PlaceOrderResult(orderId: rawOrderId, total: rawTotal);
   }
 
   @override

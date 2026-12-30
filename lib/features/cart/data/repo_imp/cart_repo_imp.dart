@@ -1,6 +1,6 @@
 import 'package:dart_either/dart_either.dart';
 import 'package:injectable/injectable.dart';
-import 'package:nova_store/core/error/errror_handling.dart';
+import 'package:nova_store/core/error/error_handling.dart';
 import 'package:nova_store/core/error/failure.dart';
 import 'package:nova_store/features/cart/data/data_source/cart_remote_data_source.dart';
 import 'package:nova_store/features/cart/domain/entity/cart_item_entity.dart';

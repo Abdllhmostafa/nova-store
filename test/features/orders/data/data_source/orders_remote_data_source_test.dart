@@ -3,7 +3,7 @@ import 'package:cloud_functions/cloud_functions.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:nova_store/core/error/errror_handling.dart';
+import 'package:nova_store/core/error/error_handling.dart';
 import 'package:nova_store/core/error/failure.dart';
 import 'package:nova_store/features/orders/data/data_source/orders_remote_data_source_impl.dart';
 import 'package:nova_store/features/orders/domain/entity/order_entity.dart';
@@ -115,6 +115,27 @@ void main() {
         expect(result.total, isA<int>());
       },
     );
+
+    test('throws ServerFailure when callable response lacks orderId or positive total', () async {
+      when(() => mockAuth.currentUser).thenReturn(mockUser);
+      when(() => mockFunctions.httpsCallable('placeOrder'))
+          .thenReturn(mockCallable);
+      when(() => mockCallable.call<Map<String, dynamic>>(any()))
+          .thenAnswer((_) async => mockResult);
+      when(() => mockResult.data).thenReturn({'orderId': '', 'total': 0});
+
+      await expectLater(
+        () => dataSource.placeOrder(
+          const PlaceOrderRequest(
+            deliveryAddress: '12 Tahrir Square, Cairo',
+            phone: '01012345678',
+            expectedTotal: 179800,
+            requestId: 'req_bad_0001',
+          ),
+        ),
+        throwsA(isA<ServerFailure>()),
+      );
+    });
   });
 
   group('ErrorHandler Cloud Functions mapping', () {
