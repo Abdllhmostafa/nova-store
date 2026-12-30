@@ -101,6 +101,11 @@ class _OrderCard extends StatelessWidget {
   String _paymentLabel(String method) =>
       method == 'cod' ? 'Cash on Delivery' : method.toUpperCase();
 
+  String _variantLabel(OrderItemEntity item) => [
+    if (item.size.isNotEmpty) item.size,
+    if (item.color.isNotEmpty) item.color,
+  ].join(' • ');
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -156,20 +161,43 @@ class _OrderCard extends StatelessWidget {
             '${_formatDate(order.createdAt)}  •  ${_paymentLabel(order.paymentMethod)}',
             style: theme.textTheme.bodySmall,
           ),
+          if (order.deliveryAddress.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(order.deliveryAddress, style: theme.textTheme.bodySmall),
+            if (order.phone.isNotEmpty)
+              Text(order.phone, style: theme.textTheme.bodySmall),
+          ],
           const Padding(
             padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
             child: Divider(),
           ),
           for (var i = 0; i < order.items.length; i++) ...[
-            if (i > 0) const SizedBox(height: AppSpacing.xs),
+            if (i > 0) const SizedBox(height: AppSpacing.sm),
             Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
-                  child: Text(
-                    '${order.items[i].quantity}× ${order.items[i].sku.isNotEmpty ? order.items[i].sku : order.items[i].productId}',
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodyMedium,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        order.items[i].title.isNotEmpty
+                            ? order.items[i].title
+                            : order.items[i].sku,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                      if (_variantLabel(order.items[i]).isNotEmpty)
+                        Text(
+                          _variantLabel(order.items[i]),
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      Text(
+                        '${order.items[i].quantity} x ${PriceFormatter.egp(order.items[i].unitPrice)}',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),

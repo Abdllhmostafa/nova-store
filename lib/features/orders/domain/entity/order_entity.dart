@@ -2,6 +2,12 @@ class OrderItemEntity {
   final String sku;
   final String productId;
 
+  /// Snapshot of the product at the time of the order. Never used for pricing.
+  final String title;
+  final String size;
+  final String color;
+  final String imageCover;
+
   /// Unit price in integer piasters (e.g. `89900` = `899 EGP`).
   final int unitPrice;
   final int quantity;
@@ -9,6 +15,10 @@ class OrderItemEntity {
   const OrderItemEntity({
     required this.sku,
     required this.productId,
+    this.title = '',
+    this.size = '',
+    this.color = '',
+    this.imageCover = '',
     required this.unitPrice,
     required this.quantity,
   });
@@ -25,6 +35,8 @@ class OrderEntity {
   final int total;
   final String status;
   final String paymentMethod;
+  final String deliveryAddress;
+  final String phone;
   final DateTime? createdAt;
 
   const OrderEntity({
@@ -34,6 +46,8 @@ class OrderEntity {
     required this.total,
     required this.status,
     required this.paymentMethod,
+    this.deliveryAddress = '',
+    this.phone = '',
     this.createdAt,
   });
 

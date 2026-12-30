@@ -5,6 +5,10 @@ class OrderItemModel extends OrderItemEntity {
   const OrderItemModel({
     required super.sku,
     required super.productId,
+    super.title = '',
+    super.size = '',
+    super.color = '',
+    super.imageCover = '',
     required super.unitPrice,
     required super.quantity,
   });
@@ -13,6 +17,10 @@ class OrderItemModel extends OrderItemEntity {
     return OrderItemModel(
       sku: (map['sku'] as String?) ?? '',
       productId: (map['productId'] as String?) ?? '',
+      title: (map['title'] as String?) ?? '',
+      size: (map['size'] as String?) ?? '',
+      color: (map['color'] as String?) ?? '',
+      imageCover: (map['imageCover'] as String?) ?? '',
       unitPrice: (map['unitPrice'] as num?)?.toInt() ?? 0,
       quantity: (map['quantity'] as num?)?.toInt() ?? 1,
     );
@@ -27,6 +35,8 @@ class OrderModel extends OrderEntity {
     required super.total,
     required super.status,
     required super.paymentMethod,
+    super.deliveryAddress = '',
+    super.phone = '',
     super.createdAt,
   });
 
@@ -60,6 +70,8 @@ class OrderModel extends OrderEntity {
       total: (map['total'] as num?)?.toInt() ?? 0,
       status: (map['status'] as String?) ?? 'pending',
       paymentMethod: (map['paymentMethod'] as String?) ?? 'cod',
+      deliveryAddress: (map['deliveryAddress'] as String?) ?? '',
+      phone: (map['phone'] as String?) ?? '',
       createdAt: createdAt,
     );
   }

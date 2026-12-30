@@ -12,12 +12,20 @@ void main() {
           {
             'sku': 'shirt-01-M-white',
             'productId': 'shirt-01',
+            'title': 'Oxford Cotton Shirt',
+            'size': 'M',
+            'color': 'white',
+            'imageCover': 'https://example.com/shirt.jpg',
             'unitPrice': 89900,
             'quantity': 2,
           },
           {
             'sku': 'trouser-01-32-navy',
             'productId': 'trouser-01',
+            'title': 'Chino Trouser',
+            'size': '32',
+            'color': 'navy',
+            'imageCover': 'https://example.com/trouser.jpg',
             'unitPrice': 120000,
             'quantity': 1,
           },
@@ -25,6 +33,8 @@ void main() {
         'total': 299800,
         'status': 'pending',
         'paymentMethod': 'cod',
+        'deliveryAddress': '12 Tahrir Square, Cairo',
+        'phone': '01012345678',
         'createdAt': Timestamp.fromDate(createdAt),
       });
 
@@ -34,21 +44,42 @@ void main() {
       expect(order.total, isA<int>());
       expect(order.status, 'pending');
       expect(order.paymentMethod, 'cod');
+      expect(order.deliveryAddress, '12 Tahrir Square, Cairo');
+      expect(order.phone, '01012345678');
       expect(order.createdAt?.toUtc(), createdAt);
       expect(order.itemsCount, 3);
       expect(order.items.length, 2);
+      expect(order.items.first.title, 'Oxford Cotton Shirt');
+      expect(order.items.first.size, 'M');
+      expect(order.items.first.color, 'white');
+      expect(order.items.first.imageCover, 'https://example.com/shirt.jpg');
       expect(order.items.first.unitPrice, 89900);
       expect(order.items.first.lineTotal, 179800);
     });
 
     test('handles missing optional fields safely', () {
-      final order = OrderModel.fromMap('order-empty', {});
+      final order = OrderModel.fromMap('order-empty', {
+        'items': [
+          {
+            'sku': 'shirt-01-M-white',
+            'productId': 'shirt-01',
+            'unitPrice': 89900,
+            'quantity': 1,
+          },
+        ],
+      });
 
       expect(order.id, 'order-empty');
-      expect(order.items, isEmpty);
+      expect(order.items.length, 1);
+      expect(order.items.first.title, '');
+      expect(order.items.first.size, '');
+      expect(order.items.first.color, '');
+      expect(order.items.first.imageCover, '');
       expect(order.total, 0);
       expect(order.status, 'pending');
       expect(order.paymentMethod, 'cod');
+      expect(order.deliveryAddress, '');
+      expect(order.phone, '');
       expect(order.createdAt, isNull);
     });
   });

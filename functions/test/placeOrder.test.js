@@ -267,8 +267,10 @@ describe('placeOrder Cloud Function', () => {
     const order = db.store.get(orderKeys[0]);
     assert.deepEqual(Object.keys(order).sort(), [
       'createdAt',
+      'deliveryAddress',
       'items',
       'paymentMethod',
+      'phone',
       'status',
       'total',
       'userId',
@@ -277,21 +279,31 @@ describe('placeOrder Cloud Function', () => {
     assert.equal(order.total, 310000);
     assert.equal(order.status, 'pending');
     assert.equal(order.paymentMethod, 'cod');
+    assert.equal(order.deliveryAddress, VALID_INPUT.deliveryAddress);
+    assert.equal(order.phone, VALID_INPUT.phone);
     assert.deepEqual(order.createdAt, FAKE_TIMESTAMP);
 
-    // Each item carries only { sku, productId, unitPrice, quantity }.
+    // Each item snapshots product metadata plus sku, productId, unitPrice, quantity.
     assert.equal(order.items.length, 2);
     for (const item of order.items) {
       assert.deepEqual(Object.keys(item).sort(), [
+        'color',
+        'imageCover',
         'productId',
         'quantity',
+        'size',
         'sku',
+        'title',
         'unitPrice',
       ]);
     }
     const shirtItem = order.items.find((i) => i.sku === 'shirt-01-M-white');
     assert.equal(shirtItem.unitPrice, 95000);
     assert.equal(shirtItem.quantity, 2);
+    assert.equal(shirtItem.title, 'Oxford Cotton Shirt');
+    assert.equal(shirtItem.size, 'M');
+    assert.equal(shirtItem.color, 'white');
+    assert.equal(shirtItem.imageCover, '');
 
     // Stock decremented atomically; untouched variants remain intact.
     assert.equal(db.store.get('products/shirt-01').variants[0].stock, 3);

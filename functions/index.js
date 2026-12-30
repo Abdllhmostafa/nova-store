@@ -93,7 +93,7 @@ async function executePlaceOrder({
     });
   }
 
-  const { paymentMethod } = validatePlaceOrderInput(data);
+  const { deliveryAddress, phone, paymentMethod } = validatePlaceOrderInput(data);
 
   return db.runTransaction(async (tx) => {
     const cartRef = db.collection('users').doc(uid).collection('cart');
@@ -210,6 +210,10 @@ async function executePlaceOrder({
       items.push({
         sku: line.sku,
         productId: line.productId,
+        title: product.title || '',
+        size: variant.size || '',
+        color: variant.color || '',
+        imageCover: product.imageCover || '',
         unitPrice,
         quantity: line.quantity,
       });
@@ -248,6 +252,8 @@ async function executePlaceOrder({
       total,
       status: 'pending',
       paymentMethod,
+      deliveryAddress,
+      phone,
       createdAt: serverTimestamp(),
     });
 
